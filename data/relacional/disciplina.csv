@@ -1,0 +1,11 @@
+id_disciplina,nombre,descripcion,disciplina_padre
+1,Deportes de Equipo,"Sistemas dinámicos complejos con interacciones intermitentes de alta intensidad. Requiere sinergia táctica, toma de decisiones bajo estrés y perfiles fisiológicos híbridos (aeróbico-anaeróbico).",
+2,Deportes Individuales,Actividades de ciclo cerrado o abierto donde el rendimiento biomecánico y la eficiencia del consumo máximo de oxígeno (VO2 máx) o la potencia aláctica recaen en un solo sujeto.,
+3,Deportes de Raqueta,"Disciplinas acíclicas caracterizadas por sprints cortos, frenadas excéntricas, cambios de dirección (COD) y coordinación óculo-manual de alta frecuencia temporal.",
+4,Deportes de Balón,"Subcategoría de equipo centrada en el control cinemático de un móvil. Exige desarrollo de la propiocepción, agilidad reactiva y aplicación de fuerza explosiva en tren inferior y superior.",1
+5,Fútbol,"Deporte intermitente. Demanda un metabolismo mixto con predominancia aeróbica para la recuperación, intercalado con acciones anaeróbicas alácticas (sprints, saltos, golpeos) y tolerancia a la acumulación de lactato.",4
+6,Baloncesto,"Disciplina caracterizada por esfuerzos intermitentes de máxima intensidad. Requiere alta capacidad glucolítica, potencia pliométrica para el salto vertical y resistencia a la fatiga neuromuscular.",4
+7,Natación,"Desplazamiento hidrodinámico que minimiza el drag (resistencia al avance). Desarrolla hipertrofia concéntrica del tren superior, eficiencia cardiorrespiratoria y adaptación a la hipoxia moderada.",2
+8,Atletismo,Evaluación pura de las capacidades condicionales. Abarca desde la expresión máxima de la vía de los fosfágenos (velocidad) hasta la optimización de la beta-oxidación de grasas (fondo).,2
+9,Tenis,Deporte intermitente de ratios esfuerzo-pausa variables (ej. 1:3). Depende de la cadena cinética para generar torque en el golpeo y resistencia aeróbica para mantener la velocidad de desplazamiento lateral.,3
+10,Pádel,"Actividad acíclica con alta densidad de impactos. Exige reflejos rápidos, resistencia a la fatiga periférica en miembros superiores y agilidad para resolver trayectorias parabólicas impredecibles.",3

@@ -1,0 +1,16 @@
+id_instalacion,nombre,capacidad,id_campus,localizacion,superficie
+1,Pabellón A,376,3,Sector A,1867.41
+2,Pabellón B,32,1,Sector B,3491.95
+3,Sala Polivalente C,286,3,Sector C,173.1
+4,Gimnasio D,54,2,Sector D,1269.57
+5,Sala Polivalente E,473,1,Sector E,3280.81
+6,Sala Polivalente F,59,1,Sector F,3701.67
+7,Pista de Atletismo G,449,1,Sector G,991.19
+8,Pabellón H,440,3,Sector H,2024.59
+9,Pabellón I,264,1,Sector I,4776.92
+10,Pabellón J,363,2,Sector J,1946.03
+11,Pista de Atletismo K,208,1,Sector K,1797.22
+12,Gimnasio L,103,2,Sector L,3536.16
+13,Sala Polivalente M,317,2,Sector M,408.22
+14,Piscina N,314,3,Sector N,114.1
+15,Pista de Atletismo O,332,2,Sector O,413.42

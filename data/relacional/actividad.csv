@@ -1,0 +1,51 @@
+id_actividad,nombre,descripcion,fecha_ini,fecha_fin,plazas,id_instalacion,id_disciplina,id_monitor
+1,Sesión 1,Ciclo de trabajo de resistencia aeróbica extensiva (Zonas 1-2).,2026-11-10 11:00:00,2026-11-10 13:00:00,41,9,2,16
+2,Sesión 2,Simulación táctica con estrés condicional y trabajo de agilidad reactiva.,2026-11-14 12:00:00,2026-11-14 13:00:00,35,11,10,12
+3,Sesión 3,Entrenamiento HIIT (High-Intensity Interval Training) para adaptación metabólica.,2026-10-12 08:00:00,2026-10-12 09:00:00,10,4,9,2
+4,Sesión 4,Sesión orientada al desarrollo de hipertrofia miofibrilar y fuerza máxima.,2026-10-15 18:00:00,2026-10-15 19:30:00,43,5,6,15
+5,Sesión 5,"Protocolo de recuperación activa, liberación miofascial y movilidad articular.",2026-11-01 18:00:00,2026-11-01 20:00:00,10,8,9,15
+6,Sesión 6,Ciclo de trabajo de resistencia aeróbica extensiva (Zonas 1-2).,2026-11-27 14:00:00,2026-11-27 15:00:00,13,7,8,6
+7,Sesión 7,Entrenamiento HIIT (High-Intensity Interval Training) para adaptación metabólica.,2026-10-19 12:00:00,2026-10-19 13:00:00,12,12,5,20
+8,Sesión 8,Simulación táctica con estrés condicional y trabajo de agilidad reactiva.,2026-11-10 16:00:00,2026-11-10 17:00:00,22,9,3,14
+9,Sesión 9,Ciclo de trabajo de resistencia aeróbica extensiva (Zonas 1-2).,2026-11-13 09:00:00,2026-11-13 11:00:00,16,1,2,3
+10,Sesión 10,"Protocolo de recuperación activa, liberación miofascial y movilidad articular.",2026-11-28 14:00:00,2026-11-28 15:30:00,49,9,10,18
+11,Sesión 11,Simulación táctica con estrés condicional y trabajo de agilidad reactiva.,2026-10-23 15:00:00,2026-10-23 16:30:00,24,4,10,16
+12,Sesión 12,"Protocolo de recuperación activa, liberación miofascial y movilidad articular.",2026-10-28 20:00:00,2026-10-28 21:30:00,43,15,4,4
+13,Sesión 13,Simulación táctica con estrés condicional y trabajo de agilidad reactiva.,2026-10-10 12:00:00,2026-10-10 13:30:00,12,14,8,20
+14,Sesión 14,"Protocolo de recuperación activa, liberación miofascial y movilidad articular.",2026-11-12 17:00:00,2026-11-12 18:30:00,10,14,10,17
+15,Sesión 15,Simulación táctica con estrés condicional y trabajo de agilidad reactiva.,2026-11-03 10:00:00,2026-11-03 12:00:00,45,12,10,10
+16,Sesión 16,Sesión orientada al desarrollo de hipertrofia miofibrilar y fuerza máxima.,2026-10-09 19:00:00,2026-10-09 20:30:00,14,8,4,6
+17,Sesión 17,"Protocolo de recuperación activa, liberación miofascial y movilidad articular.",2026-11-02 13:00:00,2026-11-02 14:00:00,28,13,2,7
+18,Sesión 18,Ciclo de trabajo de resistencia aeróbica extensiva (Zonas 1-2).,2026-11-21 10:00:00,2026-11-21 11:30:00,14,2,6,19
+19,Sesión 19,Entrenamiento HIIT (High-Intensity Interval Training) para adaptación metabólica.,2026-11-06 18:00:00,2026-11-06 19:30:00,33,13,4,19
+20,Sesión 20,"Protocolo de recuperación activa, liberación miofascial y movilidad articular.",2026-10-30 11:00:00,2026-10-30 12:30:00,20,6,10,14
+21,Sesión 21,"Protocolo de recuperación activa, liberación miofascial y movilidad articular.",2026-10-30 12:00:00,2026-10-30 13:00:00,26,1,1,12
+22,Sesión 22,Sesión orientada al desarrollo de hipertrofia miofibrilar y fuerza máxima.,2026-11-13 17:00:00,2026-11-13 18:00:00,24,10,9,6
+23,Sesión 23,"Protocolo de recuperación activa, liberación miofascial y movilidad articular.",2026-11-06 18:00:00,2026-11-06 20:00:00,17,5,10,12
+24,Sesión 24,Simulación táctica con estrés condicional y trabajo de agilidad reactiva.,2026-10-31 18:00:00,2026-10-31 19:00:00,11,2,6,18
+25,Sesión 25,Simulación táctica con estrés condicional y trabajo de agilidad reactiva.,2026-10-08 13:00:00,2026-10-08 15:00:00,38,9,10,5
+26,Sesión 26,Sesión orientada al desarrollo de hipertrofia miofibrilar y fuerza máxima.,2026-11-20 08:00:00,2026-11-20 09:00:00,47,9,10,15
+27,Sesión 27,Ciclo de trabajo de resistencia aeróbica extensiva (Zonas 1-2).,2026-10-15 18:00:00,2026-10-15 19:30:00,39,4,7,8
+28,Sesión 28,Simulación táctica con estrés condicional y trabajo de agilidad reactiva.,2026-10-04 08:00:00,2026-10-04 09:30:00,35,15,9,7
+29,Sesión 29,Ciclo de trabajo de resistencia aeróbica extensiva (Zonas 1-2).,2026-11-19 14:00:00,2026-11-19 15:00:00,28,1,5,17
+30,Sesión 30,Ciclo de trabajo de resistencia aeróbica extensiva (Zonas 1-2).,2026-10-17 08:00:00,2026-10-17 09:30:00,48,3,10,6
+31,Sesión 31,Simulación táctica con estrés condicional y trabajo de agilidad reactiva.,2026-10-21 11:00:00,2026-10-21 13:00:00,24,5,4,15
+32,Sesión 32,"Protocolo de recuperación activa, liberación miofascial y movilidad articular.",2026-11-01 13:00:00,2026-11-01 14:00:00,26,3,6,16
+33,Sesión 33,Simulación táctica con estrés condicional y trabajo de agilidad reactiva.,2026-11-24 17:00:00,2026-11-24 18:30:00,21,4,2,20
+34,Sesión 34,"Protocolo de recuperación activa, liberación miofascial y movilidad articular.",2026-11-27 19:00:00,2026-11-27 20:00:00,17,12,7,7
+35,Sesión 35,Ciclo de trabajo de resistencia aeróbica extensiva (Zonas 1-2).,2026-10-30 09:00:00,2026-10-30 10:00:00,18,6,9,3
+36,Sesión 36,"Protocolo de recuperación activa, liberación miofascial y movilidad articular.",2026-11-29 12:00:00,2026-11-29 13:00:00,49,10,3,17
+37,Sesión 37,Sesión orientada al desarrollo de hipertrofia miofibrilar y fuerza máxima.,2026-10-11 16:00:00,2026-10-11 17:30:00,47,13,2,9
+38,Sesión 38,Ciclo de trabajo de resistencia aeróbica extensiva (Zonas 1-2).,2026-11-08 20:00:00,2026-11-08 21:30:00,30,6,9,5
+39,Sesión 39,"Protocolo de recuperación activa, liberación miofascial y movilidad articular.",2026-11-26 17:00:00,2026-11-26 19:00:00,18,7,5,11
+40,Sesión 40,"Protocolo de recuperación activa, liberación miofascial y movilidad articular.",2026-11-13 09:00:00,2026-11-13 10:30:00,11,10,5,19
+41,Sesión 41,Simulación táctica con estrés condicional y trabajo de agilidad reactiva.,2026-10-09 18:00:00,2026-10-09 20:00:00,14,5,10,11
+42,Sesión 42,Sesión orientada al desarrollo de hipertrofia miofibrilar y fuerza máxima.,2026-11-04 08:00:00,2026-11-04 09:30:00,20,4,10,11
+43,Sesión 43,Simulación táctica con estrés condicional y trabajo de agilidad reactiva.,2026-10-06 09:00:00,2026-10-06 10:30:00,44,5,3,4
+44,Sesión 44,"Protocolo de recuperación activa, liberación miofascial y movilidad articular.",2026-11-22 12:00:00,2026-11-22 13:30:00,34,9,5,20
+45,Sesión 45,"Protocolo de recuperación activa, liberación miofascial y movilidad articular.",2026-11-19 14:00:00,2026-11-19 15:00:00,24,15,4,14
+46,Sesión 46,"Protocolo de recuperación activa, liberación miofascial y movilidad articular.",2026-10-08 10:00:00,2026-10-08 12:00:00,15,4,3,7
+47,Sesión 47,Entrenamiento HIIT (High-Intensity Interval Training) para adaptación metabólica.,2026-10-11 12:00:00,2026-10-11 13:30:00,43,6,7,8
+48,Sesión 48,Sesión orientada al desarrollo de hipertrofia miofibrilar y fuerza máxima.,2026-10-19 12:00:00,2026-10-19 13:30:00,20,2,1,1
+49,Sesión 49,"Protocolo de recuperación activa, liberación miofascial y movilidad articular.",2026-10-20 10:00:00,2026-10-20 12:00:00,10,9,6,11
+50,Sesión 50,Ciclo de trabajo de resistencia aeróbica extensiva (Zonas 1-2).,2026-10-08 19:00:00,2026-10-08 21:00:00,34,14,10,11

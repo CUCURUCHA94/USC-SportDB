@@ -1,0 +1,41 @@
+id_material,id_instalacion,nombre,descripcion,cantidad_total,cantidad_disponible
+1,2,Raqueta 1,Dispositivo para sobrecarga progresiva y adaptación neuromuscular.,42,27
+2,1,Colchoneta 2,Equipamiento homologado por federación internacional con desgaste medio.,48,4
+3,6,Balón 3,Material auxiliar para monitorización y control de cargas mecánicas.,43,3
+4,13,Cronómetro 4,Dispositivo para sobrecarga progresiva y adaptación neuromuscular.,8,6
+5,11,Cinta 5,Equipamiento homologado por federación internacional con desgaste medio.,36,15
+6,11,Raqueta 6,Equipamiento homologado por federación internacional con desgaste medio.,46,43
+7,9,Cinta 7,Dispositivo para sobrecarga progresiva y adaptación neuromuscular.,9,3
+8,12,Balón 8,Dispositivo para sobrecarga progresiva y adaptación neuromuscular.,35,21
+9,11,Pesas 9,Dispositivo para sobrecarga progresiva y adaptación neuromuscular.,21,3
+10,4,Silbato 10,Implemento diseñado para minimizar el riesgo de lesión por estrés repetitivo.,6,1
+11,8,Red 11,Dispositivo para sobrecarga progresiva y adaptación neuromuscular.,29,5
+12,8,Raqueta 12,Dispositivo para sobrecarga progresiva y adaptación neuromuscular.,35,19
+13,10,Balón 13,Equipamiento homologado por federación internacional con desgaste medio.,23,11
+14,13,Pesas 14,Material auxiliar para monitorización y control de cargas mecánicas.,25,17
+15,6,Raqueta 15,Equipamiento homologado por federación internacional con desgaste medio.,9,6
+16,8,Silbato 16,Material auxiliar para monitorización y control de cargas mecánicas.,30,12
+17,11,Raqueta 17,Implemento diseñado para minimizar el riesgo de lesión por estrés repetitivo.,21,21
+18,11,Cinta 18,Equipamiento homologado por federación internacional con desgaste medio.,18,0
+19,4,Raqueta 19,Equipamiento homologado por federación internacional con desgaste medio.,31,24
+20,13,Raqueta 20,Material auxiliar para monitorización y control de cargas mecánicas.,12,4
+21,6,Balón 21,Dispositivo para sobrecarga progresiva y adaptación neuromuscular.,19,5
+22,15,Red 22,Material auxiliar para monitorización y control de cargas mecánicas.,23,4
+23,13,Raqueta 23,Equipamiento homologado por federación internacional con desgaste medio.,43,5
+24,8,Pesas 24,Dispositivo para sobrecarga progresiva y adaptación neuromuscular.,32,10
+25,13,Silbato 25,Equipamiento homologado por federación internacional con desgaste medio.,44,34
+26,8,Colchoneta 26,Implemento diseñado para minimizar el riesgo de lesión por estrés repetitivo.,8,0
+27,9,Cinta 27,Material auxiliar para monitorización y control de cargas mecánicas.,21,1
+28,5,Colchoneta 28,Material auxiliar para monitorización y control de cargas mecánicas.,22,1
+29,1,Colchoneta 29,Equipamiento homologado por federación internacional con desgaste medio.,26,24
+30,15,Red 30,Implemento diseñado para minimizar el riesgo de lesión por estrés repetitivo.,30,3
+31,13,Red 31,Material auxiliar para monitorización y control de cargas mecánicas.,24,20
+32,13,Colchoneta 32,Dispositivo para sobrecarga progresiva y adaptación neuromuscular.,19,2
+33,6,Red 33,Implemento diseñado para minimizar el riesgo de lesión por estrés repetitivo.,29,19
+34,5,Balón 34,Dispositivo para sobrecarga progresiva y adaptación neuromuscular.,15,13
+35,9,Pesas 35,Implemento diseñado para minimizar el riesgo de lesión por estrés repetitivo.,50,41
+36,15,Red 36,Implemento diseñado para minimizar el riesgo de lesión por estrés repetitivo.,7,6
+37,9,Balón 37,Material auxiliar para monitorización y control de cargas mecánicas.,28,16
+38,6,Pesas 38,Dispositivo para sobrecarga progresiva y adaptación neuromuscular.,43,31
+39,10,Colchoneta 39,Material auxiliar para monitorización y control de cargas mecánicas.,25,7
+40,10,Raqueta 40,Dispositivo para sobrecarga progresiva y adaptación neuromuscular.,7,3
