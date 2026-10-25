@@ -4,6 +4,7 @@ import postgres as pg
 import asyncpg
 import asyncio
 import time
+import os
 
 ## -- ## -- ## -- ## --| VARIABLES |-- ## -- ## -- ## -- ##
 tiempos = {}
@@ -34,6 +35,32 @@ async def inicializardb_total(pool: asyncpg.Pool):
     await pg.inicializardb_cit(pool)
     log_main.info('[BD] --> Tablas DISTRIBUIDO inicializadas con éxito')
 
+#----| Importar los datos
+async def importarcsv_total(pool: asyncpg.Pool) -> None:
+    ruta_src = os.path.dirname(os.path.abspath(__file__))
+    ruta_raiz = os.path.dirname(ruta_src)
+    ruta_data = os.path.join(ruta_raiz, 'data')
+
+    # Define el orden estricto para cada modelo según sus claves foráneas
+    orden_relacional = [
+        'campus.csv', 'instalacion.csv', 'usuario.csv', 'monitor.csv', 
+        'deportista.csv', 'disciplina.csv', 'actividad.csv', 
+        'material.csv', 'inscripcion.csv', 'utiliza.csv']
+    
+    orden_extendido = []
+    
+    orden_distribuido = []
+
+    # Diccionario: { 'esquema': ('ruta', logger, lista_archivos) }
+    rutas_importacion = {
+        'relacional': (os.path.join(ruta_data, 'relacional'), log_rel, orden_relacional),
+        'extendido': (os.path.join(ruta_data, 'extendido'), log_ext, orden_extendido),
+        'distribuido': (os.path.join(ruta_data, 'distribuido'), log_cit, orden_distribuido)}
+
+    for esquema, (ruta_carpeta, log_mod, orden) in rutas_importacion.items():
+        await pg.cargarcsv(pool, ruta_carpeta, esquema, log_mod, orden)
+        log_main.info(f'[IMPORT] --> "{esquema}" cargado con éxito')
+        
 
 
 ## -- ## -- ## -- ## --| MAIN |-- ## -- ## -- ## -- ##
@@ -54,8 +81,10 @@ async def main():
 
     
         #----| TODO: IMPORTADO DE DATOS (Comentar luego)
-    
-    
+        t_import = time.perf_counter()
+        await importarcsv_total(pool)
+        tiempos['importar'] = time.perf_counter() - t_import
+        
         #----| TODO: CONSULTAS RELACIONAL 
     
 

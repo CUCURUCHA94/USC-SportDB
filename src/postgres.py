@@ -41,6 +41,7 @@ async def crear_pool() -> Optional[asyncpg.Pool]:
         return None
     
 
+## -- ## -- ## -- ## --| INICIALIZAR DB |-- ## -- ## -- ## -- ##
 #----| Inicializar la base de datos compartida
 async def inicializardb_sh(pool: asyncpg.Pool) -> None:
     """ 
@@ -151,10 +152,39 @@ async def inicializardb_cit(pool: asyncpg.Pool) -> None:
         log_cit.info('[INIT] --> Esquema DISTRIBUIDO ejecutado y tablas creadas con éxito.')
     except Exception as e: log_cit.error(f'[INIT] --> Error al ejecutar schema_cit.sql: {e}')
 
+## -- ## -- ## -- ## --| IMPORTADO DE DATOS |-- ## -- ## -- ## -- ##
+#----| Importar datos desde CSV
+async def cargarcsv(pool: asyncpg.Pool, ruta_carpeta: str, nombre_esquema: str, logger_modulo, archivos_ordenados: list) -> None:
+    """
+    Inyecta de forma los datos de archivos .csv en la base de datos utilizando 
+    el comando nativo COPY de PostgreSQL. Procesa únicamente los archivos indicados 
+    en la lista de orden  para garantizar las referencias.
+    """
+    if not os.path.exists(ruta_carpeta):
+        logger_modulo.warning(f'[IMPORT] --> La carpeta no existe: {ruta_carpeta}')
+        return
+        
+    for archivo in archivos_ordenados:
+        nombre_tabla = archivo[:-4]
+        ruta_csv = os.path.join(ruta_carpeta, archivo)
+        
+        if not os.path.exists(ruta_csv):
+            # Si un archivo de la lista no existe en esta carpeta, simplemente lo salta
+            continue
 
-
-
-
+        try:
+            async with pool.acquire() as conn:
+                await conn.copy_to_table(
+                    table_name=nombre_tabla,
+                    schema_name=nombre_esquema,
+                    source=ruta_csv,
+                    format='csv',
+                    header=True,
+                    delimiter=','
+                )
+            logger_modulo.info(f'[IMPORT] --> Tabla {nombre_esquema}.{nombre_tabla} cargada con éxito.')
+        except Exception as e:
+            logger_modulo.error(f'[IMPORT] --> Fallo al importar {archivo} en {nombre_esquema}.{nombre_tabla}: {e}')
 
 
 
