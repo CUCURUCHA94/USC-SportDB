@@ -74,18 +74,16 @@ class PostgresHandler(logging.Handler):
             except Exception: pass
         super().close()
 
-
 #----|Iniciar el Listener único en segundo plano
 _pg_handler = PostgresHandler()
 _listener = QueueListener(log_queue, _pg_handler)
 _listener.start()
-
-#----| Registro del cierre automático al apagar el script
+#----| Cierre automático al apagar el script
 def _cerrar_todo():
     _listener.stop()
     _pg_handler.close()
-
 atexit.register(_cerrar_todo)
+
 
 #----|LOGGER
 def MiLoggerPersonalizado(nombreLogger: str, archivoLog: str) -> logging.Logger:
@@ -130,9 +128,9 @@ def MiLoggerPersonalizado(nombreLogger: str, archivoLog: str) -> logging.Logger:
     return logger
 
 
-
 ## -- ## -- ## -- ## --| LOGGERS |-- ## -- ## -- ## -- ##
 logger = MiLoggerPersonalizado('CONEXION', 'conexion_bd.log')
+log_main = MiLoggerPersonalizado('MAIN', 'main.log')
 log_rel = MiLoggerPersonalizado('PG_REL', 'relacional.log')
 log_ext = MiLoggerPersonalizado('PG_EXT', 'extensiones.log')
 log_cit = MiLoggerPersonalizado('PG_CIT', 'citus.log')

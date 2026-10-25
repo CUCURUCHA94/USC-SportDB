@@ -63,8 +63,7 @@ async def inicializardb_sh(pool: asyncpg.Pool) -> None:
                         mensaje TEXT
                     );
                 ''')
-
-        logger.info('[INIT] --> Esquema y tabla de logs verificados correctamente.')
+        logger.info('[INIT] --> Esquema y tabla de LOGS verificados correctamente.')
     except Exception as e: logger.error(f'[INIT] --> Fallo al inicializar la tabla de logs: {e}')
 
 #----| Inicializar TEST
@@ -86,7 +85,7 @@ async def inicializardb_test(pool: asyncpg.Pool) -> None:
         async with pool.acquire() as conn:
             async with conn.transaction():
                 await conn.execute(esquemaRelacional)
-        logger.info('[INIT] --> Esquema SQL ejecutado y tablas creadas con éxito.')
+        logger.info('[INIT] --> Esquema TEST ejecutado y tablas creadas con éxito.')
     except Exception as e: logger.error(f'[INIT] --> Error al ejecutar test_schema.sql: {e}')
 
 #----| Inicializar RELACIONAL
@@ -107,7 +106,7 @@ async def inicializardb_rel(pool: asyncpg.Pool) -> None:
         async with pool.acquire() as conn:
             async with conn.transaction():
                 await conn.execute(esquemaRelacional)
-        log_rel.info('[INIT] --> Esquema SQL ejecutado y tablas creadas con éxito.')
+        log_rel.info('[INIT] --> Esquema RELACIONAL ejecutado y tablas creadas con éxito.')
     except Exception as e: log_rel.error(f'[INIT] --> Error al ejecutar schema_rel.sql: {e}')
 
 #----| Inicializar EXTENDIDO
@@ -128,7 +127,7 @@ async def inicializardb_ext(pool: asyncpg.Pool) -> None:
         async with pool.acquire() as conn:
             async with conn.transaction():
                 await conn.execute(esquemaExtendido)
-        log_ext.info('[INIT] --> Esquema SQL ejecutado y tablas creadas con éxito.')
+        log_ext.info('[INIT] --> Esquema EXTENDIDO ejecutado y tablas creadas con éxito.')
     except Exception as e: log_ext.error(f'[INIT] --> Error al ejecutar schema_ext.sql: {e}')
 
 #----| Inicializar DISTRIBUIDO
@@ -149,8 +148,16 @@ async def inicializardb_cit(pool: asyncpg.Pool) -> None:
         async with pool.acquire() as conn:
             async with conn.transaction():
                 await conn.execute(esquemaDistribuido)
-        log_cit.info('[INIT] --> Esquema SQL ejecutado y tablas creadas con éxito.')
+        log_cit.info('[INIT] --> Esquema DISTRIBUIDO ejecutado y tablas creadas con éxito.')
     except Exception as e: log_cit.error(f'[INIT] --> Error al ejecutar schema_cit.sql: {e}')
+
+
+
+
+
+
+
+
 
 
 ## -- ## -- ## -- ## --| TEST |-- ## -- ## -- ## -- ##
