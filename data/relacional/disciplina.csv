@@ -1,11 +1,25 @@
 id_disciplina,nombre,descripcion,disciplina_padre
-1,Deportes de Equipo,"Sistemas dinámicos complejos con interacciones intermitentes de alta intensidad. Requiere sinergia táctica, toma de decisiones bajo estrés y perfiles fisiológicos híbridos (aeróbico-anaeróbico).",
-2,Deportes Individuales,Actividades de ciclo cerrado o abierto donde el rendimiento biomecánico y la eficiencia del consumo máximo de oxígeno (VO2 máx) o la potencia aláctica recaen en un solo sujeto.,
-3,Deportes de Raqueta,"Disciplinas acíclicas caracterizadas por sprints cortos, frenadas excéntricas, cambios de dirección (COD) y coordinación óculo-manual de alta frecuencia temporal.",
-4,Deportes de Balón,"Subcategoría de equipo centrada en el control cinemático de un móvil. Exige desarrollo de la propiocepción, agilidad reactiva y aplicación de fuerza explosiva en tren inferior y superior.",1
-5,Fútbol,"Deporte intermitente. Demanda un metabolismo mixto con predominancia aeróbica para la recuperación, intercalado con acciones anaeróbicas alácticas (sprints, saltos, golpeos) y tolerancia a la acumulación de lactato.",4
-6,Baloncesto,"Disciplina caracterizada por esfuerzos intermitentes de máxima intensidad. Requiere alta capacidad glucolítica, potencia pliométrica para el salto vertical y resistencia a la fatiga neuromuscular.",4
-7,Natación,"Desplazamiento hidrodinámico que minimiza el drag (resistencia al avance). Desarrolla hipertrofia concéntrica del tren superior, eficiencia cardiorrespiratoria y adaptación a la hipoxia moderada.",2
-8,Atletismo,Evaluación pura de las capacidades condicionales. Abarca desde la expresión máxima de la vía de los fosfágenos (velocidad) hasta la optimización de la beta-oxidación de grasas (fondo).,2
-9,Tenis,Deporte intermitente de ratios esfuerzo-pausa variables (ej. 1:3). Depende de la cadena cinética para generar torque en el golpeo y resistencia aeróbica para mantener la velocidad de desplazamiento lateral.,3
-10,Pádel,"Actividad acíclica con alta densidad de impactos. Exige reflejos rápidos, resistencia a la fatiga periférica en miembros superiores y agilidad para resolver trayectorias parabólicas impredecibles.",3
+1,Deportes de Equipo,"Sistemas dinámicos de alta intensidad. Exige sinergia táctica, comunicación no verbal inmediata y sincronización de patrones biomecánicos para lograr superioridad.",
+2,Deportes Individuales,Rendimiento biomecánico y consumo máximo de oxígeno en un solo sujeto. La autorregulación fisiológica y la economía de esfuerzo son cruciales para el éxito.,
+3,Deportes de Raqueta,Disciplinas acíclicas con sprints y coordinación óculo-manual extrema. Exigen propiocepción reactiva y alta tolerancia a la fatiga del sistema nervioso central.,
+11,Deportes de Combate,"Enfrentamiento cuerpo a cuerpo. Predomina el sistema anaeróbico láctico, exigiendo gestión del estrés fisiológico y anticipación de patrones motores bajo presión.",
+17,Deportes de Fuerza,"Movilización de cargas externas máximas. Reclutamiento total de unidades motoras de contracción rápida, alta tensión mecánica y adaptación del sistema nervioso.",
+4,Deportes de Balón,"Control cinemático de un móvil. Exige agilidad reactiva, fuerza explosiva en espacios reducidos y toma de decisiones bajo severa presión metabólica y psicológica.",1
+7,Natación,"Desplazamiento hidrodinámico en medio denso. Desarrolla hipertrofia concéntrica, eficiencia respiratoria restrictiva y técnica milimétrica para reducir resistencia.",2
+8,Atletismo,"Evaluación de capacidades condicionales, desde velocidad al fondo. Combina alta eficiencia de sistemas energéticos con la expresión técnica del patrón de marcha.",2
+9,Tenis,"Ratios esfuerzo-pausa variables. Usa la activación secuencial de la cadena cinética para generar torque, exigiendo gran resistencia neuromuscular periférica.",3
+10,Pádel,"Actividad acíclica de distancias cortas. Exige reflejos rápidos para resolver trayectorias rebotadas, predominio anaeróbico aláctico y fuerte impacto articular.",3
+13,Boxeo,"Acciones de percusión continua. Exige resistencia a la fatiga neuromuscular, alta explosividad en el tren superior, reflejos periféricos y movilidad de piernas.",11
+15,Ciclismo,"Actividad cíclica en cadena cerrada. Exige alta eficiencia mitocondrial, elevación del umbral de lactato y aerodinámica para mantener una gran producción de vatios.",2
+16,Gimnasia Artística,"Ejecución acrobática compleja. Exige flexibilidad extrema, control preciso del centro de masa y niveles de fuerza relativa superiores a cualquier otra disciplina.",2
+18,Halterofilia,Movimientos balísticos de alta complejidad. Máxima expresión de potencia (fuerza x velocidad). Requiere coordinación intermuscular y gran movilidad articular activa.,17
+23,Artes Marciales de Agarre,"Combate enfocado en proyecciones y sumisiones. Combina control posicional y manipulación articular, exigiendo extrema resistencia muscular isocinética y base de apoyo.",11
+5,Fútbol,Deporte intermitente de metabolismo mixto. Alterna fases aeróbicas y anaeróbicas alácticas. Exige tolerancia al daño muscular por contracciones excéntricas.,4
+6,Baloncesto,"Esfuerzos intermitentes de máxima intensidad. Requiere capacidad glucolítica, potencia pliométrica continua para saltos verticales y precisión neuromotora bajo fatiga.",4
+14,Voleibol,"Deporte de red intermitente. Exige altísima capacidad pliométrica para saltos verticales, tiempo de vuelo maximizado y anticipación visual ante trayectorias rápidas.",4
+12,Judo,"Uso biomecánico de palancas para alterar el centro de gravedad. Demanda fuerza isométrica, propiocepción dinámica y fuerza explosiva desde posiciones de desventaja.",23
+21,Carreras de Velocidad,Pruebas de atletismo cortas. Dependencia absoluta del metabolismo anaeróbico aláctico y del reclutamiento sincrónico de fibras rápidas tipo IIb en un tiempo mínimo.,8
+19,Fútbol Sala,"Versión compacta de gran intensidad. Multiplica la frecuencia de transiciones, exigiendo un sistema de fosfágenos hiperactivo y decisiones instantáneas en poco espacio.",5
+20,Fútbol Playa,Juego en arena que anula el ciclo estiramiento-acortamiento. Provoca extremo desgaste de la musculatura estabilizadora inferior y exige alto nivel de control aéreo.,5
+22,100 Metros Lisos,"Máxima aceleración humana. Requiere tiempo de contacto mínimo con el suelo, perfecta biomecánica de zancada y extrema resistencia a la pérdida de velocidad al final.",21
+24,Judo Deportivo,Versión competitiva que penaliza la inactividad y premia proyecciones de amplitud. Exige una gestión táctica del agarre (Kumikata) de altísima exigencia física.,12

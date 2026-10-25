@@ -5,131 +5,185 @@ import random
 from datetime import datetime, timedelta
 
 ## -- ## -- ## -- ## --| DATOS BASE |-- ## -- ## -- ## -- ##
-NOMBRES = ['Laura', 'Carlos', 'Marta', 'David', 'Lucía', 'Jorge', 'Ana', 'José', 'Sofía', 'Pablo', 'Elena', 'Diego']
-APELLIDOS = ['García', 'Fernández', 'González', 'Rodríguez', 'López', 'Martínez', 'Sánchez', 'Pérez', 'Gómez', 'Martín']
-CALLES = ['Gran Vía', 'Calle Mayor', 'Avenida de América', 'Paseo del Prado', 'Calle Alcalá', 'Ronda de Atocha']
-DISCIPLINAS = [
-    (1, 'Deportes de Equipo', 'Sistemas dinámicos complejos con interacciones intermitentes de alta intensidad. Requiere sinergia táctica, toma de decisiones bajo estrés y perfiles fisiológicos híbridos (aeróbico-anaeróbico).', None),
-    (2, 'Deportes Individuales', 'Actividades de ciclo cerrado o abierto donde el rendimiento biomecánico y la eficiencia del consumo máximo de oxígeno (VO2 máx) o la potencia aláctica recaen en un solo sujeto.', None),
-    (3, 'Deportes de Raqueta', 'Disciplinas acíclicas caracterizadas por sprints cortos, frenadas excéntricas, cambios de dirección (COD) y coordinación óculo-manual de alta frecuencia temporal.', None),
-    (4, 'Deportes de Balón', 'Subcategoría de equipo centrada en el control cinemático de un móvil. Exige desarrollo de la propiocepción, agilidad reactiva y aplicación de fuerza explosiva en tren inferior y superior.', 1),
-    (5, 'Fútbol', 'Deporte intermitente. Demanda un metabolismo mixto con predominancia aeróbica para la recuperación, intercalado con acciones anaeróbicas alácticas (sprints, saltos, golpeos) y tolerancia a la acumulación de lactato.', 4),
-    (6, 'Baloncesto', 'Disciplina caracterizada por esfuerzos intermitentes de máxima intensidad. Requiere alta capacidad glucolítica, potencia pliométrica para el salto vertical y resistencia a la fatiga neuromuscular.', 4),
-    (7, 'Natación', 'Desplazamiento hidrodinámico que minimiza el drag (resistencia al avance). Desarrolla hipertrofia concéntrica del tren superior, eficiencia cardiorrespiratoria y adaptación a la hipoxia moderada.', 2),
-    (8, 'Atletismo', 'Evaluación pura de las capacidades condicionales. Abarca desde la expresión máxima de la vía de los fosfágenos (velocidad) hasta la optimización de la beta-oxidación de grasas (fondo).', 2),
-    (9, 'Tenis', 'Deporte intermitente de ratios esfuerzo-pausa variables (ej. 1:3). Depende de la cadena cinética para generar torque en el golpeo y resistencia aeróbica para mantener la velocidad de desplazamiento lateral.', 3),
-    (10, 'Pádel', 'Actividad acíclica con alta densidad de impactos. Exige reflejos rápidos, resistencia a la fatiga periférica en miembros superiores y agilidad para resolver trayectorias parabólicas impredecibles.', 3)
+NOMBRES = [
+    'Alejandro', 'Daniel', 'Pablo', 'David', 'Adrián', 'Álvaro', 'Javier', 'Carlos', 'Sergio', 'Jorge',
+    'Hugo', 'Mateo', 'Mario', 'Diego', 'Manuel', 'Miguel', 'Antonio', 'José', 'Juan', 'Francisco',
+    'Andrés', 'Guillermo', 'Marcos', 'Iker', 'Lucas', 'Nicolás', 'Martín', 'Leo', 'Víctor', 'Raúl',
+    'Lucía', 'María', 'Paula', 'Sara', 'Carla', 'Marta', 'Julia', 'Alba', 'Daniela', 'Sofía',
+    'Ana', 'Elena', 'Laura', 'Carmen', 'Valeria', 'Noa', 'Rosa', 'Isabel', 'Raquel', 'Patricia',
+    'Teresa', 'Claudia', 'Irene', 'Andrea', 'Natalia', 'Marina', 'Cristina', 'Silvia', 'Eva', 'Beatriz'
 ]
-MATERIALES = ['Balón', 'Raqueta', 'Colchoneta', 'Pesas', 'Cinta', 'Red', 'Cronómetro', 'Silbato']
-TIPOS_INSTALACION = ['Pabellón', 'Gimnasio', 'Piscina', 'Pista de Atletismo', 'Cancha', 'Sala Polivalente']
+APELLIDOS = [
+    'García', 'Fernández', 'González', 'Rodríguez', 'López', 'Martínez', 'Sánchez', 'Pérez', 'Gómez', 'Martín',
+    'Jiménez', 'Ruiz', 'Hernández', 'Díaz', 'Moreno', 'Muñoz', 'Álvarez', 'Romero', 'Alonso', 'Gutiérrez',
+    'Navarro', 'Torres', 'Domínguez', 'Vázquez', 'Ramos', 'Gil', 'Ramírez', 'Serrano', 'Blanco', 'Molina',
+    'Morales', 'Suárez', 'Ortega', 'Delgado', 'Castro', 'Ortiz', 'Rubio', 'Marín', 'Sanz', 'Núñez',
+    'Iglesias', 'Medina', 'Garrido', 'Cortés', 'Castillo', 'Santos', 'Lozano', 'Guerrero', 'Cano', 'Prieto'
+]
+CALLES = [
+    'Ronda da Muralla', 'Rúa do Franco', 'Rúa Nova', 'Rúa do Vilar', 'Rúa da Raíña',
+    'Rúa do Príncipe', 'Rúa de Urzáiz', 'Rúa Rosalía de Castro', 'Avenida de Samil',
+    'Rúa Real', 'Ronda de Outeiro', 'Avenida de Arteixo', 'Cantón Grande',
+    'Rúa da Oliva', 'Rúa Benito Corbal', 'Rúa do Paseo', 'Avenida da Habana',
+    'Rúa de San Pedro', 'Avenida de Castelao', 'Rúa de San Andrés', 'Avenida das Américas',
+    'Rúa do Progreso', 'Rúa Camiño Francés', 'Avenida de Fisterra', 'Rúa das Orfas',
+    'Praza de María Pita', 'Praza do Obradoiro', 'Rúa Policarpo Sanz', 'Avenida de Buenos Aires',
+    'Rúa Nova de Abaixo', 'Rúa Concepción Arenal', 'Rúa Xeneral Pardiñas', 'Avenida de Camelias'
+]
+DISCIPLINAS = [
+    # Nivel 1 (Raíz)
+    (1, 'Deportes de Equipo', 'Sistemas dinámicos de alta intensidad. Exige sinergia táctica, comunicación no verbal inmediata y sincronización de patrones biomecánicos para lograr superioridad.', None),
+    (2, 'Deportes Individuales', 'Rendimiento biomecánico y consumo máximo de oxígeno en un solo sujeto. La autorregulación fisiológica y la economía de esfuerzo son cruciales para el éxito.', None),
+    (3, 'Deportes de Raqueta', 'Disciplinas acíclicas con sprints y coordinación óculo-manual extrema. Exigen propiocepción reactiva y alta tolerancia a la fatiga del sistema nervioso central.', None),
+    (11, 'Deportes de Combate', 'Enfrentamiento cuerpo a cuerpo. Predomina el sistema anaeróbico láctico, exigiendo gestión del estrés fisiológico y anticipación de patrones motores bajo presión.', None),
+    (17, 'Deportes de Fuerza', 'Movilización de cargas externas máximas. Reclutamiento total de unidades motoras de contracción rápida, alta tensión mecánica y adaptación del sistema nervioso.', None),
+
+    # Nivel 2
+    (4, 'Deportes de Balón', 'Control cinemático de un móvil. Exige agilidad reactiva, fuerza explosiva en espacios reducidos y toma de decisiones bajo severa presión metabólica y psicológica.', 1),
+    (7, 'Natación', 'Desplazamiento hidrodinámico en medio denso. Desarrolla hipertrofia concéntrica, eficiencia respiratoria restrictiva y técnica milimétrica para reducir resistencia.', 2),
+    (8, 'Atletismo', 'Evaluación de capacidades condicionales, desde velocidad al fondo. Combina alta eficiencia de sistemas energéticos con la expresión técnica del patrón de marcha.', 2),
+    (9, 'Tenis', 'Ratios esfuerzo-pausa variables. Usa la activación secuencial de la cadena cinética para generar torque, exigiendo gran resistencia neuromuscular periférica.', 3),
+    (10, 'Pádel', 'Actividad acíclica de distancias cortas. Exige reflejos rápidos para resolver trayectorias rebotadas, predominio anaeróbico aláctico y fuerte impacto articular.', 3),
+    (13, 'Boxeo', 'Acciones de percusión continua. Exige resistencia a la fatiga neuromuscular, alta explosividad en el tren superior, reflejos periféricos y movilidad de piernas.', 11),
+    (15, 'Ciclismo', 'Actividad cíclica en cadena cerrada. Exige alta eficiencia mitocondrial, elevación del umbral de lactato y aerodinámica para mantener una gran producción de vatios.', 2),
+    (16, 'Gimnasia Artística', 'Ejecución acrobática compleja. Exige flexibilidad extrema, control preciso del centro de masa y niveles de fuerza relativa superiores a cualquier otra disciplina.', 2),
+    (18, 'Halterofilia', 'Movimientos balísticos de alta complejidad. Máxima expresión de potencia (fuerza x velocidad). Requiere coordinación intermuscular y gran movilidad articular activa.', 17),
+    (23, 'Artes Marciales de Agarre', 'Combate enfocado en proyecciones y sumisiones. Combina control posicional y manipulación articular, exigiendo extrema resistencia muscular isocinética y base de apoyo.', 11),
+
+    # Nivel 3
+    (5, 'Fútbol', 'Deporte intermitente de metabolismo mixto. Alterna fases aeróbicas y anaeróbicas alácticas. Exige tolerancia al daño muscular por contracciones excéntricas.', 4),
+    (6, 'Baloncesto', 'Esfuerzos intermitentes de máxima intensidad. Requiere capacidad glucolítica, potencia pliométrica continua para saltos verticales y precisión neuromotora bajo fatiga.', 4),
+    (14, 'Voleibol', 'Deporte de red intermitente. Exige altísima capacidad pliométrica para saltos verticales, tiempo de vuelo maximizado y anticipación visual ante trayectorias rápidas.', 4),
+    (12, 'Judo', 'Uso biomecánico de palancas para alterar el centro de gravedad. Demanda fuerza isométrica, propiocepción dinámica y fuerza explosiva desde posiciones de desventaja.', 23),
+    (21, 'Carreras de Velocidad', 'Pruebas de atletismo cortas. Dependencia absoluta del metabolismo anaeróbico aláctico y del reclutamiento sincrónico de fibras rápidas tipo IIb en un tiempo mínimo.', 8),
+
+    # Nivel 4
+    (19, 'Fútbol Sala', 'Versión compacta de gran intensidad. Multiplica la frecuencia de transiciones, exigiendo un sistema de fosfágenos hiperactivo y decisiones instantáneas en poco espacio.', 5),
+    (20, 'Fútbol Playa', 'Juego en arena que anula el ciclo estiramiento-acortamiento. Provoca extremo desgaste de la musculatura estabilizadora inferior y exige alto nivel de control aéreo.', 5),
+    (22, '100 Metros Lisos', 'Máxima aceleración humana. Requiere tiempo de contacto mínimo con el suelo, perfecta biomecánica de zancada y extrema resistencia a la pérdida de velocidad al final.', 21),
+    (24, 'Judo Deportivo', 'Versión competitiva que penaliza la inactividad y premia proyecciones de amplitud. Exige una gestión táctica del agarre (Kumikata) de altísima exigencia física.', 12)
+]
+MATERIALES = [
+    'Balón', 'Raqueta', 'Colchoneta', 'Pesas', 'Cinta', 'Red', 'Cronómetro', 'Silbato',
+    'Barra Olímpica', 'Discos Bumper', 'Mancuernas Hexagonales', 'Kettlebell', 
+    'Bandas de Resistencia', 'TRX (Sistema de Suspensión)', 'Cajón Pliométrico', 
+    'Fitball', 'Foam Roller (Rodillo de Espuma)', 'Vallas de Agilidad', 'Conos de Señalización',
+    'Chaleco Lastrado', 'Pulsómetro', 'Cuerda de Salto', 'Bosu', 'Medidor de Lactato'
+]
+TIPOS_INSTALACION = [
+    'Pabellón', 'Gimnasio', 'Piscina Olímpica', 'Pista de Atletismo', 'Cancha', 'Sala Polivalente',
+    'Tatami de Artes Marciales', 'Campo de Césped Artificial', 'Campo de Césped Natural',
+    'Pista de Pádel', 'Pista de Tenis de Tierra Batida', 'Sala de Ciclo Indoor', 
+    'Zona de Halterofilia (Drop Zone)', 'Rocódromo', 'Piscina de Rehabilitación', 
+    'Pista Polideportiva Exterior', 'Pista de Vóley Playa'
+]
 DESC_ACTIVIDADES = [
-    'Sesión orientada al desarrollo de hipertrofia miofibrilar y fuerza máxima.',
-    'Entrenamiento HIIT (High-Intensity Interval Training) para adaptación metabólica.',
-    'Protocolo de recuperación activa, liberación miofascial y movilidad articular.',
-    'Ciclo de trabajo de resistencia aeróbica extensiva (Zonas 1-2).',
-    'Simulación táctica con estrés condicional y trabajo de agilidad reactiva.'
+    'Sesión orientada al desarrollo de hipertrofia miofibrilar.',
+    'Entrenamiento HIIT para adaptación metabólica.',
+    'Protocolo de recuperación activa y movilidad articular.',
+    'Ciclo de trabajo de resistencia aeróbica extensiva.',
+    'Simulación táctica con estrés condicional.',
+    'Trabajo de fuerza máxima con foco en el reclutamiento de unidades motoras.',
+    'Sesión de pliometría enfocada en la optimización del ciclo estiramiento-acortamiento.',
+    'Desarrollo de la potencia aeróbica máxima (PAM) mediante series fraccionadas cortas.',
+    'Entrenamiento técnico-táctico en espacios reducidos para agilizar la toma de decisiones.',
+    'Acondicionamiento neuromuscular específico enfocado en la prevención de lesiones articulares.',
+    'Trabajo de propiocepción y estabilidad del core en superficies inestables.',
+    'Sesión de resistencia anaeróbica láctica con alta acumulación de metabolitos.',
+    'Desarrollo de la fuerza explosiva y velocidad de reacción ante estímulos visuales y auditivos.',
+    'Evaluación condicional mediante test de 1RM y control de velocidad de ejecución (VBT).',
+    'Sesión de flexibilidad activa e inhibición autogénica para la mejora del rango de movimiento (ROM).'
 ]
 DESC_MATERIALES = [
-    'Equipamiento homologado por federación internacional con desgaste medio.',
-    'Implemento diseñado para minimizar el riesgo de lesión por estrés repetitivo.',
-    'Dispositivo para sobrecarga progresiva y adaptación neuromuscular.',
-    'Material auxiliar para monitorización y control de cargas mecánicas.'
+    'Equipamiento homologado por federación con desgaste medio.',
+    'Implemento diseñado para minimizar el riesgo de lesión.',
+    'Dispositivo para sobrecarga y adaptación neuromuscular.',
+    'Material auxiliar para monitorización de cargas.',
+    'Material de última generación calibrado específicamente para competiciones oficiales.',
+    'Dispositivo de telemetría deportiva para el control de variables cinemáticas en tiempo real.',
+    'Equipamiento de base inestable para trabajo propioceptivo y activación de la musculatura estabilizadora.',
+    'Superficie de absorción de impactos diseñada para reducir la carga mecánica articular.',
+    'Implemento de carga elástica progresiva para picos de tensión isométrica en fases finales del movimiento.',
+    'Accesorio biomecánico para la restricción o facilitación específica de rangos de movimiento (ROM).',
+    'Elemento de fricción modificada para optimizar el agarre manual y la transferencia de fuerzas.',
+    'Equipamiento pesado destinado a la estimulación mecánica del sistema óseo y tendinoso.'
 ]
 
-
-## -- ## -- ## -- ## --| GENERACION DE DATOS |-- ## -- ## -- ## -- ##
+## -- ## -- ## -- ## --| GENERACION MASIVA |-- ## -- ## -- ## -- ##
 def main():
-
-    #----| 1. Generar Campus
+    #1. Generar 5 Campus
     campuses = [
-        [1, 'Campus Santiago Norte', 'Santiago'],
-        [2, 'Campus Santiago Sur', 'Santiago'],
-        [3, 'Campus Lugo', 'Lugo']
+    [1, 'Campus Santiago Norte', 'Santiago'],
+    [2, 'Campus Santiago Sur', 'Santiago'],
+    [3, 'Campus Lugo', 'Lugo'],
+    [4, 'Campus Vigo', 'Vigo'],
+    [5, 'Campus Coruña', 'Coruña']
+
     ]
 
-    #----| 2. Generar Instalaciones
+    #2. Generar 50 Instalaciones
     instalaciones = []
-    for i in range(1, 16):
-        capacidad = random.randint(20, 500)
-        superficie = round(random.uniform(100.0, 5000.0), 2)
-        id_campus = random.randint(1, len(campuses))
-        tipo = random.choice(TIPOS_INSTALACION)
-        instalaciones.append([i, f'{tipo} {chr(64+i)}', capacidad, id_campus, f'Sector {chr(64+i)}', superficie])
-
-    #----| 3. Generar Usuarios (Monitores y Deportistas)
-    usuarios, monitores, deportistas = [], [], []
-    
-    for i in range(1, 101):
-        nombre = random.choice(NOMBRES)
-        apellido1 = random.choice(APELLIDOS)
-        apellido2 = random.choice(APELLIDOS)
-        correo = f'{nombre.lower()}.{apellido1.lower()}{i}@gmail.com'
-        calle = random.choice(CALLES)
-        numero = str(random.randint(1, 150))
-        piso = f"{random.randint(1, 10)} {random.choice(['A','B','C'])}"
-        id_campus = random.randint(1, len(campuses))
-        
-        #Añadimos todo a usuarios
-        usuarios.append([i, nombre, f'{apellido1} {apellido2}', correo, calle, numero, piso, id_campus])
-        #Luego añadimos monitores y deportistas
-        if i <= 20: monitores.append([i, random.choice(DISCIPLINAS)[1], random.choice(['Grado CAFyD', 'TAFAD', 'TSEAS'])])
-        else: deportistas.append([i, random.choice([False, False, True, False, False])]) #20% de elite
-
-    #----| 4. Generar Disciplinas
-    disciplinas = []
-    for d_id, nombre, desc, padre in DISCIPLINAS:
-        disciplinas.append([d_id, nombre, desc, padre])
-
-    #----| 5. Generar Actividades
-    actividades = []
     for i in range(1, 51):
-        ini = datetime(2026, 10, 1) + timedelta(days=random.randint(0, 60), hours=random.randint(8, 20))
-        fin = ini + timedelta(hours=random.choice([1, 1.5, 2]))
-        plazas = random.randint(10, 50)
-        desc_act = random.choice(DESC_ACTIVIDADES)
+        instalaciones.append([
+            i, f'{random.choice(TIPOS_INSTALACION)} {i}', random.randint(50, 1000), 
+            random.randint(1, len(campuses)), f'Sector {chr(65 + (i % 26))}', round(random.uniform(200.0, 10000.0), 2)
+        ])
+
+    #3. Generar 10.000 Usuarios (2.000 Monitores, 8.000 Deportistas)
+    usuarios, monitores, deportistas = [], [], []
+    for i in range(1, 10001):
+        usuarios.append([
+            i, random.choice(NOMBRES), f'{random.choice(APELLIDOS)} {random.choice(APELLIDOS)}', 
+            f'user{i}@gmail.com', random.choice(CALLES), str(random.randint(1, 200)), 
+            f"{random.randint(1, 15)} {random.choice(['A','B','C'])}", random.randint(1, len(campuses))
+        ])
+        if i <= 2000:
+            monitores.append([i, random.choice(DISCIPLINAS)[1], random.choice(['Grado CAFyD', 'TAFAD', 'TSEAS'])])
+        else:
+            deportistas.append([i, random.choices([True, False], weights=[20, 80])[0]]) #20% élite
+
+    #4. Disciplinas
+    disciplinas = [[d[0], d[1], d[2], d[3]] for d in DISCIPLINAS]
+
+    #5. Generar 20.000 Actividades
+    actividades = []
+    for i in range(1, 20001):
+        ini = datetime(2026, 1, 1) + timedelta(days=random.randint(0, 300), hours=random.randint(8, 20))
         actividades.append([
-            i, f'Sesión {i}', desc_act, 
-            ini.strftime('%Y-%m-%d %H:%M:%S'), fin.strftime('%Y-%m-%d %H:%M:%S'), 
-            plazas, random.randint(1, len(instalaciones)), 
-            random.randint(1, len(disciplinas)), random.randint(1, 20)
+            i, f'Sesión numero {i}', random.choice(DESC_ACTIVIDADES), 
+            ini.strftime('%Y-%m-%d %H:%M:%S'), (ini + timedelta(hours=random.choice([1, 2]))).strftime('%Y-%m-%d %H:%M:%S'), 
+            random.randint(20, 100), random.randint(1, len(instalaciones)), 
+            random.randint(1, len(disciplinas)), random.randint(1, len(monitores))
         ])
 
-    #----| 6. Generar Materiales
+    #6. Generar 2.000 Materiales
     materiales = []
-    for i in range(1, 41):
-        total = random.randint(5, 50)
-        desc_mat = random.choice(DESC_MATERIALES)
+    for i in range(1, 2001):
+        total = random.randint(10, 100)
         materiales.append([
-            i, random.randint(1, len(instalaciones)), 
-            f'{random.choice(MATERIALES)} {i}', desc_mat, 
-            total, random.randint(0, total)
+            i, random.randint(1, len(instalaciones)), f'{random.choice(MATERIALES)} {i}', 
+            random.choice(DESC_MATERIALES), total, random.randint(0, total)
         ])
 
-    #----| 7. Generar Utiliza
-    utiliza, utiliza_set = [], set()
+    #7 y 8. Generar Utiliza e Inscripciones ultra-rápidas
+    utiliza, inscripciones = [], []
     for act in actividades:
-        m_inst = [m for m in materiales if m[1] == act[6]]
-        m_elegidos = random.sample(m_inst, k=min(random.randint(1, 3), len(m_inst))) or random.sample(materiales, k=random.randint(1, 3))
-        for m in m_elegidos:
-            if (act[0], m[0]) not in utiliza_set:
-                utiliza.append([act[0], m[0], random.randint(1, 5)])
-                utiliza_set.add((act[0], m[0]))
+        # Materiales usados por actividad
+        id_act, plazas = act[0], act[5]
+        mat_elegidos = random.sample(materiales, k=random.randint(1, 3))
+        for m in mat_elegidos:
+            utiliza.append([id_act, m[0], random.randint(1, 5)])
+        
+        # Inscripciones de deportistas
+        num_inscritos = random.randint(5, plazas)
+        deps_elegidos = random.sample(deportistas, k=num_inscritos)
+        fecha_insc = (datetime.strptime(act[3], '%Y-%m-%d %H:%M:%S') - timedelta(days=random.randint(1, 10))).strftime('%Y-%m-%d %H:%M:%S')
+        for d in deps_elegidos:
+            inscripciones.append([id_act, d[0], fecha_insc])
 
-    #----| 8. Generar Inscripciones
-    inscripciones, inscripcion_set = [], set()
-    for act in actividades:
-        num_inscritos = random.randint(1, act[5])
-        d_elegidos = random.sample(deportistas, k=min(num_inscritos, len(deportistas)))
-        for d in d_elegidos:
-            if (act[0], d[0]) not in inscripcion_set:
-                act_ini = datetime.strptime(act[3], '%Y-%m-%d %H:%M:%S')
-                fecha_insc = act_ini - timedelta(days=random.randint(1, 15), hours=random.randint(0, 23))
-                inscripciones.append([act[0], d[0], fecha_insc.strftime('%Y-%m-%d %H:%M:%S')])
-                inscripcion_set.add((act[0], d[0]))
-
-    #----| Exportación
+    #----| Exportación a carpetas
     exportaciones = {
-        'campus.csv': (['id_campus', 'nombre', 'localizacion'], campuses),
+        'Campus.csv': (['id_campus', 'nombre', 'localizacion'], campuses),
         'instalacion.csv': (['id_instalacion', 'nombre', 'capacidad', 'id_campus', 'localizacion', 'superficie'], instalaciones),
         'usuario.csv': (['id_usuario', 'nombre', 'apellidos', 'correo', 'dir_calle', 'dir_numero', 'dir_piso', 'id_campus'], usuarios),
         'monitor.csv': (['id_usuario', 'especialidad', 'titulacion'], monitores),
@@ -141,15 +195,16 @@ def main():
         'inscripcion.csv': (['id_actividad', 'id_deportista', 'fecha_inscripcion'], inscripciones)
     }
 
-    carpeta_salida = './relacional'
-    os.makedirs(carpeta_salida, exist_ok=True)
-    for nombre, (headers, filas) in exportaciones.items():
-        ruta_archivo = os.path.join(carpeta_salida, nombre)
-        with open(ruta_archivo, 'w', newline='', encoding='utf-8') as f:
-            writer = csv.writer(f)
-            writer.writerow(headers)
-            filas_limpias = [[elem if elem is not None else '' for elem in fila] for fila in filas]
-            writer.writerows(filas_limpias) 
+    # Guardar en las 3 carpetas para pruebas de rendimiento
+    carpetas = ['./data/relacional']
+    for carpeta in carpetas:
+        os.makedirs(carpeta, exist_ok=True)
+        for nombre, (headers, filas) in exportaciones.items():
+            ruta_archivo = os.path.join(carpeta, nombre)
+            with open(ruta_archivo, 'w', newline='', encoding='utf-8') as f:
+                writer = csv.writer(f)
+                writer.writerow(headers)
+                writer.writerows([[e if e is not None else '' for e in fila] for fila in filas])
 
 if __name__ == '__main__':
     main()

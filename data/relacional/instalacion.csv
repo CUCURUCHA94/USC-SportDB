@@ -1,16 +1,51 @@
 id_instalacion,nombre,capacidad,id_campus,localizacion,superficie
-1,Pabellón A,376,3,Sector A,1867.41
-2,Pabellón B,32,1,Sector B,3491.95
-3,Sala Polivalente C,286,3,Sector C,173.1
-4,Gimnasio D,54,2,Sector D,1269.57
-5,Sala Polivalente E,473,1,Sector E,3280.81
-6,Sala Polivalente F,59,1,Sector F,3701.67
-7,Pista de Atletismo G,449,1,Sector G,991.19
-8,Pabellón H,440,3,Sector H,2024.59
-9,Pabellón I,264,1,Sector I,4776.92
-10,Pabellón J,363,2,Sector J,1946.03
-11,Pista de Atletismo K,208,1,Sector K,1797.22
-12,Gimnasio L,103,2,Sector L,3536.16
-13,Sala Polivalente M,317,2,Sector M,408.22
-14,Piscina N,314,3,Sector N,114.1
-15,Pista de Atletismo O,332,2,Sector O,413.42
+1,Pista de Vóley Playa 1,463,4,Sector B,7618.8
+2,Sala Polivalente 2,983,1,Sector C,5996.98
+3,Rocódromo 3,921,1,Sector D,3719.1
+4,Piscina Olímpica 4,550,3,Sector E,8435.63
+5,Gimnasio 5,84,5,Sector F,5745.33
+6,Sala Polivalente 6,237,1,Sector G,6331.4
+7,Pista Polideportiva Exterior 7,78,2,Sector H,9095.28
+8,Pista de Atletismo 8,691,1,Sector I,4877.38
+9,Pista de Vóley Playa 9,632,2,Sector J,1269.22
+10,Pista de Atletismo 10,96,5,Sector K,4865.25
+11,Campo de Césped Natural 11,705,3,Sector L,8871.75
+12,Pabellón 12,320,5,Sector M,9984.69
+13,Campo de Césped Natural 13,905,4,Sector N,9994.76
+14,Pabellón 14,235,3,Sector O,7371.55
+15,Campo de Césped Natural 15,637,3,Sector P,6190.49
+16,Pista de Tenis de Tierra Batida 16,327,2,Sector Q,6344.98
+17,Zona de Halterofilia (Drop Zone) 17,621,3,Sector R,5542.29
+18,Zona de Halterofilia (Drop Zone) 18,132,1,Sector S,5447.12
+19,Tatami de Artes Marciales 19,669,2,Sector T,1870.86
+20,Pista Polideportiva Exterior 20,609,4,Sector U,329.91
+21,Sala de Ciclo Indoor 21,417,3,Sector V,3265.75
+22,Campo de Césped Artificial 22,390,5,Sector W,1238.43
+23,Sala de Ciclo Indoor 23,224,3,Sector X,2369.12
+24,Gimnasio 24,835,3,Sector Y,6448.29
+25,Pista de Pádel 25,480,5,Sector Z,4812.84
+26,Campo de Césped Artificial 26,750,4,Sector A,6961.0
+27,Pista de Tenis de Tierra Batida 27,951,5,Sector B,454.97
+28,Sala Polivalente 28,483,2,Sector C,7017.84
+29,Pabellón 29,853,4,Sector D,4501.33
+30,Pista de Vóley Playa 30,198,3,Sector E,3236.63
+31,Pista de Tenis de Tierra Batida 31,951,2,Sector F,5123.05
+32,Rocódromo 32,531,3,Sector G,8114.66
+33,Sala de Ciclo Indoor 33,674,1,Sector H,2267.98
+34,Campo de Césped Natural 34,648,5,Sector I,5605.77
+35,Cancha 35,304,3,Sector J,8950.99
+36,Pista de Atletismo 36,557,2,Sector K,4329.08
+37,Pista Polideportiva Exterior 37,727,2,Sector L,5092.62
+38,Campo de Césped Natural 38,181,1,Sector M,6828.59
+39,Pabellón 39,339,4,Sector N,6953.04
+40,Pista de Pádel 40,384,5,Sector O,4978.45
+41,Piscina de Rehabilitación 41,699,1,Sector P,2147.93
+42,Pista de Vóley Playa 42,51,3,Sector Q,417.52
+43,Pista de Pádel 43,671,3,Sector R,2880.41
+44,Sala Polivalente 44,245,4,Sector S,8205.77
+45,Pista de Atletismo 45,735,4,Sector T,7286.95
+46,Piscina Olímpica 46,486,1,Sector U,8633.64
+47,Cancha 47,433,5,Sector V,6797.6
+48,Zona de Halterofilia (Drop Zone) 48,597,2,Sector W,4055.9
+49,Tatami de Artes Marciales 49,512,4,Sector X,2622.42
+50,Sala de Ciclo Indoor 50,954,5,Sector Y,6791.78

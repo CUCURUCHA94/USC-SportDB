@@ -1,21 +1,2001 @@
 id_usuario,especialidad,titulacion
-1,Deportes de Raqueta,TAFAD
-2,Deportes Individuales,TAFAD
-3,Atletismo,TAFAD
-4,Fútbol,TSEAS
-5,Natación,TAFAD
-6,Baloncesto,Grado CAFyD
-7,Fútbol,TSEAS
-8,Deportes de Raqueta,TSEAS
-9,Atletismo,Grado CAFyD
-10,Deportes de Balón,Grado CAFyD
-11,Baloncesto,Grado CAFyD
-12,Deportes de Balón,Grado CAFyD
-13,Fútbol,TAFAD
-14,Tenis,TSEAS
-15,Atletismo,TSEAS
-16,Pádel,Grado CAFyD
-17,Deportes de Equipo,TAFAD
-18,Deportes de Balón,Grado CAFyD
-19,Deportes de Equipo,Grado CAFyD
-20,Fútbol,TSEAS
+1,Deportes de Equipo,Grado CAFyD
+2,Judo Deportivo,Grado CAFyD
+3,Deportes Individuales,Grado CAFyD
+4,Deportes de Raqueta,TSEAS
+5,Baloncesto,Grado CAFyD
+6,Fútbol Playa,TAFAD
+7,Deportes de Raqueta,Grado CAFyD
+8,Judo Deportivo,Grado CAFyD
+9,Ciclismo,TAFAD
+10,Tenis,TAFAD
+11,100 Metros Lisos,TAFAD
+12,Carreras de Velocidad,Grado CAFyD
+13,Deportes de Equipo,Grado CAFyD
+14,Deportes de Raqueta,Grado CAFyD
+15,Boxeo,Grado CAFyD
+16,Atletismo,Grado CAFyD
+17,Artes Marciales de Agarre,TAFAD
+18,Deportes de Equipo,TAFAD
+19,Carreras de Velocidad,TAFAD
+20,Deportes de Balón,Grado CAFyD
+21,Deportes de Balón,TSEAS
+22,Halterofilia,TAFAD
+23,Deportes Individuales,TSEAS
+24,Deportes de Fuerza,TSEAS
+25,Pádel,Grado CAFyD
+26,Deportes de Raqueta,TAFAD
+27,Pádel,Grado CAFyD
+28,Deportes de Fuerza,Grado CAFyD
+29,Deportes Individuales,TSEAS
+30,Deportes Individuales,Grado CAFyD
+31,Deportes Individuales,TSEAS
+32,100 Metros Lisos,TSEAS
+33,Fútbol Sala,Grado CAFyD
+34,Fútbol Playa,TAFAD
+35,Pádel,TSEAS
+36,Pádel,TSEAS
+37,Deportes de Balón,Grado CAFyD
+38,Halterofilia,Grado CAFyD
+39,Judo,TSEAS
+40,Deportes de Equipo,TSEAS
+41,Fútbol Playa,Grado CAFyD
+42,Baloncesto,TSEAS
+43,Deportes Individuales,TSEAS
+44,Boxeo,Grado CAFyD
+45,Fútbol,TSEAS
+46,Fútbol Sala,TSEAS
+47,Baloncesto,TAFAD
+48,Fútbol,Grado CAFyD
+49,Judo,Grado CAFyD
+50,Baloncesto,TAFAD
+51,Baloncesto,TAFAD
+52,Judo,TAFAD
+53,Pádel,Grado CAFyD
+54,Deportes de Fuerza,Grado CAFyD
+55,Voleibol,Grado CAFyD
+56,Voleibol,Grado CAFyD
+57,Deportes de Equipo,Grado CAFyD
+58,Deportes de Combate,TAFAD
+59,Judo Deportivo,Grado CAFyD
+60,Deportes de Raqueta,TAFAD
+61,100 Metros Lisos,Grado CAFyD
+62,Ciclismo,Grado CAFyD
+63,Fútbol Playa,TSEAS
+64,Judo,TSEAS
+65,Voleibol,Grado CAFyD
+66,Baloncesto,TSEAS
+67,Gimnasia Artística,TSEAS
+68,Tenis,TSEAS
+69,Gimnasia Artística,TAFAD
+70,Deportes de Balón,TAFAD
+71,Baloncesto,TAFAD
+72,Deportes de Fuerza,TAFAD
+73,Ciclismo,TAFAD
+74,Boxeo,TSEAS
+75,Judo,Grado CAFyD
+76,100 Metros Lisos,TAFAD
+77,Deportes de Combate,Grado CAFyD
+78,Judo Deportivo,TAFAD
+79,Deportes Individuales,TSEAS
+80,Halterofilia,TSEAS
+81,Voleibol,TSEAS
+82,Natación,Grado CAFyD
+83,100 Metros Lisos,Grado CAFyD
+84,Natación,TSEAS
+85,Carreras de Velocidad,TAFAD
+86,Natación,TAFAD
+87,Fútbol,TAFAD
+88,Tenis,Grado CAFyD
+89,Deportes de Fuerza,Grado CAFyD
+90,Fútbol,TSEAS
+91,Fútbol Sala,TAFAD
+92,Baloncesto,TSEAS
+93,Artes Marciales de Agarre,TAFAD
+94,100 Metros Lisos,Grado CAFyD
+95,Judo Deportivo,TSEAS
+96,Judo Deportivo,TAFAD
+97,100 Metros Lisos,Grado CAFyD
+98,Halterofilia,TSEAS
+99,Tenis,Grado CAFyD
+100,Atletismo,TSEAS
+101,Voleibol,TSEAS
+102,Fútbol,TAFAD
+103,Baloncesto,Grado CAFyD
+104,Fútbol Sala,Grado CAFyD
+105,Deportes de Combate,TSEAS
+106,Deportes de Raqueta,TSEAS
+107,Natación,TAFAD
+108,Deportes de Balón,TSEAS
+109,Deportes de Raqueta,TAFAD
+110,Boxeo,TAFAD
+111,Halterofilia,TSEAS
+112,Pádel,TSEAS
+113,Carreras de Velocidad,TAFAD
+114,Deportes de Fuerza,TAFAD
+115,Baloncesto,TAFAD
+116,Deportes de Fuerza,Grado CAFyD
+117,Deportes de Equipo,TAFAD
+118,Natación,TSEAS
+119,Deportes de Combate,TSEAS
+120,Artes Marciales de Agarre,TAFAD
+121,Deportes de Combate,Grado CAFyD
+122,Judo Deportivo,Grado CAFyD
+123,Fútbol Playa,TAFAD
+124,Deportes Individuales,TAFAD
+125,Fútbol,TAFAD
+126,Deportes de Balón,Grado CAFyD
+127,Fútbol,TAFAD
+128,Judo Deportivo,Grado CAFyD
+129,Deportes de Balón,TSEAS
+130,Gimnasia Artística,TAFAD
+131,Voleibol,TSEAS
+132,100 Metros Lisos,Grado CAFyD
+133,Baloncesto,Grado CAFyD
+134,Atletismo,TSEAS
+135,Halterofilia,Grado CAFyD
+136,Fútbol,Grado CAFyD
+137,Baloncesto,Grado CAFyD
+138,Atletismo,TAFAD
+139,Gimnasia Artística,Grado CAFyD
+140,Fútbol Sala,TAFAD
+141,Deportes Individuales,Grado CAFyD
+142,Gimnasia Artística,TSEAS
+143,Halterofilia,Grado CAFyD
+144,100 Metros Lisos,TSEAS
+145,100 Metros Lisos,TSEAS
+146,Deportes de Equipo,TSEAS
+147,Natación,TSEAS
+148,Fútbol Sala,Grado CAFyD
+149,Deportes Individuales,TSEAS
+150,Voleibol,TSEAS
+151,Deportes de Balón,TAFAD
+152,Judo,Grado CAFyD
+153,Judo Deportivo,Grado CAFyD
+154,Deportes de Balón,Grado CAFyD
+155,Deportes de Combate,Grado CAFyD
+156,100 Metros Lisos,Grado CAFyD
+157,Deportes de Fuerza,Grado CAFyD
+158,Deportes de Combate,TAFAD
+159,Tenis,Grado CAFyD
+160,Carreras de Velocidad,TAFAD
+161,Ciclismo,TAFAD
+162,Judo,TAFAD
+163,Halterofilia,TSEAS
+164,Deportes de Fuerza,Grado CAFyD
+165,Ciclismo,TSEAS
+166,100 Metros Lisos,TSEAS
+167,Pádel,Grado CAFyD
+168,Voleibol,Grado CAFyD
+169,Fútbol Sala,TAFAD
+170,Gimnasia Artística,Grado CAFyD
+171,Deportes de Equipo,TAFAD
+172,Ciclismo,TSEAS
+173,Deportes Individuales,Grado CAFyD
+174,Halterofilia,TAFAD
+175,100 Metros Lisos,TSEAS
+176,Deportes de Equipo,Grado CAFyD
+177,Deportes de Combate,Grado CAFyD
+178,Deportes de Balón,Grado CAFyD
+179,Judo,TAFAD
+180,Carreras de Velocidad,TAFAD
+181,Halterofilia,TSEAS
+182,Gimnasia Artística,Grado CAFyD
+183,Gimnasia Artística,Grado CAFyD
+184,Atletismo,Grado CAFyD
+185,100 Metros Lisos,Grado CAFyD
+186,Boxeo,Grado CAFyD
+187,Ciclismo,TSEAS
+188,Pádel,TSEAS
+189,Deportes de Fuerza,TAFAD
+190,Fútbol Sala,TAFAD
+191,Deportes de Equipo,Grado CAFyD
+192,Natación,Grado CAFyD
+193,Deportes de Raqueta,TAFAD
+194,Judo Deportivo,Grado CAFyD
+195,Fútbol Sala,Grado CAFyD
+196,Deportes de Raqueta,Grado CAFyD
+197,Boxeo,TAFAD
+198,Pádel,TAFAD
+199,Halterofilia,TAFAD
+200,Atletismo,Grado CAFyD
+201,Carreras de Velocidad,TSEAS
+202,Tenis,TAFAD
+203,Deportes de Balón,TAFAD
+204,Judo,TSEAS
+205,Atletismo,Grado CAFyD
+206,Artes Marciales de Agarre,TSEAS
+207,Judo,TSEAS
+208,Carreras de Velocidad,Grado CAFyD
+209,Natación,Grado CAFyD
+210,Baloncesto,Grado CAFyD
+211,Boxeo,Grado CAFyD
+212,Judo,TSEAS
+213,Halterofilia,Grado CAFyD
+214,Deportes de Balón,Grado CAFyD
+215,Deportes Individuales,TSEAS
+216,Deportes de Equipo,TSEAS
+217,Deportes Individuales,TSEAS
+218,Judo,Grado CAFyD
+219,Carreras de Velocidad,TSEAS
+220,Pádel,Grado CAFyD
+221,Baloncesto,Grado CAFyD
+222,Judo,Grado CAFyD
+223,Tenis,TAFAD
+224,Halterofilia,Grado CAFyD
+225,Tenis,TAFAD
+226,Fútbol Sala,Grado CAFyD
+227,Carreras de Velocidad,TSEAS
+228,Halterofilia,TSEAS
+229,Fútbol Sala,TSEAS
+230,Natación,TSEAS
+231,Boxeo,TAFAD
+232,Natación,TAFAD
+233,Natación,TSEAS
+234,Boxeo,TAFAD
+235,Judo,Grado CAFyD
+236,Fútbol,TSEAS
+237,Judo,TSEAS
+238,Deportes de Fuerza,TSEAS
+239,Deportes de Fuerza,TSEAS
+240,Deportes de Fuerza,Grado CAFyD
+241,Deportes de Combate,TSEAS
+242,Carreras de Velocidad,TAFAD
+243,Judo Deportivo,TAFAD
+244,Tenis,TSEAS
+245,Deportes de Balón,TAFAD
+246,Natación,Grado CAFyD
+247,Deportes de Raqueta,Grado CAFyD
+248,Fútbol Playa,TAFAD
+249,Baloncesto,TSEAS
+250,Judo Deportivo,Grado CAFyD
+251,Artes Marciales de Agarre,TAFAD
+252,Artes Marciales de Agarre,TSEAS
+253,Deportes de Raqueta,Grado CAFyD
+254,Pádel,TAFAD
+255,Judo,Grado CAFyD
+256,Carreras de Velocidad,Grado CAFyD
+257,100 Metros Lisos,TAFAD
+258,Fútbol,Grado CAFyD
+259,Tenis,TAFAD
+260,Judo,TSEAS
+261,Fútbol,TAFAD
+262,Ciclismo,TAFAD
+263,Artes Marciales de Agarre,TAFAD
+264,Deportes de Raqueta,Grado CAFyD
+265,Deportes de Raqueta,TAFAD
+266,Deportes de Raqueta,TSEAS
+267,Fútbol,Grado CAFyD
+268,Atletismo,Grado CAFyD
+269,Judo,Grado CAFyD
+270,Halterofilia,TAFAD
+271,Fútbol,TSEAS
+272,Artes Marciales de Agarre,TAFAD
+273,Deportes Individuales,TSEAS
+274,Atletismo,Grado CAFyD
+275,Carreras de Velocidad,Grado CAFyD
+276,Baloncesto,TAFAD
+277,Natación,TSEAS
+278,Pádel,TAFAD
+279,Deportes de Balón,TSEAS
+280,Gimnasia Artística,TAFAD
+281,Atletismo,TAFAD
+282,Carreras de Velocidad,Grado CAFyD
+283,Gimnasia Artística,Grado CAFyD
+284,Judo,TAFAD
+285,Fútbol,Grado CAFyD
+286,Boxeo,TSEAS
+287,Baloncesto,TAFAD
+288,Deportes de Raqueta,TSEAS
+289,Deportes de Raqueta,Grado CAFyD
+290,Deportes de Equipo,TSEAS
+291,Artes Marciales de Agarre,TSEAS
+292,Natación,Grado CAFyD
+293,Tenis,Grado CAFyD
+294,Deportes de Raqueta,TSEAS
+295,Deportes de Balón,TAFAD
+296,Artes Marciales de Agarre,TSEAS
+297,Ciclismo,TAFAD
+298,Fútbol Playa,TSEAS
+299,Atletismo,TSEAS
+300,Voleibol,TAFAD
+301,Deportes de Combate,TSEAS
+302,Artes Marciales de Agarre,TSEAS
+303,Judo,TAFAD
+304,Deportes de Combate,TAFAD
+305,Deportes de Fuerza,TSEAS
+306,Pádel,TAFAD
+307,Carreras de Velocidad,TSEAS
+308,100 Metros Lisos,TAFAD
+309,Deportes de Raqueta,TAFAD
+310,Pádel,TAFAD
+311,Deportes de Combate,TSEAS
+312,Pádel,TAFAD
+313,Deportes de Fuerza,TSEAS
+314,Pádel,TSEAS
+315,Judo Deportivo,Grado CAFyD
+316,Deportes de Combate,TAFAD
+317,Boxeo,TSEAS
+318,Ciclismo,TSEAS
+319,Deportes de Equipo,Grado CAFyD
+320,Pádel,Grado CAFyD
+321,Deportes de Balón,Grado CAFyD
+322,Deportes de Fuerza,Grado CAFyD
+323,Fútbol Playa,TAFAD
+324,Deportes de Raqueta,TSEAS
+325,Boxeo,TSEAS
+326,Judo,TSEAS
+327,Deportes Individuales,TSEAS
+328,Deportes Individuales,Grado CAFyD
+329,Deportes de Fuerza,Grado CAFyD
+330,Carreras de Velocidad,TAFAD
+331,Judo,TSEAS
+332,Deportes de Balón,TSEAS
+333,Boxeo,TAFAD
+334,Baloncesto,TSEAS
+335,Fútbol,Grado CAFyD
+336,Halterofilia,TAFAD
+337,100 Metros Lisos,Grado CAFyD
+338,Voleibol,TSEAS
+339,Deportes de Raqueta,Grado CAFyD
+340,Judo Deportivo,Grado CAFyD
+341,Halterofilia,TSEAS
+342,Deportes Individuales,TSEAS
+343,Atletismo,TAFAD
+344,Ciclismo,TAFAD
+345,Carreras de Velocidad,TAFAD
+346,Deportes de Equipo,TSEAS
+347,Ciclismo,TAFAD
+348,Carreras de Velocidad,TAFAD
+349,Pádel,Grado CAFyD
+350,Pádel,TSEAS
+351,Artes Marciales de Agarre,TAFAD
+352,Baloncesto,TAFAD
+353,Ciclismo,TSEAS
+354,Boxeo,TSEAS
+355,Fútbol Sala,TSEAS
+356,Baloncesto,Grado CAFyD
+357,Gimnasia Artística,TAFAD
+358,Deportes de Combate,TAFAD
+359,Pádel,TSEAS
+360,Carreras de Velocidad,TSEAS
+361,100 Metros Lisos,Grado CAFyD
+362,Deportes de Raqueta,TSEAS
+363,Carreras de Velocidad,TSEAS
+364,Deportes Individuales,Grado CAFyD
+365,Artes Marciales de Agarre,TAFAD
+366,100 Metros Lisos,TAFAD
+367,Fútbol,Grado CAFyD
+368,Deportes de Fuerza,TAFAD
+369,Tenis,TSEAS
+370,Voleibol,Grado CAFyD
+371,Deportes de Balón,TSEAS
+372,Tenis,TSEAS
+373,100 Metros Lisos,TAFAD
+374,Fútbol Playa,TSEAS
+375,Voleibol,TSEAS
+376,Deportes de Balón,TSEAS
+377,Deportes de Equipo,Grado CAFyD
+378,Fútbol,TSEAS
+379,Carreras de Velocidad,Grado CAFyD
+380,Ciclismo,TAFAD
+381,Baloncesto,Grado CAFyD
+382,Tenis,TAFAD
+383,Artes Marciales de Agarre,TAFAD
+384,Atletismo,TSEAS
+385,100 Metros Lisos,Grado CAFyD
+386,Judo,Grado CAFyD
+387,Tenis,TSEAS
+388,Ciclismo,TAFAD
+389,Boxeo,TSEAS
+390,Halterofilia,TSEAS
+391,Deportes de Equipo,TSEAS
+392,100 Metros Lisos,TSEAS
+393,Atletismo,Grado CAFyD
+394,Voleibol,TAFAD
+395,Deportes de Raqueta,TAFAD
+396,Deportes de Combate,TSEAS
+397,Fútbol,Grado CAFyD
+398,Gimnasia Artística,TAFAD
+399,Halterofilia,Grado CAFyD
+400,Ciclismo,TAFAD
+401,Voleibol,TAFAD
+402,100 Metros Lisos,Grado CAFyD
+403,Gimnasia Artística,TAFAD
+404,Deportes de Combate,TSEAS
+405,Voleibol,Grado CAFyD
+406,Deportes de Fuerza,TSEAS
+407,Deportes de Raqueta,TAFAD
+408,Fútbol,Grado CAFyD
+409,Pádel,Grado CAFyD
+410,Judo Deportivo,TSEAS
+411,Deportes de Balón,TAFAD
+412,Boxeo,TAFAD
+413,Tenis,Grado CAFyD
+414,Fútbol,TSEAS
+415,Deportes de Raqueta,TAFAD
+416,Baloncesto,TAFAD
+417,Natación,Grado CAFyD
+418,Deportes de Combate,TSEAS
+419,Carreras de Velocidad,Grado CAFyD
+420,100 Metros Lisos,TAFAD
+421,Halterofilia,TSEAS
+422,Boxeo,Grado CAFyD
+423,Judo,Grado CAFyD
+424,Gimnasia Artística,TAFAD
+425,Natación,TSEAS
+426,Voleibol,Grado CAFyD
+427,Fútbol,TAFAD
+428,Judo Deportivo,Grado CAFyD
+429,Ciclismo,TAFAD
+430,Halterofilia,TAFAD
+431,Voleibol,TSEAS
+432,Gimnasia Artística,TSEAS
+433,Halterofilia,Grado CAFyD
+434,Atletismo,TAFAD
+435,Fútbol Playa,TAFAD
+436,Voleibol,Grado CAFyD
+437,Ciclismo,Grado CAFyD
+438,Fútbol Sala,TSEAS
+439,Boxeo,TSEAS
+440,Atletismo,TAFAD
+441,Fútbol Playa,TSEAS
+442,Pádel,Grado CAFyD
+443,Gimnasia Artística,TSEAS
+444,Deportes de Raqueta,TSEAS
+445,Judo,TSEAS
+446,Pádel,TAFAD
+447,Fútbol,Grado CAFyD
+448,Fútbol Playa,TSEAS
+449,Deportes de Combate,TAFAD
+450,Deportes de Equipo,TSEAS
+451,Pádel,TSEAS
+452,100 Metros Lisos,TAFAD
+453,Fútbol,Grado CAFyD
+454,Boxeo,TSEAS
+455,Gimnasia Artística,TAFAD
+456,Deportes de Combate,Grado CAFyD
+457,100 Metros Lisos,TAFAD
+458,Baloncesto,Grado CAFyD
+459,Natación,Grado CAFyD
+460,Natación,Grado CAFyD
+461,Deportes de Raqueta,Grado CAFyD
+462,Artes Marciales de Agarre,TAFAD
+463,Halterofilia,TSEAS
+464,Atletismo,Grado CAFyD
+465,Judo Deportivo,Grado CAFyD
+466,Carreras de Velocidad,Grado CAFyD
+467,Fútbol Playa,TSEAS
+468,Atletismo,TAFAD
+469,Natación,TSEAS
+470,Tenis,TAFAD
+471,Pádel,TSEAS
+472,Gimnasia Artística,TAFAD
+473,Deportes de Combate,Grado CAFyD
+474,Deportes de Fuerza,TSEAS
+475,Pádel,TAFAD
+476,Ciclismo,TAFAD
+477,Ciclismo,TAFAD
+478,Artes Marciales de Agarre,Grado CAFyD
+479,Judo Deportivo,TAFAD
+480,Deportes de Combate,TSEAS
+481,Judo,Grado CAFyD
+482,Gimnasia Artística,Grado CAFyD
+483,Judo Deportivo,TSEAS
+484,Tenis,TSEAS
+485,Ciclismo,Grado CAFyD
+486,Deportes de Balón,Grado CAFyD
+487,Fútbol,TAFAD
+488,Voleibol,TAFAD
+489,Boxeo,Grado CAFyD
+490,100 Metros Lisos,TSEAS
+491,Judo,Grado CAFyD
+492,Deportes de Fuerza,TAFAD
+493,Fútbol,TAFAD
+494,Halterofilia,TAFAD
+495,Judo,TAFAD
+496,Fútbol,TAFAD
+497,100 Metros Lisos,TAFAD
+498,Carreras de Velocidad,Grado CAFyD
+499,Tenis,Grado CAFyD
+500,Deportes de Balón,Grado CAFyD
+501,Deportes de Balón,TSEAS
+502,Natación,Grado CAFyD
+503,Atletismo,TSEAS
+504,Judo,TAFAD
+505,Gimnasia Artística,TAFAD
+506,Deportes de Balón,Grado CAFyD
+507,Ciclismo,Grado CAFyD
+508,Judo Deportivo,TSEAS
+509,Baloncesto,TAFAD
+510,Deportes de Raqueta,TSEAS
+511,Voleibol,TAFAD
+512,Deportes de Combate,Grado CAFyD
+513,Fútbol,TSEAS
+514,Voleibol,TAFAD
+515,Halterofilia,TAFAD
+516,Judo,TAFAD
+517,Deportes Individuales,TSEAS
+518,Fútbol Playa,Grado CAFyD
+519,Fútbol Playa,Grado CAFyD
+520,Fútbol Sala,Grado CAFyD
+521,Fútbol Playa,TSEAS
+522,Baloncesto,TAFAD
+523,Pádel,Grado CAFyD
+524,Pádel,TSEAS
+525,Fútbol Sala,Grado CAFyD
+526,Tenis,Grado CAFyD
+527,Ciclismo,TSEAS
+528,Judo Deportivo,TAFAD
+529,Boxeo,TSEAS
+530,Atletismo,TSEAS
+531,Deportes de Combate,Grado CAFyD
+532,Judo Deportivo,Grado CAFyD
+533,Atletismo,Grado CAFyD
+534,Judo,TSEAS
+535,Boxeo,TAFAD
+536,Artes Marciales de Agarre,Grado CAFyD
+537,Deportes de Combate,Grado CAFyD
+538,Judo Deportivo,TAFAD
+539,Atletismo,TSEAS
+540,Fútbol Playa,Grado CAFyD
+541,Deportes de Balón,TAFAD
+542,Voleibol,TSEAS
+543,Artes Marciales de Agarre,TAFAD
+544,Pádel,TSEAS
+545,Fútbol Playa,TAFAD
+546,Deportes de Raqueta,TSEAS
+547,Deportes de Equipo,Grado CAFyD
+548,Judo,TSEAS
+549,Fútbol Playa,TAFAD
+550,Pádel,TAFAD
+551,Judo,TAFAD
+552,Baloncesto,TSEAS
+553,Pádel,TSEAS
+554,Ciclismo,TAFAD
+555,Carreras de Velocidad,TSEAS
+556,Fútbol,Grado CAFyD
+557,Deportes de Combate,TSEAS
+558,Baloncesto,TAFAD
+559,Artes Marciales de Agarre,Grado CAFyD
+560,Fútbol Playa,TAFAD
+561,Deportes de Fuerza,TAFAD
+562,Judo Deportivo,Grado CAFyD
+563,Judo,TAFAD
+564,Fútbol Sala,TAFAD
+565,Judo Deportivo,TSEAS
+566,Deportes de Equipo,Grado CAFyD
+567,Carreras de Velocidad,Grado CAFyD
+568,Deportes de Equipo,TAFAD
+569,Natación,TSEAS
+570,Carreras de Velocidad,Grado CAFyD
+571,Natación,TSEAS
+572,Atletismo,Grado CAFyD
+573,Judo,Grado CAFyD
+574,Deportes de Raqueta,TAFAD
+575,Fútbol Playa,TAFAD
+576,Carreras de Velocidad,Grado CAFyD
+577,Artes Marciales de Agarre,TSEAS
+578,Judo,Grado CAFyD
+579,Artes Marciales de Agarre,Grado CAFyD
+580,Natación,Grado CAFyD
+581,Halterofilia,TSEAS
+582,Deportes de Raqueta,Grado CAFyD
+583,Artes Marciales de Agarre,TAFAD
+584,Fútbol Playa,TAFAD
+585,Fútbol Playa,TSEAS
+586,Voleibol,Grado CAFyD
+587,Deportes de Balón,TAFAD
+588,Deportes de Equipo,Grado CAFyD
+589,Halterofilia,TSEAS
+590,Deportes de Equipo,TSEAS
+591,Deportes de Combate,TSEAS
+592,Pádel,TSEAS
+593,100 Metros Lisos,Grado CAFyD
+594,Fútbol Sala,TSEAS
+595,Judo Deportivo,Grado CAFyD
+596,Deportes Individuales,Grado CAFyD
+597,Fútbol,TSEAS
+598,Voleibol,Grado CAFyD
+599,Atletismo,TAFAD
+600,Boxeo,TAFAD
+601,Natación,Grado CAFyD
+602,Deportes de Balón,TSEAS
+603,Fútbol Sala,TAFAD
+604,Ciclismo,TSEAS
+605,Gimnasia Artística,TSEAS
+606,Deportes de Combate,Grado CAFyD
+607,Judo,Grado CAFyD
+608,Fútbol Sala,Grado CAFyD
+609,100 Metros Lisos,Grado CAFyD
+610,Fútbol,TSEAS
+611,Gimnasia Artística,Grado CAFyD
+612,Deportes de Raqueta,Grado CAFyD
+613,Gimnasia Artística,Grado CAFyD
+614,Carreras de Velocidad,Grado CAFyD
+615,Artes Marciales de Agarre,TAFAD
+616,Boxeo,TSEAS
+617,Deportes de Raqueta,TSEAS
+618,Voleibol,TSEAS
+619,Deportes de Equipo,TSEAS
+620,Gimnasia Artística,TAFAD
+621,Baloncesto,TSEAS
+622,Deportes de Balón,TSEAS
+623,Carreras de Velocidad,Grado CAFyD
+624,Pádel,Grado CAFyD
+625,Deportes de Combate,TSEAS
+626,Judo Deportivo,Grado CAFyD
+627,Deportes Individuales,TAFAD
+628,Boxeo,TAFAD
+629,Baloncesto,TAFAD
+630,Deportes de Balón,TSEAS
+631,Deportes Individuales,TAFAD
+632,Baloncesto,Grado CAFyD
+633,Fútbol,TAFAD
+634,Deportes Individuales,Grado CAFyD
+635,Judo,TSEAS
+636,100 Metros Lisos,TSEAS
+637,Judo Deportivo,TAFAD
+638,Deportes Individuales,Grado CAFyD
+639,Artes Marciales de Agarre,Grado CAFyD
+640,Tenis,TSEAS
+641,Baloncesto,Grado CAFyD
+642,Pádel,TSEAS
+643,Atletismo,TAFAD
+644,Gimnasia Artística,Grado CAFyD
+645,Deportes Individuales,TSEAS
+646,Judo Deportivo,TSEAS
+647,Gimnasia Artística,TAFAD
+648,Deportes Individuales,TSEAS
+649,Baloncesto,Grado CAFyD
+650,Deportes de Raqueta,TSEAS
+651,Gimnasia Artística,TAFAD
+652,Deportes de Equipo,TAFAD
+653,Judo Deportivo,TSEAS
+654,Artes Marciales de Agarre,Grado CAFyD
+655,Voleibol,TAFAD
+656,Natación,TSEAS
+657,Deportes Individuales,TSEAS
+658,Boxeo,TSEAS
+659,Halterofilia,TAFAD
+660,Carreras de Velocidad,TAFAD
+661,Baloncesto,TAFAD
+662,Tenis,Grado CAFyD
+663,Carreras de Velocidad,TSEAS
+664,Fútbol,TSEAS
+665,Deportes de Raqueta,Grado CAFyD
+666,Judo Deportivo,Grado CAFyD
+667,Ciclismo,TAFAD
+668,Deportes de Raqueta,TSEAS
+669,Voleibol,TSEAS
+670,Artes Marciales de Agarre,TSEAS
+671,Voleibol,Grado CAFyD
+672,Fútbol Sala,Grado CAFyD
+673,Ciclismo,TSEAS
+674,Atletismo,TAFAD
+675,Halterofilia,TSEAS
+676,Baloncesto,TAFAD
+677,Ciclismo,TAFAD
+678,Deportes de Combate,TSEAS
+679,Artes Marciales de Agarre,TSEAS
+680,Deportes de Equipo,TSEAS
+681,Fútbol Playa,TAFAD
+682,Natación,Grado CAFyD
+683,Pádel,Grado CAFyD
+684,Fútbol,Grado CAFyD
+685,Tenis,TAFAD
+686,Fútbol Playa,TSEAS
+687,Judo,Grado CAFyD
+688,Carreras de Velocidad,TSEAS
+689,Fútbol Playa,Grado CAFyD
+690,Deportes Individuales,TAFAD
+691,Natación,TAFAD
+692,Deportes de Combate,Grado CAFyD
+693,Natación,TSEAS
+694,Deportes Individuales,Grado CAFyD
+695,Boxeo,Grado CAFyD
+696,Fútbol Playa,TSEAS
+697,Gimnasia Artística,TSEAS
+698,Judo Deportivo,Grado CAFyD
+699,Boxeo,TSEAS
+700,Ciclismo,TAFAD
+701,Deportes de Raqueta,TAFAD
+702,Deportes de Equipo,TAFAD
+703,Artes Marciales de Agarre,TAFAD
+704,Deportes de Fuerza,Grado CAFyD
+705,Deportes Individuales,Grado CAFyD
+706,Judo Deportivo,Grado CAFyD
+707,Deportes de Combate,Grado CAFyD
+708,Judo Deportivo,TAFAD
+709,Boxeo,TSEAS
+710,Ciclismo,TSEAS
+711,Deportes de Raqueta,Grado CAFyD
+712,Pádel,TSEAS
+713,Halterofilia,TAFAD
+714,Gimnasia Artística,TSEAS
+715,Halterofilia,TSEAS
+716,Artes Marciales de Agarre,Grado CAFyD
+717,Pádel,Grado CAFyD
+718,Ciclismo,TAFAD
+719,100 Metros Lisos,Grado CAFyD
+720,Halterofilia,Grado CAFyD
+721,Deportes de Raqueta,TSEAS
+722,Deportes de Balón,TSEAS
+723,Judo Deportivo,TAFAD
+724,Artes Marciales de Agarre,TAFAD
+725,Boxeo,TSEAS
+726,Boxeo,TSEAS
+727,Voleibol,Grado CAFyD
+728,Baloncesto,TAFAD
+729,Deportes de Equipo,TAFAD
+730,Deportes de Raqueta,Grado CAFyD
+731,Judo Deportivo,Grado CAFyD
+732,Judo,TAFAD
+733,Judo Deportivo,Grado CAFyD
+734,Voleibol,TSEAS
+735,Deportes de Raqueta,TAFAD
+736,Gimnasia Artística,TAFAD
+737,Tenis,Grado CAFyD
+738,Fútbol,Grado CAFyD
+739,Fútbol,TAFAD
+740,Boxeo,TAFAD
+741,Fútbol Sala,Grado CAFyD
+742,Atletismo,Grado CAFyD
+743,Carreras de Velocidad,Grado CAFyD
+744,Natación,TAFAD
+745,Judo,TAFAD
+746,Deportes de Balón,Grado CAFyD
+747,Fútbol Playa,TAFAD
+748,Ciclismo,Grado CAFyD
+749,Baloncesto,Grado CAFyD
+750,Artes Marciales de Agarre,Grado CAFyD
+751,Ciclismo,TSEAS
+752,Halterofilia,TAFAD
+753,Fútbol,Grado CAFyD
+754,Fútbol Playa,TSEAS
+755,Deportes de Balón,TAFAD
+756,Judo,TSEAS
+757,Deportes de Balón,TAFAD
+758,Voleibol,TSEAS
+759,Deportes de Combate,Grado CAFyD
+760,Voleibol,Grado CAFyD
+761,Artes Marciales de Agarre,TAFAD
+762,Deportes de Fuerza,Grado CAFyD
+763,Pádel,Grado CAFyD
+764,Carreras de Velocidad,Grado CAFyD
+765,Pádel,TAFAD
+766,Ciclismo,TAFAD
+767,100 Metros Lisos,TAFAD
+768,Fútbol Sala,Grado CAFyD
+769,Ciclismo,TSEAS
+770,Carreras de Velocidad,TAFAD
+771,Deportes de Combate,TSEAS
+772,Ciclismo,TSEAS
+773,Deportes de Combate,Grado CAFyD
+774,Baloncesto,Grado CAFyD
+775,Pádel,TAFAD
+776,Fútbol,Grado CAFyD
+777,Tenis,Grado CAFyD
+778,Voleibol,Grado CAFyD
+779,Ciclismo,Grado CAFyD
+780,Deportes de Equipo,TSEAS
+781,Baloncesto,TSEAS
+782,Deportes de Balón,Grado CAFyD
+783,Deportes de Equipo,TSEAS
+784,Ciclismo,TAFAD
+785,Deportes de Balón,Grado CAFyD
+786,Natación,Grado CAFyD
+787,Deportes de Balón,Grado CAFyD
+788,Atletismo,TAFAD
+789,Deportes de Combate,TAFAD
+790,Deportes de Balón,TSEAS
+791,Judo Deportivo,TAFAD
+792,Deportes Individuales,Grado CAFyD
+793,Fútbol,Grado CAFyD
+794,Fútbol Playa,TAFAD
+795,Fútbol Sala,Grado CAFyD
+796,Fútbol Playa,TAFAD
+797,Atletismo,TAFAD
+798,Boxeo,Grado CAFyD
+799,Fútbol Playa,Grado CAFyD
+800,Fútbol Sala,TAFAD
+801,Deportes de Fuerza,TAFAD
+802,Fútbol Sala,TSEAS
+803,Deportes de Fuerza,Grado CAFyD
+804,Baloncesto,TAFAD
+805,Deportes de Fuerza,TAFAD
+806,Carreras de Velocidad,TSEAS
+807,Deportes de Equipo,TAFAD
+808,Pádel,Grado CAFyD
+809,Deportes de Raqueta,TAFAD
+810,Deportes de Fuerza,Grado CAFyD
+811,Fútbol Sala,TSEAS
+812,Fútbol Sala,TAFAD
+813,Boxeo,TAFAD
+814,Deportes de Raqueta,TAFAD
+815,Halterofilia,TAFAD
+816,Deportes Individuales,Grado CAFyD
+817,Deportes de Fuerza,TAFAD
+818,Deportes de Balón,TSEAS
+819,Halterofilia,Grado CAFyD
+820,Fútbol Sala,TSEAS
+821,Ciclismo,TSEAS
+822,Natación,TAFAD
+823,Tenis,Grado CAFyD
+824,Fútbol Playa,TSEAS
+825,Gimnasia Artística,Grado CAFyD
+826,Atletismo,TSEAS
+827,Carreras de Velocidad,Grado CAFyD
+828,Artes Marciales de Agarre,TAFAD
+829,Tenis,Grado CAFyD
+830,Baloncesto,Grado CAFyD
+831,Pádel,TSEAS
+832,Voleibol,Grado CAFyD
+833,Baloncesto,Grado CAFyD
+834,Baloncesto,TSEAS
+835,Boxeo,TSEAS
+836,Pádel,TAFAD
+837,Ciclismo,Grado CAFyD
+838,Deportes de Equipo,TSEAS
+839,Baloncesto,TAFAD
+840,Judo Deportivo,Grado CAFyD
+841,Deportes de Balón,TSEAS
+842,Gimnasia Artística,TAFAD
+843,Judo,TAFAD
+844,Gimnasia Artística,TAFAD
+845,Fútbol Sala,Grado CAFyD
+846,Fútbol,TSEAS
+847,Baloncesto,TSEAS
+848,Deportes de Raqueta,TAFAD
+849,Carreras de Velocidad,TSEAS
+850,Deportes de Equipo,TSEAS
+851,Halterofilia,TAFAD
+852,Pádel,TSEAS
+853,100 Metros Lisos,TAFAD
+854,Artes Marciales de Agarre,TAFAD
+855,Judo Deportivo,TAFAD
+856,Deportes de Balón,TSEAS
+857,Carreras de Velocidad,TSEAS
+858,Halterofilia,TAFAD
+859,Carreras de Velocidad,TAFAD
+860,Deportes de Raqueta,Grado CAFyD
+861,Natación,Grado CAFyD
+862,Deportes de Balón,Grado CAFyD
+863,Deportes de Balón,TAFAD
+864,Halterofilia,TSEAS
+865,Pádel,TSEAS
+866,Artes Marciales de Agarre,TAFAD
+867,Ciclismo,Grado CAFyD
+868,Fútbol Sala,TAFAD
+869,Gimnasia Artística,TAFAD
+870,Natación,Grado CAFyD
+871,Fútbol,Grado CAFyD
+872,Deportes de Balón,TSEAS
+873,100 Metros Lisos,TAFAD
+874,Voleibol,Grado CAFyD
+875,Deportes de Raqueta,Grado CAFyD
+876,Atletismo,TAFAD
+877,Halterofilia,TSEAS
+878,Ciclismo,TAFAD
+879,Tenis,Grado CAFyD
+880,Pádel,Grado CAFyD
+881,Boxeo,TAFAD
+882,Deportes Individuales,TSEAS
+883,Judo Deportivo,TSEAS
+884,Fútbol Sala,Grado CAFyD
+885,Halterofilia,Grado CAFyD
+886,Atletismo,TSEAS
+887,Deportes Individuales,TSEAS
+888,Deportes de Equipo,Grado CAFyD
+889,Fútbol Sala,TSEAS
+890,Deportes de Raqueta,TAFAD
+891,Deportes de Fuerza,TAFAD
+892,100 Metros Lisos,Grado CAFyD
+893,Deportes de Fuerza,TAFAD
+894,Judo,TAFAD
+895,Carreras de Velocidad,TAFAD
+896,Deportes de Raqueta,TAFAD
+897,Baloncesto,Grado CAFyD
+898,Deportes de Balón,TAFAD
+899,Halterofilia,TSEAS
+900,Deportes de Balón,Grado CAFyD
+901,Fútbol,TSEAS
+902,Voleibol,Grado CAFyD
+903,Artes Marciales de Agarre,TSEAS
+904,Deportes Individuales,Grado CAFyD
+905,Voleibol,TAFAD
+906,Baloncesto,TSEAS
+907,Voleibol,TSEAS
+908,Atletismo,Grado CAFyD
+909,Natación,TSEAS
+910,Deportes Individuales,TAFAD
+911,Fútbol,Grado CAFyD
+912,Deportes de Balón,TAFAD
+913,Deportes de Balón,TAFAD
+914,Fútbol Playa,Grado CAFyD
+915,Deportes de Combate,TSEAS
+916,Judo,TSEAS
+917,100 Metros Lisos,TSEAS
+918,Fútbol Sala,TAFAD
+919,Judo,TAFAD
+920,Judo Deportivo,TSEAS
+921,Deportes Individuales,TSEAS
+922,Fútbol Sala,TSEAS
+923,Tenis,TAFAD
+924,Deportes de Fuerza,TSEAS
+925,Judo,TAFAD
+926,Judo Deportivo,Grado CAFyD
+927,Gimnasia Artística,TAFAD
+928,Deportes de Balón,TSEAS
+929,Halterofilia,TAFAD
+930,Artes Marciales de Agarre,Grado CAFyD
+931,Fútbol Sala,TAFAD
+932,Deportes de Raqueta,Grado CAFyD
+933,Deportes Individuales,TAFAD
+934,Judo Deportivo,TAFAD
+935,Boxeo,Grado CAFyD
+936,Deportes de Raqueta,TSEAS
+937,Deportes de Fuerza,TSEAS
+938,Boxeo,TAFAD
+939,Judo Deportivo,Grado CAFyD
+940,Gimnasia Artística,Grado CAFyD
+941,Pádel,Grado CAFyD
+942,Boxeo,Grado CAFyD
+943,Judo,TAFAD
+944,Pádel,TSEAS
+945,Halterofilia,TSEAS
+946,Deportes de Fuerza,Grado CAFyD
+947,Deportes de Raqueta,TSEAS
+948,Natación,Grado CAFyD
+949,Deportes de Equipo,TSEAS
+950,Voleibol,TAFAD
+951,Artes Marciales de Agarre,TSEAS
+952,Ciclismo,TSEAS
+953,Fútbol,TAFAD
+954,Judo,Grado CAFyD
+955,Judo,Grado CAFyD
+956,Voleibol,Grado CAFyD
+957,Deportes de Raqueta,TSEAS
+958,100 Metros Lisos,TSEAS
+959,Fútbol,TSEAS
+960,Fútbol Playa,TSEAS
+961,Judo,TAFAD
+962,Halterofilia,TAFAD
+963,Deportes de Fuerza,Grado CAFyD
+964,Judo,TSEAS
+965,100 Metros Lisos,TSEAS
+966,Voleibol,Grado CAFyD
+967,Deportes Individuales,TSEAS
+968,Deportes de Balón,TAFAD
+969,Halterofilia,TAFAD
+970,Fútbol Playa,TAFAD
+971,Deportes Individuales,TSEAS
+972,Tenis,TSEAS
+973,Artes Marciales de Agarre,TSEAS
+974,100 Metros Lisos,TAFAD
+975,Pádel,Grado CAFyD
+976,Judo Deportivo,TAFAD
+977,Natación,TSEAS
+978,Deportes de Balón,TAFAD
+979,Deportes de Combate,Grado CAFyD
+980,Natación,Grado CAFyD
+981,Deportes de Balón,Grado CAFyD
+982,Fútbol Playa,TAFAD
+983,Tenis,Grado CAFyD
+984,Fútbol Playa,TAFAD
+985,Ciclismo,TSEAS
+986,Deportes de Fuerza,TAFAD
+987,Judo Deportivo,Grado CAFyD
+988,Deportes de Combate,TAFAD
+989,Judo,TAFAD
+990,Gimnasia Artística,TAFAD
+991,Tenis,TSEAS
+992,Fútbol Sala,Grado CAFyD
+993,Fútbol Playa,TAFAD
+994,Deportes de Fuerza,TSEAS
+995,Judo,TAFAD
+996,Atletismo,TSEAS
+997,Judo Deportivo,TAFAD
+998,Deportes de Balón,TAFAD
+999,Fútbol Playa,Grado CAFyD
+1000,Judo,TAFAD
+1001,Deportes de Raqueta,Grado CAFyD
+1002,Deportes de Balón,Grado CAFyD
+1003,Boxeo,TAFAD
+1004,Pádel,TAFAD
+1005,Judo,TSEAS
+1006,Judo Deportivo,TSEAS
+1007,Deportes de Fuerza,TSEAS
+1008,Tenis,TAFAD
+1009,Ciclismo,Grado CAFyD
+1010,Ciclismo,TAFAD
+1011,Gimnasia Artística,Grado CAFyD
+1012,Halterofilia,TSEAS
+1013,Carreras de Velocidad,TSEAS
+1014,Ciclismo,TSEAS
+1015,Deportes de Combate,Grado CAFyD
+1016,Deportes de Equipo,TAFAD
+1017,Deportes de Balón,Grado CAFyD
+1018,Fútbol,TSEAS
+1019,Deportes de Equipo,TAFAD
+1020,Natación,TAFAD
+1021,Deportes Individuales,TAFAD
+1022,Fútbol Playa,TSEAS
+1023,Gimnasia Artística,TAFAD
+1024,Judo Deportivo,TAFAD
+1025,Ciclismo,TSEAS
+1026,Tenis,TAFAD
+1027,Fútbol Sala,Grado CAFyD
+1028,Fútbol Sala,TAFAD
+1029,Halterofilia,Grado CAFyD
+1030,Carreras de Velocidad,Grado CAFyD
+1031,Gimnasia Artística,TAFAD
+1032,Ciclismo,TSEAS
+1033,Judo,TAFAD
+1034,Deportes de Equipo,TAFAD
+1035,Artes Marciales de Agarre,TAFAD
+1036,Carreras de Velocidad,TSEAS
+1037,Voleibol,Grado CAFyD
+1038,Baloncesto,TSEAS
+1039,Ciclismo,TAFAD
+1040,Deportes Individuales,TSEAS
+1041,Fútbol Playa,Grado CAFyD
+1042,Pádel,Grado CAFyD
+1043,Judo Deportivo,TSEAS
+1044,Voleibol,Grado CAFyD
+1045,Deportes Individuales,TSEAS
+1046,Tenis,Grado CAFyD
+1047,Deportes Individuales,Grado CAFyD
+1048,Judo Deportivo,TSEAS
+1049,Boxeo,TAFAD
+1050,Natación,TSEAS
+1051,Judo,Grado CAFyD
+1052,Artes Marciales de Agarre,TAFAD
+1053,Atletismo,TSEAS
+1054,Carreras de Velocidad,TAFAD
+1055,Ciclismo,Grado CAFyD
+1056,Deportes de Equipo,TAFAD
+1057,Deportes de Combate,TSEAS
+1058,Deportes de Fuerza,TSEAS
+1059,Deportes de Balón,TAFAD
+1060,Deportes de Combate,TSEAS
+1061,Judo,TSEAS
+1062,100 Metros Lisos,TSEAS
+1063,Deportes de Equipo,TAFAD
+1064,Gimnasia Artística,TAFAD
+1065,Deportes de Raqueta,TAFAD
+1066,Boxeo,TSEAS
+1067,Gimnasia Artística,TSEAS
+1068,Judo Deportivo,TSEAS
+1069,Deportes de Balón,Grado CAFyD
+1070,Deportes de Balón,TSEAS
+1071,Judo,Grado CAFyD
+1072,Deportes de Fuerza,TSEAS
+1073,Ciclismo,Grado CAFyD
+1074,Fútbol Playa,Grado CAFyD
+1075,Carreras de Velocidad,TSEAS
+1076,Natación,TSEAS
+1077,Carreras de Velocidad,TSEAS
+1078,Carreras de Velocidad,Grado CAFyD
+1079,Deportes de Combate,TAFAD
+1080,Judo Deportivo,TAFAD
+1081,Deportes de Equipo,Grado CAFyD
+1082,Deportes de Balón,TAFAD
+1083,Gimnasia Artística,Grado CAFyD
+1084,Baloncesto,TAFAD
+1085,Fútbol Sala,TSEAS
+1086,Deportes de Raqueta,TSEAS
+1087,Fútbol,Grado CAFyD
+1088,Tenis,Grado CAFyD
+1089,Judo Deportivo,TSEAS
+1090,Baloncesto,TSEAS
+1091,Deportes de Equipo,TAFAD
+1092,Atletismo,Grado CAFyD
+1093,Baloncesto,TAFAD
+1094,Deportes de Fuerza,TAFAD
+1095,Tenis,TAFAD
+1096,Deportes de Combate,Grado CAFyD
+1097,Fútbol Sala,Grado CAFyD
+1098,Natación,TSEAS
+1099,Deportes de Combate,Grado CAFyD
+1100,Halterofilia,TSEAS
+1101,Deportes de Combate,TSEAS
+1102,Natación,TAFAD
+1103,Deportes de Raqueta,TSEAS
+1104,Halterofilia,TAFAD
+1105,Boxeo,Grado CAFyD
+1106,Judo Deportivo,TAFAD
+1107,Ciclismo,TSEAS
+1108,Deportes de Raqueta,TAFAD
+1109,Judo Deportivo,Grado CAFyD
+1110,Deportes de Balón,TSEAS
+1111,Judo Deportivo,TAFAD
+1112,Fútbol Sala,TSEAS
+1113,Tenis,Grado CAFyD
+1114,Gimnasia Artística,TSEAS
+1115,Carreras de Velocidad,Grado CAFyD
+1116,Deportes de Balón,TAFAD
+1117,Halterofilia,TSEAS
+1118,Baloncesto,Grado CAFyD
+1119,Pádel,TSEAS
+1120,Gimnasia Artística,Grado CAFyD
+1121,Atletismo,TAFAD
+1122,Judo Deportivo,TAFAD
+1123,Deportes de Raqueta,TAFAD
+1124,Deportes de Raqueta,TAFAD
+1125,100 Metros Lisos,TAFAD
+1126,Atletismo,TAFAD
+1127,Deportes de Balón,TAFAD
+1128,Fútbol Playa,TAFAD
+1129,Tenis,TSEAS
+1130,Deportes de Equipo,TAFAD
+1131,Deportes de Balón,Grado CAFyD
+1132,Judo,TAFAD
+1133,Halterofilia,Grado CAFyD
+1134,Carreras de Velocidad,TSEAS
+1135,Atletismo,TAFAD
+1136,Natación,TAFAD
+1137,Boxeo,Grado CAFyD
+1138,Pádel,TAFAD
+1139,Deportes Individuales,TSEAS
+1140,Deportes de Balón,Grado CAFyD
+1141,Fútbol Playa,TSEAS
+1142,Judo,TSEAS
+1143,Baloncesto,TSEAS
+1144,Tenis,Grado CAFyD
+1145,Judo,TAFAD
+1146,Deportes de Raqueta,TSEAS
+1147,Deportes de Raqueta,TAFAD
+1148,Ciclismo,TSEAS
+1149,Deportes de Raqueta,Grado CAFyD
+1150,Fútbol,Grado CAFyD
+1151,Deportes de Equipo,Grado CAFyD
+1152,Baloncesto,TSEAS
+1153,Pádel,TAFAD
+1154,Judo Deportivo,TSEAS
+1155,Artes Marciales de Agarre,Grado CAFyD
+1156,Natación,Grado CAFyD
+1157,Voleibol,TAFAD
+1158,Tenis,TSEAS
+1159,Deportes Individuales,TAFAD
+1160,Ciclismo,Grado CAFyD
+1161,Fútbol Playa,Grado CAFyD
+1162,Halterofilia,TSEAS
+1163,Boxeo,Grado CAFyD
+1164,Gimnasia Artística,TSEAS
+1165,Judo Deportivo,TSEAS
+1166,Judo,Grado CAFyD
+1167,Deportes de Combate,Grado CAFyD
+1168,Judo Deportivo,Grado CAFyD
+1169,Deportes de Combate,Grado CAFyD
+1170,Fútbol,Grado CAFyD
+1171,Tenis,TAFAD
+1172,Ciclismo,TAFAD
+1173,Baloncesto,TSEAS
+1174,Halterofilia,Grado CAFyD
+1175,Voleibol,TAFAD
+1176,Artes Marciales de Agarre,TAFAD
+1177,Carreras de Velocidad,TAFAD
+1178,Natación,Grado CAFyD
+1179,Boxeo,Grado CAFyD
+1180,Deportes de Balón,TAFAD
+1181,Fútbol Sala,TAFAD
+1182,Judo,TSEAS
+1183,Judo Deportivo,TSEAS
+1184,100 Metros Lisos,TSEAS
+1185,Halterofilia,TAFAD
+1186,Gimnasia Artística,TSEAS
+1187,Voleibol,Grado CAFyD
+1188,Voleibol,Grado CAFyD
+1189,Natación,TAFAD
+1190,Deportes de Equipo,TAFAD
+1191,Deportes de Raqueta,TSEAS
+1192,Fútbol Playa,TSEAS
+1193,Fútbol Playa,TSEAS
+1194,Deportes de Raqueta,TSEAS
+1195,Judo Deportivo,Grado CAFyD
+1196,Voleibol,Grado CAFyD
+1197,Carreras de Velocidad,TSEAS
+1198,100 Metros Lisos,TSEAS
+1199,Fútbol,Grado CAFyD
+1200,Pádel,TSEAS
+1201,Artes Marciales de Agarre,Grado CAFyD
+1202,Deportes Individuales,TSEAS
+1203,Deportes de Fuerza,Grado CAFyD
+1204,100 Metros Lisos,TAFAD
+1205,Halterofilia,Grado CAFyD
+1206,Deportes de Fuerza,TSEAS
+1207,Gimnasia Artística,Grado CAFyD
+1208,Judo Deportivo,Grado CAFyD
+1209,Deportes de Raqueta,Grado CAFyD
+1210,Fútbol,Grado CAFyD
+1211,Deportes de Raqueta,TAFAD
+1212,Natación,TSEAS
+1213,Judo Deportivo,TAFAD
+1214,Ciclismo,Grado CAFyD
+1215,Deportes de Raqueta,TSEAS
+1216,Deportes Individuales,Grado CAFyD
+1217,Judo Deportivo,Grado CAFyD
+1218,Boxeo,TAFAD
+1219,Baloncesto,Grado CAFyD
+1220,Fútbol Sala,Grado CAFyD
+1221,Artes Marciales de Agarre,TAFAD
+1222,Voleibol,TSEAS
+1223,Deportes de Raqueta,TAFAD
+1224,Baloncesto,Grado CAFyD
+1225,Judo,TAFAD
+1226,Deportes de Combate,Grado CAFyD
+1227,Fútbol Sala,Grado CAFyD
+1228,Pádel,TAFAD
+1229,Pádel,TSEAS
+1230,Boxeo,TAFAD
+1231,Boxeo,TAFAD
+1232,Deportes Individuales,TAFAD
+1233,Natación,Grado CAFyD
+1234,Pádel,TSEAS
+1235,Tenis,TSEAS
+1236,Fútbol Sala,TSEAS
+1237,Halterofilia,TAFAD
+1238,Boxeo,Grado CAFyD
+1239,Tenis,Grado CAFyD
+1240,Deportes de Balón,TSEAS
+1241,Halterofilia,TAFAD
+1242,Artes Marciales de Agarre,TSEAS
+1243,Fútbol Sala,TAFAD
+1244,Tenis,Grado CAFyD
+1245,Atletismo,TAFAD
+1246,Fútbol,TAFAD
+1247,Artes Marciales de Agarre,Grado CAFyD
+1248,Artes Marciales de Agarre,TSEAS
+1249,Boxeo,Grado CAFyD
+1250,Judo Deportivo,Grado CAFyD
+1251,Boxeo,TSEAS
+1252,Deportes de Balón,Grado CAFyD
+1253,Ciclismo,TAFAD
+1254,Voleibol,TSEAS
+1255,100 Metros Lisos,Grado CAFyD
+1256,Baloncesto,TAFAD
+1257,Voleibol,TAFAD
+1258,Deportes de Combate,TSEAS
+1259,Deportes de Equipo,Grado CAFyD
+1260,Deportes de Balón,TSEAS
+1261,Deportes Individuales,TSEAS
+1262,Judo,TAFAD
+1263,Baloncesto,Grado CAFyD
+1264,Baloncesto,TAFAD
+1265,Gimnasia Artística,Grado CAFyD
+1266,Gimnasia Artística,TAFAD
+1267,Fútbol Playa,Grado CAFyD
+1268,Artes Marciales de Agarre,TSEAS
+1269,Ciclismo,TAFAD
+1270,Ciclismo,TAFAD
+1271,Judo Deportivo,TSEAS
+1272,Natación,Grado CAFyD
+1273,Deportes de Balón,Grado CAFyD
+1274,Halterofilia,TAFAD
+1275,Fútbol Sala,Grado CAFyD
+1276,Baloncesto,Grado CAFyD
+1277,Voleibol,TAFAD
+1278,Deportes de Fuerza,TAFAD
+1279,Gimnasia Artística,TAFAD
+1280,Fútbol Playa,TAFAD
+1281,Judo Deportivo,TAFAD
+1282,Halterofilia,TSEAS
+1283,Fútbol Sala,Grado CAFyD
+1284,Deportes de Fuerza,TSEAS
+1285,Pádel,TAFAD
+1286,Tenis,Grado CAFyD
+1287,Deportes de Combate,TAFAD
+1288,Judo Deportivo,Grado CAFyD
+1289,Deportes de Equipo,TAFAD
+1290,Artes Marciales de Agarre,Grado CAFyD
+1291,Fútbol Playa,TSEAS
+1292,Carreras de Velocidad,TSEAS
+1293,Deportes de Raqueta,Grado CAFyD
+1294,100 Metros Lisos,TSEAS
+1295,100 Metros Lisos,TSEAS
+1296,100 Metros Lisos,TAFAD
+1297,Fútbol Sala,TSEAS
+1298,Ciclismo,TAFAD
+1299,Deportes de Equipo,TSEAS
+1300,Deportes de Balón,TAFAD
+1301,100 Metros Lisos,TAFAD
+1302,Judo Deportivo,TSEAS
+1303,Judo,Grado CAFyD
+1304,Baloncesto,TAFAD
+1305,Atletismo,TAFAD
+1306,Deportes de Combate,TSEAS
+1307,Tenis,TSEAS
+1308,Halterofilia,TSEAS
+1309,Fútbol,TSEAS
+1310,Deportes de Raqueta,TAFAD
+1311,Deportes de Equipo,TAFAD
+1312,Deportes de Raqueta,Grado CAFyD
+1313,Ciclismo,Grado CAFyD
+1314,Judo,TAFAD
+1315,Baloncesto,TSEAS
+1316,Deportes de Raqueta,TAFAD
+1317,Boxeo,TAFAD
+1318,Pádel,TAFAD
+1319,Artes Marciales de Agarre,TAFAD
+1320,Baloncesto,TAFAD
+1321,Deportes Individuales,TSEAS
+1322,100 Metros Lisos,TAFAD
+1323,Atletismo,TSEAS
+1324,Deportes de Fuerza,TAFAD
+1325,Carreras de Velocidad,TAFAD
+1326,Gimnasia Artística,TSEAS
+1327,Deportes de Raqueta,TSEAS
+1328,Pádel,Grado CAFyD
+1329,Gimnasia Artística,Grado CAFyD
+1330,Pádel,TSEAS
+1331,Fútbol Playa,TAFAD
+1332,Carreras de Velocidad,TSEAS
+1333,Deportes de Fuerza,TSEAS
+1334,Deportes de Equipo,Grado CAFyD
+1335,Fútbol Playa,TAFAD
+1336,Ciclismo,TSEAS
+1337,Voleibol,Grado CAFyD
+1338,Deportes de Balón,Grado CAFyD
+1339,Ciclismo,TAFAD
+1340,Judo,Grado CAFyD
+1341,Boxeo,Grado CAFyD
+1342,Deportes Individuales,Grado CAFyD
+1343,Artes Marciales de Agarre,TSEAS
+1344,Natación,TSEAS
+1345,100 Metros Lisos,TSEAS
+1346,Natación,TAFAD
+1347,Baloncesto,TAFAD
+1348,Natación,TSEAS
+1349,Pádel,Grado CAFyD
+1350,Baloncesto,TAFAD
+1351,100 Metros Lisos,Grado CAFyD
+1352,Pádel,TAFAD
+1353,Deportes de Fuerza,TSEAS
+1354,Deportes de Fuerza,TAFAD
+1355,Fútbol Playa,TSEAS
+1356,Atletismo,Grado CAFyD
+1357,Tenis,Grado CAFyD
+1358,Carreras de Velocidad,TSEAS
+1359,Fútbol,TSEAS
+1360,Ciclismo,TSEAS
+1361,Deportes de Combate,TSEAS
+1362,Baloncesto,TSEAS
+1363,Deportes de Combate,TAFAD
+1364,Deportes de Raqueta,TAFAD
+1365,Deportes de Balón,TSEAS
+1366,Deportes de Combate,TAFAD
+1367,Natación,TSEAS
+1368,Artes Marciales de Agarre,TSEAS
+1369,Carreras de Velocidad,TSEAS
+1370,Ciclismo,Grado CAFyD
+1371,Judo Deportivo,TAFAD
+1372,Deportes de Raqueta,Grado CAFyD
+1373,Carreras de Velocidad,TAFAD
+1374,Fútbol,TAFAD
+1375,Baloncesto,TAFAD
+1376,Carreras de Velocidad,Grado CAFyD
+1377,Boxeo,TSEAS
+1378,Fútbol Sala,TSEAS
+1379,Fútbol Playa,Grado CAFyD
+1380,Boxeo,TAFAD
+1381,Ciclismo,TSEAS
+1382,Deportes de Fuerza,TAFAD
+1383,Ciclismo,TSEAS
+1384,Gimnasia Artística,TSEAS
+1385,Fútbol,TSEAS
+1386,Voleibol,Grado CAFyD
+1387,Boxeo,TAFAD
+1388,Fútbol Playa,TSEAS
+1389,Deportes de Equipo,TSEAS
+1390,Pádel,Grado CAFyD
+1391,Carreras de Velocidad,Grado CAFyD
+1392,Deportes de Combate,Grado CAFyD
+1393,Pádel,TAFAD
+1394,Atletismo,TSEAS
+1395,Natación,TSEAS
+1396,Ciclismo,Grado CAFyD
+1397,Atletismo,Grado CAFyD
+1398,Tenis,TSEAS
+1399,Carreras de Velocidad,TAFAD
+1400,Deportes Individuales,TSEAS
+1401,Voleibol,TAFAD
+1402,Fútbol Sala,TAFAD
+1403,Natación,TAFAD
+1404,Fútbol Playa,Grado CAFyD
+1405,Voleibol,Grado CAFyD
+1406,Tenis,TSEAS
+1407,Boxeo,TAFAD
+1408,Halterofilia,Grado CAFyD
+1409,Natación,Grado CAFyD
+1410,Carreras de Velocidad,TAFAD
+1411,Atletismo,TAFAD
+1412,Judo,TAFAD
+1413,100 Metros Lisos,TAFAD
+1414,100 Metros Lisos,TAFAD
+1415,Judo,Grado CAFyD
+1416,Gimnasia Artística,TSEAS
+1417,Voleibol,TAFAD
+1418,Deportes de Equipo,TSEAS
+1419,Tenis,TSEAS
+1420,Artes Marciales de Agarre,TSEAS
+1421,Voleibol,TAFAD
+1422,Tenis,Grado CAFyD
+1423,Deportes de Combate,TSEAS
+1424,Boxeo,TAFAD
+1425,Deportes de Fuerza,TSEAS
+1426,Pádel,TAFAD
+1427,Pádel,Grado CAFyD
+1428,Fútbol,TSEAS
+1429,100 Metros Lisos,TAFAD
+1430,Natación,Grado CAFyD
+1431,Deportes Individuales,TSEAS
+1432,Pádel,TSEAS
+1433,Voleibol,Grado CAFyD
+1434,Pádel,TAFAD
+1435,100 Metros Lisos,Grado CAFyD
+1436,Deportes Individuales,TAFAD
+1437,Atletismo,TSEAS
+1438,Voleibol,Grado CAFyD
+1439,Deportes de Equipo,Grado CAFyD
+1440,Tenis,TSEAS
+1441,Judo,TAFAD
+1442,Ciclismo,Grado CAFyD
+1443,Gimnasia Artística,TAFAD
+1444,Deportes de Fuerza,TSEAS
+1445,Deportes de Raqueta,TSEAS
+1446,Deportes de Fuerza,Grado CAFyD
+1447,Judo Deportivo,TSEAS
+1448,Fútbol Playa,Grado CAFyD
+1449,Deportes de Fuerza,TAFAD
+1450,Gimnasia Artística,TAFAD
+1451,Deportes de Balón,Grado CAFyD
+1452,Pádel,TSEAS
+1453,Artes Marciales de Agarre,Grado CAFyD
+1454,Voleibol,TAFAD
+1455,Boxeo,Grado CAFyD
+1456,Deportes de Raqueta,Grado CAFyD
+1457,Deportes Individuales,Grado CAFyD
+1458,Ciclismo,Grado CAFyD
+1459,Gimnasia Artística,TSEAS
+1460,Deportes de Combate,Grado CAFyD
+1461,Ciclismo,Grado CAFyD
+1462,Halterofilia,TAFAD
+1463,Atletismo,Grado CAFyD
+1464,Ciclismo,Grado CAFyD
+1465,Deportes de Fuerza,TAFAD
+1466,Deportes de Equipo,Grado CAFyD
+1467,Deportes de Equipo,TAFAD
+1468,Atletismo,Grado CAFyD
+1469,Judo,Grado CAFyD
+1470,Natación,TAFAD
+1471,Ciclismo,Grado CAFyD
+1472,Fútbol Sala,Grado CAFyD
+1473,Pádel,TAFAD
+1474,Pádel,TSEAS
+1475,Tenis,TAFAD
+1476,Pádel,TSEAS
+1477,100 Metros Lisos,Grado CAFyD
+1478,Fútbol,Grado CAFyD
+1479,Atletismo,TAFAD
+1480,Atletismo,TAFAD
+1481,Judo,TAFAD
+1482,Boxeo,TAFAD
+1483,Pádel,TSEAS
+1484,Atletismo,Grado CAFyD
+1485,Atletismo,Grado CAFyD
+1486,Atletismo,TSEAS
+1487,Deportes de Equipo,Grado CAFyD
+1488,Ciclismo,Grado CAFyD
+1489,Judo Deportivo,TSEAS
+1490,Baloncesto,TSEAS
+1491,Tenis,TAFAD
+1492,Judo,TSEAS
+1493,Fútbol Playa,TAFAD
+1494,Pádel,TSEAS
+1495,Deportes de Equipo,TSEAS
+1496,100 Metros Lisos,TSEAS
+1497,Ciclismo,Grado CAFyD
+1498,Fútbol Playa,TSEAS
+1499,Fútbol Playa,TAFAD
+1500,Tenis,Grado CAFyD
+1501,Deportes de Fuerza,Grado CAFyD
+1502,Deportes de Combate,TSEAS
+1503,Pádel,Grado CAFyD
+1504,Natación,Grado CAFyD
+1505,Voleibol,TAFAD
+1506,Deportes de Combate,TSEAS
+1507,Judo Deportivo,Grado CAFyD
+1508,Ciclismo,TAFAD
+1509,Tenis,Grado CAFyD
+1510,Judo Deportivo,TSEAS
+1511,Deportes de Balón,TSEAS
+1512,Artes Marciales de Agarre,TAFAD
+1513,Halterofilia,TSEAS
+1514,Deportes Individuales,TAFAD
+1515,100 Metros Lisos,Grado CAFyD
+1516,Deportes Individuales,TAFAD
+1517,Deportes de Fuerza,TAFAD
+1518,Deportes Individuales,TAFAD
+1519,Gimnasia Artística,TSEAS
+1520,Judo Deportivo,TSEAS
+1521,Deportes de Equipo,TAFAD
+1522,Atletismo,Grado CAFyD
+1523,Deportes de Balón,Grado CAFyD
+1524,Ciclismo,Grado CAFyD
+1525,Artes Marciales de Agarre,Grado CAFyD
+1526,Gimnasia Artística,Grado CAFyD
+1527,Deportes de Equipo,TAFAD
+1528,Fútbol,Grado CAFyD
+1529,Fútbol Sala,Grado CAFyD
+1530,Fútbol Playa,TSEAS
+1531,Tenis,TAFAD
+1532,Deportes de Equipo,Grado CAFyD
+1533,Atletismo,TAFAD
+1534,Judo Deportivo,TSEAS
+1535,Boxeo,Grado CAFyD
+1536,Tenis,TSEAS
+1537,Deportes de Fuerza,Grado CAFyD
+1538,Deportes de Equipo,TAFAD
+1539,Judo Deportivo,TAFAD
+1540,Baloncesto,TSEAS
+1541,Halterofilia,TSEAS
+1542,Voleibol,Grado CAFyD
+1543,Deportes Individuales,TAFAD
+1544,Voleibol,TAFAD
+1545,Deportes de Balón,TAFAD
+1546,Deportes Individuales,TSEAS
+1547,Deportes Individuales,TAFAD
+1548,Gimnasia Artística,TAFAD
+1549,Deportes de Combate,TSEAS
+1550,Deportes de Fuerza,Grado CAFyD
+1551,Judo,TSEAS
+1552,Fútbol Playa,TAFAD
+1553,Fútbol Playa,TAFAD
+1554,Halterofilia,TSEAS
+1555,Fútbol Sala,TAFAD
+1556,Judo Deportivo,TSEAS
+1557,Ciclismo,TAFAD
+1558,Tenis,TSEAS
+1559,Voleibol,TSEAS
+1560,Baloncesto,TSEAS
+1561,Baloncesto,Grado CAFyD
+1562,Judo,Grado CAFyD
+1563,100 Metros Lisos,TSEAS
+1564,Deportes de Fuerza,TSEAS
+1565,Fútbol Playa,TAFAD
+1566,Ciclismo,Grado CAFyD
+1567,Artes Marciales de Agarre,TAFAD
+1568,Judo Deportivo,TAFAD
+1569,Carreras de Velocidad,TAFAD
+1570,Carreras de Velocidad,Grado CAFyD
+1571,Deportes de Combate,TAFAD
+1572,Ciclismo,Grado CAFyD
+1573,Deportes de Equipo,TSEAS
+1574,Carreras de Velocidad,TSEAS
+1575,Baloncesto,TAFAD
+1576,Ciclismo,TSEAS
+1577,Baloncesto,TAFAD
+1578,Baloncesto,TSEAS
+1579,Deportes de Raqueta,TSEAS
+1580,Deportes de Raqueta,Grado CAFyD
+1581,Voleibol,TSEAS
+1582,Deportes Individuales,Grado CAFyD
+1583,Judo Deportivo,TSEAS
+1584,Tenis,TAFAD
+1585,Pádel,TAFAD
+1586,Fútbol Sala,Grado CAFyD
+1587,Baloncesto,TAFAD
+1588,Deportes de Combate,TSEAS
+1589,Artes Marciales de Agarre,TAFAD
+1590,Deportes de Combate,TSEAS
+1591,Fútbol,TSEAS
+1592,Fútbol,TSEAS
+1593,Deportes de Raqueta,TAFAD
+1594,Boxeo,TSEAS
+1595,Atletismo,TAFAD
+1596,Deportes Individuales,Grado CAFyD
+1597,Atletismo,TAFAD
+1598,Fútbol Sala,TSEAS
+1599,Voleibol,Grado CAFyD
+1600,Artes Marciales de Agarre,TAFAD
+1601,Natación,TSEAS
+1602,Atletismo,TAFAD
+1603,Pádel,TSEAS
+1604,Voleibol,TSEAS
+1605,Artes Marciales de Agarre,TAFAD
+1606,100 Metros Lisos,TAFAD
+1607,100 Metros Lisos,TAFAD
+1608,Natación,TSEAS
+1609,Halterofilia,TAFAD
+1610,Deportes de Raqueta,Grado CAFyD
+1611,Deportes de Raqueta,TSEAS
+1612,100 Metros Lisos,TSEAS
+1613,Deportes Individuales,TAFAD
+1614,Deportes Individuales,TAFAD
+1615,Ciclismo,TSEAS
+1616,Gimnasia Artística,TSEAS
+1617,Judo,Grado CAFyD
+1618,Deportes de Raqueta,Grado CAFyD
+1619,Deportes de Combate,TSEAS
+1620,Baloncesto,TAFAD
+1621,Judo,TAFAD
+1622,Fútbol,TSEAS
+1623,Deportes de Balón,Grado CAFyD
+1624,Natación,TAFAD
+1625,Carreras de Velocidad,Grado CAFyD
+1626,Deportes de Raqueta,Grado CAFyD
+1627,Deportes Individuales,Grado CAFyD
+1628,Judo,Grado CAFyD
+1629,Judo Deportivo,Grado CAFyD
+1630,Deportes de Fuerza,TSEAS
+1631,Natación,TSEAS
+1632,Voleibol,TAFAD
+1633,Halterofilia,TSEAS
+1634,Deportes de Combate,TAFAD
+1635,Atletismo,TSEAS
+1636,Fútbol Playa,TSEAS
+1637,Voleibol,Grado CAFyD
+1638,Artes Marciales de Agarre,Grado CAFyD
+1639,Halterofilia,Grado CAFyD
+1640,Atletismo,TSEAS
+1641,Ciclismo,TAFAD
+1642,Deportes de Balón,TAFAD
+1643,Baloncesto,TSEAS
+1644,100 Metros Lisos,TSEAS
+1645,Judo Deportivo,Grado CAFyD
+1646,Tenis,TAFAD
+1647,Ciclismo,TSEAS
+1648,Fútbol,Grado CAFyD
+1649,Boxeo,TAFAD
+1650,Artes Marciales de Agarre,TAFAD
+1651,Fútbol Sala,Grado CAFyD
+1652,Pádel,TSEAS
+1653,Halterofilia,Grado CAFyD
+1654,Deportes de Raqueta,TSEAS
+1655,Fútbol,Grado CAFyD
+1656,Voleibol,TAFAD
+1657,Deportes Individuales,TAFAD
+1658,Deportes Individuales,Grado CAFyD
+1659,Deportes de Fuerza,TSEAS
+1660,Tenis,TAFAD
+1661,Deportes de Raqueta,TSEAS
+1662,Atletismo,TSEAS
+1663,Deportes de Balón,TSEAS
+1664,Tenis,TSEAS
+1665,Carreras de Velocidad,TSEAS
+1666,Fútbol Sala,TAFAD
+1667,Baloncesto,Grado CAFyD
+1668,Carreras de Velocidad,TAFAD
+1669,Ciclismo,Grado CAFyD
+1670,Ciclismo,Grado CAFyD
+1671,Artes Marciales de Agarre,TSEAS
+1672,Judo Deportivo,TAFAD
+1673,Artes Marciales de Agarre,TSEAS
+1674,Judo,TSEAS
+1675,Fútbol,Grado CAFyD
+1676,Gimnasia Artística,TAFAD
+1677,Fútbol Sala,TAFAD
+1678,Fútbol Sala,Grado CAFyD
+1679,Atletismo,TSEAS
+1680,Deportes de Fuerza,Grado CAFyD
+1681,Atletismo,Grado CAFyD
+1682,100 Metros Lisos,Grado CAFyD
+1683,Fútbol Playa,TSEAS
+1684,Pádel,TAFAD
+1685,100 Metros Lisos,Grado CAFyD
+1686,Natación,TAFAD
+1687,Tenis,TSEAS
+1688,Deportes de Balón,Grado CAFyD
+1689,Deportes de Balón,TSEAS
+1690,100 Metros Lisos,TAFAD
+1691,Judo Deportivo,TSEAS
+1692,Gimnasia Artística,Grado CAFyD
+1693,Carreras de Velocidad,TAFAD
+1694,Baloncesto,TSEAS
+1695,Deportes de Equipo,TSEAS
+1696,Natación,Grado CAFyD
+1697,Deportes de Combate,TAFAD
+1698,Deportes Individuales,Grado CAFyD
+1699,Gimnasia Artística,TAFAD
+1700,Carreras de Velocidad,TAFAD
+1701,100 Metros Lisos,TAFAD
+1702,Judo Deportivo,TSEAS
+1703,Gimnasia Artística,TAFAD
+1704,Boxeo,TSEAS
+1705,Tenis,Grado CAFyD
+1706,Artes Marciales de Agarre,Grado CAFyD
+1707,Gimnasia Artística,TAFAD
+1708,Carreras de Velocidad,TSEAS
+1709,Judo Deportivo,TAFAD
+1710,Ciclismo,TSEAS
+1711,Fútbol Sala,TSEAS
+1712,Boxeo,TSEAS
+1713,Deportes de Raqueta,Grado CAFyD
+1714,Deportes de Fuerza,TAFAD
+1715,Ciclismo,TSEAS
+1716,Baloncesto,Grado CAFyD
+1717,Voleibol,TAFAD
+1718,Fútbol Sala,TAFAD
+1719,Deportes de Fuerza,TAFAD
+1720,Gimnasia Artística,Grado CAFyD
+1721,Fútbol Playa,Grado CAFyD
+1722,Tenis,TAFAD
+1723,Ciclismo,Grado CAFyD
+1724,Fútbol,TAFAD
+1725,Deportes de Fuerza,TSEAS
+1726,Gimnasia Artística,TAFAD
+1727,100 Metros Lisos,TSEAS
+1728,Pádel,Grado CAFyD
+1729,100 Metros Lisos,TSEAS
+1730,Ciclismo,TSEAS
+1731,Fútbol Sala,Grado CAFyD
+1732,Deportes de Raqueta,TSEAS
+1733,Boxeo,TAFAD
+1734,Deportes Individuales,Grado CAFyD
+1735,Halterofilia,TSEAS
+1736,Deportes de Fuerza,TSEAS
+1737,Baloncesto,Grado CAFyD
+1738,Atletismo,TAFAD
+1739,Tenis,TAFAD
+1740,Deportes de Equipo,TSEAS
+1741,Boxeo,TSEAS
+1742,Deportes de Fuerza,TSEAS
+1743,Baloncesto,TSEAS
+1744,Natación,TAFAD
+1745,Deportes de Equipo,TAFAD
+1746,Carreras de Velocidad,Grado CAFyD
+1747,Atletismo,TSEAS
+1748,Fútbol Playa,TAFAD
+1749,Ciclismo,Grado CAFyD
+1750,Tenis,TSEAS
+1751,Atletismo,TAFAD
+1752,Fútbol,TSEAS
+1753,Tenis,TAFAD
+1754,Deportes de Raqueta,TSEAS
+1755,Artes Marciales de Agarre,TAFAD
+1756,Deportes Individuales,Grado CAFyD
+1757,Halterofilia,TAFAD
+1758,Tenis,TAFAD
+1759,Halterofilia,Grado CAFyD
+1760,Deportes de Fuerza,TAFAD
+1761,Ciclismo,Grado CAFyD
+1762,Baloncesto,TSEAS
+1763,Fútbol,TAFAD
+1764,Baloncesto,Grado CAFyD
+1765,Atletismo,TSEAS
+1766,100 Metros Lisos,TSEAS
+1767,Judo Deportivo,TSEAS
+1768,Fútbol Sala,TSEAS
+1769,Fútbol Playa,TSEAS
+1770,Judo,Grado CAFyD
+1771,Fútbol,TAFAD
+1772,100 Metros Lisos,TSEAS
+1773,Atletismo,TAFAD
+1774,Voleibol,Grado CAFyD
+1775,Deportes de Equipo,TSEAS
+1776,Deportes de Fuerza,TSEAS
+1777,Artes Marciales de Agarre,TSEAS
+1778,Voleibol,Grado CAFyD
+1779,Carreras de Velocidad,TAFAD
+1780,Atletismo,TSEAS
+1781,Judo Deportivo,Grado CAFyD
+1782,Deportes de Raqueta,Grado CAFyD
+1783,Tenis,TSEAS
+1784,Deportes Individuales,Grado CAFyD
+1785,Atletismo,TSEAS
+1786,Fútbol,Grado CAFyD
+1787,Fútbol Sala,TSEAS
+1788,Natación,TAFAD
+1789,Gimnasia Artística,TAFAD
+1790,Deportes de Combate,TSEAS
+1791,Pádel,TSEAS
+1792,Deportes de Fuerza,TAFAD
+1793,Fútbol Playa,TAFAD
+1794,Deportes de Fuerza,TAFAD
+1795,Fútbol Sala,Grado CAFyD
+1796,Natación,TAFAD
+1797,Judo,Grado CAFyD
+1798,Fútbol Sala,Grado CAFyD
+1799,Artes Marciales de Agarre,TAFAD
+1800,Halterofilia,TSEAS
+1801,Deportes de Balón,TAFAD
+1802,Deportes de Equipo,TSEAS
+1803,Pádel,TSEAS
+1804,Natación,TSEAS
+1805,Boxeo,TAFAD
+1806,Deportes de Fuerza,TAFAD
+1807,Atletismo,TSEAS
+1808,Deportes de Raqueta,TAFAD
+1809,Deportes de Combate,TSEAS
+1810,Artes Marciales de Agarre,TAFAD
+1811,Deportes de Fuerza,TSEAS
+1812,Natación,Grado CAFyD
+1813,Deportes Individuales,TAFAD
+1814,Judo Deportivo,TSEAS
+1815,Baloncesto,TAFAD
+1816,Tenis,Grado CAFyD
+1817,100 Metros Lisos,TSEAS
+1818,Fútbol Playa,TSEAS
+1819,Deportes de Fuerza,TAFAD
+1820,Ciclismo,TAFAD
+1821,Ciclismo,Grado CAFyD
+1822,Atletismo,Grado CAFyD
+1823,Halterofilia,TSEAS
+1824,Deportes de Equipo,TSEAS
+1825,Fútbol Playa,Grado CAFyD
+1826,Gimnasia Artística,TSEAS
+1827,Pádel,TAFAD
+1828,100 Metros Lisos,TAFAD
+1829,Halterofilia,Grado CAFyD
+1830,Tenis,TAFAD
+1831,Fútbol Sala,TSEAS
+1832,Natación,TSEAS
+1833,Natación,Grado CAFyD
+1834,Pádel,TSEAS
+1835,Atletismo,TAFAD
+1836,Deportes de Balón,TSEAS
+1837,Gimnasia Artística,TSEAS
+1838,Tenis,Grado CAFyD
+1839,Boxeo,TSEAS
+1840,100 Metros Lisos,TAFAD
+1841,Deportes de Combate,TAFAD
+1842,Artes Marciales de Agarre,TAFAD
+1843,Boxeo,TSEAS
+1844,Pádel,Grado CAFyD
+1845,Halterofilia,TSEAS
+1846,Baloncesto,TAFAD
+1847,Fútbol Playa,TSEAS
+1848,Halterofilia,Grado CAFyD
+1849,Fútbol Sala,TSEAS
+1850,Judo,Grado CAFyD
+1851,Gimnasia Artística,Grado CAFyD
+1852,Natación,TSEAS
+1853,Fútbol Sala,TAFAD
+1854,Voleibol,TSEAS
+1855,Halterofilia,Grado CAFyD
+1856,Boxeo,Grado CAFyD
+1857,Boxeo,TSEAS
+1858,Ciclismo,TAFAD
+1859,Deportes de Raqueta,TSEAS
+1860,Deportes de Balón,TSEAS
+1861,Fútbol Playa,TAFAD
+1862,Judo,TAFAD
+1863,100 Metros Lisos,TSEAS
+1864,Boxeo,TSEAS
+1865,Judo Deportivo,Grado CAFyD
+1866,Deportes Individuales,TSEAS
+1867,Artes Marciales de Agarre,TSEAS
+1868,Artes Marciales de Agarre,TAFAD
+1869,Deportes de Fuerza,TSEAS
+1870,Gimnasia Artística,TAFAD
+1871,Deportes de Fuerza,Grado CAFyD
+1872,Halterofilia,Grado CAFyD
+1873,Ciclismo,Grado CAFyD
+1874,Deportes de Fuerza,TAFAD
+1875,Carreras de Velocidad,Grado CAFyD
+1876,Judo,TSEAS
+1877,Pádel,Grado CAFyD
+1878,Fútbol,TAFAD
+1879,Deportes de Combate,Grado CAFyD
+1880,Judo,TAFAD
+1881,Natación,TAFAD
+1882,Deportes de Raqueta,TSEAS
+1883,Fútbol,TSEAS
+1884,Carreras de Velocidad,TSEAS
+1885,Boxeo,Grado CAFyD
+1886,Judo Deportivo,TAFAD
+1887,Fútbol Playa,TAFAD
+1888,Halterofilia,Grado CAFyD
+1889,Fútbol,TAFAD
+1890,Judo,Grado CAFyD
+1891,Ciclismo,TAFAD
+1892,Deportes de Fuerza,TSEAS
+1893,Deportes Individuales,TAFAD
+1894,Deportes de Balón,TSEAS
+1895,Deportes de Balón,TAFAD
+1896,Judo,TSEAS
+1897,Halterofilia,Grado CAFyD
+1898,Deportes Individuales,Grado CAFyD
+1899,Natación,Grado CAFyD
+1900,Tenis,Grado CAFyD
+1901,Atletismo,Grado CAFyD
+1902,Carreras de Velocidad,TAFAD
+1903,Judo Deportivo,TSEAS
+1904,Fútbol,TAFAD
+1905,Deportes Individuales,TAFAD
+1906,Deportes de Raqueta,TSEAS
+1907,Judo Deportivo,TSEAS
+1908,Pádel,TAFAD
+1909,Judo,TAFAD
+1910,Deportes de Equipo,TSEAS
+1911,Tenis,Grado CAFyD
+1912,Deportes de Combate,TSEAS
+1913,100 Metros Lisos,TSEAS
+1914,Ciclismo,TSEAS
+1915,Carreras de Velocidad,Grado CAFyD
+1916,Natación,TSEAS
+1917,Pádel,Grado CAFyD
+1918,Deportes de Balón,TAFAD
+1919,Deportes de Fuerza,TSEAS
+1920,Atletismo,TSEAS
+1921,Pádel,TAFAD
+1922,Judo Deportivo,TAFAD
+1923,Carreras de Velocidad,Grado CAFyD
+1924,Deportes de Balón,Grado CAFyD
+1925,Gimnasia Artística,Grado CAFyD
+1926,Judo Deportivo,TSEAS
+1927,Gimnasia Artística,TSEAS
+1928,Judo,Grado CAFyD
+1929,Deportes de Equipo,TAFAD
+1930,Deportes de Equipo,TSEAS
+1931,100 Metros Lisos,Grado CAFyD
+1932,100 Metros Lisos,TSEAS
+1933,Tenis,TSEAS
+1934,Tenis,TAFAD
+1935,Deportes de Combate,TAFAD
+1936,Voleibol,TAFAD
+1937,Voleibol,TSEAS
+1938,Carreras de Velocidad,Grado CAFyD
+1939,Fútbol Sala,TSEAS
+1940,Deportes de Equipo,TSEAS
+1941,Deportes de Balón,Grado CAFyD
+1942,Fútbol,TSEAS
+1943,Natación,TAFAD
+1944,Deportes de Combate,Grado CAFyD
+1945,Boxeo,TSEAS
+1946,Atletismo,TSEAS
+1947,Deportes de Equipo,TSEAS
+1948,Deportes de Raqueta,TSEAS
+1949,Deportes Individuales,Grado CAFyD
+1950,Deportes de Balón,Grado CAFyD
+1951,Tenis,TAFAD
+1952,Artes Marciales de Agarre,Grado CAFyD
+1953,Artes Marciales de Agarre,TAFAD
+1954,Carreras de Velocidad,Grado CAFyD
+1955,Atletismo,TAFAD
+1956,Fútbol Playa,Grado CAFyD
+1957,Fútbol Playa,TAFAD
+1958,Natación,TSEAS
+1959,Fútbol Sala,TSEAS
+1960,Ciclismo,TAFAD
+1961,Pádel,Grado CAFyD
+1962,Ciclismo,Grado CAFyD
+1963,Tenis,Grado CAFyD
+1964,Atletismo,TSEAS
+1965,Natación,TSEAS
+1966,Atletismo,TSEAS
+1967,Ciclismo,TSEAS
+1968,Fútbol,Grado CAFyD
+1969,Ciclismo,TAFAD
+1970,Judo Deportivo,TSEAS
+1971,Fútbol Sala,TSEAS
+1972,Pádel,TAFAD
+1973,Boxeo,TAFAD
+1974,Gimnasia Artística,Grado CAFyD
+1975,Tenis,TSEAS
+1976,Fútbol Playa,Grado CAFyD
+1977,Natación,Grado CAFyD
+1978,Judo Deportivo,TAFAD
+1979,Judo,Grado CAFyD
+1980,Gimnasia Artística,Grado CAFyD
+1981,Baloncesto,TSEAS
+1982,Carreras de Velocidad,TAFAD
+1983,Halterofilia,TSEAS
+1984,Deportes de Fuerza,Grado CAFyD
+1985,Judo Deportivo,TAFAD
+1986,Deportes Individuales,Grado CAFyD
+1987,Judo Deportivo,TAFAD
+1988,Baloncesto,Grado CAFyD
+1989,Boxeo,TSEAS
+1990,Deportes de Raqueta,TAFAD
+1991,Tenis,Grado CAFyD
+1992,Halterofilia,TSEAS
+1993,Artes Marciales de Agarre,TAFAD
+1994,Judo Deportivo,TAFAD
+1995,Halterofilia,Grado CAFyD
+1996,Fútbol Playa,TSEAS
+1997,100 Metros Lisos,TSEAS
+1998,Carreras de Velocidad,TSEAS
+1999,Halterofilia,TSEAS
+2000,Fútbol Playa,TSEAS
