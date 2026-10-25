@@ -1,5 +1,6 @@
 ## -- ## -- ## -- ## --| IMPORTAR |-- ## -- ## -- ## -- ##
 from logging.handlers import QueueHandler, QueueListener
+from typing import Optional
 import psycopg2
 import logging
 import config #Datos de la BD
@@ -19,27 +20,60 @@ class PostgresHandler(logging.Handler):
     """
     def __init__(self) -> None:
         super().__init__()
+        self.conn: Optional[psycopg2.extensions.connection] = None
 
-#----| Insertar el log
-    def emit(self, record: logging.LogRecord) -> None:
-        try:
-            #Conexión síncrona efímera exclusiva para el hilo de logs
-            with psycopg2.connect(
+    #----| Obtener Conexión
+    def _obtener_conexion(self) -> psycopg2.extensions.connection:
+        """Devuelve la conexión activa o abre una nueva con timeout de seguridad."""
+        if self.conn is None or self.conn.closed != 0:
+            self.conn = psycopg2.connect(
                 host=config.DB_HOST,
-                port=config.DB_PORT,
+                port=int(config.DB_PORT),
                 dbname=config.DB_NAME,
                 user=config.DB_USER,
-                password=config.DB_PASSWORD
-            ) as conn:
-                with conn.cursor() as cursor:
-                    query = '''INSERT INTO logs.logs (nivel, modulo, mensaje) 
-                                VALUES (%s, %s, %s);'''
-                    cursor.execute(query, (record.levelname, record.name, record.getMessage()))
-                    # El bloque 'with conn' realiza el commit y cierre de forma automática
+                password=config.DB_PASSWORD,
+                connect_timeout=3  # Evita que el hilo se congele si la BD no responde
+            )
+            self.conn.autocommit = True  # Inserciones directas sin transacciones manuales
+        return self.conn    
+
+    #----| Insertar el log
+    def emit(self, record: logging.LogRecord) -> None:
+        try:
+            #Consumir el registro actual + acumulados
+            registros = [record]
+            while not log_queue.empty():
+                try:
+                    item = log_queue.get_nowait()
+                    if item is None:
+                        #Devolver None para que QueueListener sepa que debe parar
+                        log_queue.put_nowait(None)
+                        break
+                    registros.append(item)
+                except queue.Empty: break
+            #UTilizar conexion existente
+            conn = self._obtener_conexion()
+            with conn.cursor() as cursor:
+                query = '''INSERT INTO logs.logs (nivel, modulo, mensaje) 
+                            VALUES (%s, %s, %s);'''
+                datos = [(r.levelname, r.name, r.getMessage()) for r in registros]
+                cursor.executemany(query, datos)
                     
         except Exception as e:
-            #Prevención de recursividad infinita en caso de fallo de BD
+            #Si falla la inserción, forzamos el reset de la conexión para el siguiente intento
+            if self.conn and not self.conn.closed:
+                try: self.conn.close()
+                except Exception: pass
+            self.conn = None
             print(f'[FALLO_LOG] --> Error escribiendo en PostgreSQL: {e}')
+    
+    #----| Cerrar conexión
+    def close(self) -> None:
+        if self.conn and not self.conn.closed:
+            try: self.conn.close()
+            except Exception: pass
+        super().close()
+
 
 #----|Iniciar el Listener único en segundo plano
 _pg_handler = PostgresHandler()
@@ -47,7 +81,11 @@ _listener = QueueListener(log_queue, _pg_handler)
 _listener.start()
 
 #----| Registro del cierre automático al apagar el script
-atexit.register(_listener.stop)
+def _cerrar_todo():
+    _listener.stop()
+    _pg_handler.close()
+
+atexit.register(_cerrar_todo)
 
 #----|LOGGER
 def MiLoggerPersonalizado(nombreLogger: str, archivoLog: str) -> logging.Logger:
@@ -91,6 +129,16 @@ def MiLoggerPersonalizado(nombreLogger: str, archivoLog: str) -> logging.Logger:
         
     return logger
 
+
+
+## -- ## -- ## -- ## --| LOGGERS |-- ## -- ## -- ## -- ##
+logger = MiLoggerPersonalizado('CONEXION', 'conexion_bd.log')
+log_rel = MiLoggerPersonalizado('PG_REL', 'relacional.log')
+log_ext = MiLoggerPersonalizado('PG_EXT', 'extensiones.log')
+log_cit = MiLoggerPersonalizado('PG_CIT', 'citus.log')
+
+
+
 ## -- ## -- ## -- ## --| TEST RAPIDO |-- ## -- ## -- ## -- ##
 if __name__ == '__main__':
     import time
@@ -98,7 +146,7 @@ if __name__ == '__main__':
     try:
         with psycopg2.connect(
             host=config.DB_HOST,
-            port=config.DB_PORT,
+            port=int(config.DB_PORT),
             dbname=config.DB_NAME,
             user=config.DB_USER,
             password=config.DB_PASSWORD,

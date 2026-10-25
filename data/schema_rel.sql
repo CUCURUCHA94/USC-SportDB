@@ -1,15 +1,14 @@
-DROP SCHEMA IF EXISTS relacional CASCADE;
-CREATE SCHEMA relacional;
+CREATE SCHEMA IF NOT EXISTS relacional;
 
 --| #--#--# CAMPUS #--#--# |--
-CREATE TABLE relacional.Campus (
+CREATE TABLE IF NOT EXISTS relacional.Campus (
     id_campus INT PRIMARY KEY,
     nombre VARCHAR(50) NOT NULL,
     localizacion VARCHAR(150) NOT NULL
 );
 
 --| #--#--# INSTALACION #--#--# |--
-CREATE TABLE relacional.Instalacion (
+CREATE TABLE IF NOT EXISTS relacional.Instalacion (
     id_instalacion INT PRIMARY KEY,
     nombre VARCHAR(50) NOT NULL,
     capacidad INT NOT NULL,
@@ -21,7 +20,7 @@ CREATE TABLE relacional.Instalacion (
 );
 
 --| #--#--# USUARIO #--#--# |--
-CREATE TABLE relacional.Usuario (
+CREATE TABLE IF NOT EXISTS relacional.Usuario (
     id_usuario INT PRIMARY KEY,
     nombre VARCHAR(25) NOT NULL,
     apellidos VARCHAR(50) NOT NULL,
@@ -34,7 +33,7 @@ CREATE TABLE relacional.Usuario (
 );
 
 --| #--#--# MONITOR #--#--# |--
-CREATE TABLE relacional.Monitor (
+CREATE TABLE IF NOT EXISTS relacional.Monitor (
     id_usuario INT PRIMARY KEY,
     especialidad VARCHAR(50) NOT NULL,
     titulacion VARCHAR(75) NOT NULL,
@@ -42,14 +41,14 @@ CREATE TABLE relacional.Monitor (
 );
 
 --| #--#--# DEPORTISTA #--#--# |--
-CREATE TABLE relacional.Deportista (
+CREATE TABLE IF NOT EXISTS relacional.Deportista (
     id_usuario INT PRIMARY KEY,
     elite BOOLEAN NOT NULL,
     FOREIGN KEY (id_usuario) REFERENCES relacional.Usuario(id_usuario) ON DELETE CASCADE
 );
 
 --| #--#--# DISCIPLINA #--#--# |--
-CREATE TABLE relacional.Disciplina (
+CREATE TABLE IF NOT EXISTS relacional.Disciplina (
     id_disciplina INT PRIMARY KEY,
     nombre VARCHAR(50) NOT NULL,
     descripcion VARCHAR(200) NOT NULL,
@@ -58,7 +57,7 @@ CREATE TABLE relacional.Disciplina (
 );
 
 --| #--#--# ACTIVIDAD #--#--# |--
-CREATE TABLE relacional.Actividad (
+CREATE TABLE IF NOT EXISTS relacional.Actividad (
     id_actividad INT PRIMARY KEY,
     nombre VARCHAR(50) NOT NULL,
     descripcion VARCHAR(200) NOT NULL,
@@ -75,7 +74,7 @@ CREATE TABLE relacional.Actividad (
 );
 
 --| #--#--# MATERIAL #--#--# |--
-CREATE TABLE relacional.Material (
+CREATE TABLE IF NOT EXISTS relacional.Material (
     id_material INT PRIMARY KEY,
     id_instalacion INT NOT NULL,
     nombre VARCHAR(50) NOT NULL,
@@ -88,7 +87,7 @@ CREATE TABLE relacional.Material (
 );
 
 --| Utiliza --> Actividad / Material
-CREATE TABLE relacional.Utiliza (
+CREATE TABLE IF NOT EXISTS relacional.Utiliza (
     id_actividad INT NOT NULL,
     id_material INT NOT NULL,
     cantidad_utilizada INT NOT NULL,
@@ -99,7 +98,7 @@ CREATE TABLE relacional.Utiliza (
 );
 
 --| Inscripcion --> Actividad / Deportista
-CREATE TABLE relacional.Inscripcion (
+CREATE TABLE IF NOT EXISTS relacional.Inscripcion (
     id_actividad INT NOT NULL,
     id_deportista INT NOT NULL,
     fecha_inscripcion TIMESTAMP NOT NULL,
