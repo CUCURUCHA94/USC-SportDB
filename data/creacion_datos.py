@@ -183,7 +183,7 @@ def main():
 
     #----| Exportación a carpetas
     exportaciones = {
-        'Campus.csv': (['id_campus', 'nombre', 'localizacion'], campuses),
+        'campus.csv': (['id_campus', 'nombre', 'localizacion'], campuses),
         'instalacion.csv': (['id_instalacion', 'nombre', 'capacidad', 'id_campus', 'localizacion', 'superficie'], instalaciones),
         'usuario.csv': (['id_usuario', 'nombre', 'apellidos', 'correo', 'dir_calle', 'dir_numero', 'dir_piso', 'id_campus'], usuarios),
         'monitor.csv': (['id_usuario', 'especialidad', 'titulacion'], monitores),
