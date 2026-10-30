@@ -1,0 +1,1 @@
+#TODO: lector del csv de las consultas para graficos, tablas etc.

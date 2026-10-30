@@ -1,6 +1,7 @@
 ## -- ## -- ## -- ## --| IMPORTAR |-- ## -- ## -- ## -- ##
-from logs import logger, log_rel, log_ext, log_cit, log_main
+from logs import logger, log_rel, log_ext, log_cit, log_main, log_consultas
 import postgres as pg
+import consultas as cs
 import asyncpg
 import asyncio
 import time
@@ -69,29 +70,28 @@ async def main():
     #----| Crear el pool que utilizaremos
     pool = await pg.crear_pool()
     if not pool:
-        log_main.warning('[POOL] --> No se pudo conectar a PostgreSQL.')
+        log_main.error('[POOL] --> No se pudo conectar a PostgreSQL.')
         return
     
     try:
-        #----| INICIALIZACION DE BD (Comentar luego)
-        t1 = time.perf_counter()
-        await inicializardb_total(pool)
-        tiempos['iniciardb'] = time.perf_counter()-t1
-        log_main.info('[BD] --> Bases de datos inicializadas con éxito')
+        # #----| INICIALIZACION DE BD (Comentar luego)
+        # t1 = time.perf_counter()
+        # await inicializardb_total(pool)
+        # tiempos['iniciardb'] = time.perf_counter()-t1
+        # log_main.info('[BD] --> Bases de datos inicializadas con éxito')
 
     
-        #----| TODO: IMPORTADO DE DATOS (Comentar luego)
-        t_import = time.perf_counter()
-        await importarcsv_total(pool)
-        tiempos['importar'] = time.perf_counter() - t_import
-        
-        #----| TODO: CONSULTAS RELACIONAL 
-    
+        # #----| IMPORTADO DE DATOS (Comentar luego)
+        # t_import = time.perf_counter()
+        # await importarcsv_total(pool)
+        # tiempos['importar'] = time.perf_counter() - t_import
 
-        #----| TODO: CONSULTAS EXTENDIDO
-    
 
-        #----| TODO: CONSULTAS DISTRIBUIDO 
+        #----| CONSULTAS SQL
+        t_consultas = time.perf_counter()
+        await cs.consultas_sql(pool)
+        tiempos["consultas_sql"] = time.perf_counter() - t_consultas
+
 
 
 
@@ -111,7 +111,7 @@ async def main():
 
 
 
-    #----| TODO: Hacer tiempos bonitos
+    #TODO: Hacer tiempos bonitos
     tiempos['main_total'] = time.perf_counter() - t_inicio_total
     for clave, valor in tiempos.items():
         print(f'{clave} : {valor:.4f} s')

@@ -105,7 +105,7 @@ def MiLoggerPersonalizado(nombreLogger: str, archivoLog: str) -> logging.Logger:
     logger: logging.Logger = logging.getLogger(nombreLogger)
     #1. Prevención de duplicidad de Handlers
     if not logger.handlers:
-        logger.setLevel(logging.INFO)
+        logger.setLevel(logging.DEBUG) #TODO: luego cambiar a info
         
         #2. Gestión de Rutas y Directorios
         ruta_src = os.path.dirname(os.path.abspath(__file__))
@@ -134,6 +134,7 @@ log_main = MiLoggerPersonalizado('MAIN', 'main.log')
 log_rel = MiLoggerPersonalizado('PG_REL', 'relacional.log')
 log_ext = MiLoggerPersonalizado('PG_EXT', 'extensiones.log')
 log_cit = MiLoggerPersonalizado('PG_CIT', 'citus.log')
+log_consultas = MiLoggerPersonalizado('CONSULTAS', 'consultas.log')
 
 
 
