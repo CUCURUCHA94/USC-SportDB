@@ -224,4 +224,5 @@ __marimo__/
 *.dtmp
 
 # test
+/tmp
 test*

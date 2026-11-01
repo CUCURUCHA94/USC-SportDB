@@ -1,0 +1,46 @@
+services:
+  coordinador:
+    build: .
+    container_name: edge-coordinador
+    ports:
+      - "35432:5432"
+    volumes:
+      - ./tmp/coordinador:/var/lib/postgresql/data
+    networks:
+      - practicas-edge
+    environment:
+      - POSTGRES_PASSWORD=pwalumnobd
+
+  worker1:
+    build: .
+    container_name: edge-worker1
+    volumes:
+      - ./tmp/worker1:/var/lib/postgresql/data
+    networks:
+      - practicas-edge
+    environment:
+      - POSTGRES_PASSWORD=pwalumnobd
+
+  worker2:
+    build: .
+    container_name: edge-worker2
+    volumes:
+      - ./tmp/worker2:/var/lib/postgresql/data
+    networks:
+      - practicas-edge
+    environment:
+      - POSTGRES_PASSWORD=pwalumnobd
+
+  worker3:
+    build: .
+    container_name: edge-worker3
+    volumes:
+      - ./tmp/worker3:/var/lib/postgresql/data
+    networks:
+      - practicas-edge
+    environment:
+      - POSTGRES_PASSWORD=pwalumnobd
+
+networks:
+  practicas-edge:
+    driver: bridge
