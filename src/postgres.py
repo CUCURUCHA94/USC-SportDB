@@ -128,6 +128,50 @@ async def cargarcsv(pool: asyncpg.Pool, ruta_carpeta: str, nombre_esquema: str, 
         except Exception as e:
             logger_modulo.error(f'[IMPORT] --> Fallo al importar {archivo} en {nombre_esquema}.{nombre_tabla}: {e}')
 
+#----| Importar datos hasta el citus
+async def importar_citus(pool: asyncpg.Pool, nombreArchivo: str, nombreEsquema: str, logger) -> None:
+    """
+    Se encarga de importar los datos para el modelo distribuido de citus.
+    Además, se encarga de configurar los workers y repartir las tablas
+    segun el archivo de configuración propio para cada modelo
+
+    Similar a la funcion de inicializar_db pero con impresión por pantalla
+    para poder ver la distribucion de los datos. Además, separa las transacciones
+    a partir del ; para tenerlas individuales (para)
+
+    Args:
+        - pool (asyncpg.Pool): El pool de la base de datos
+        - nombreArchivo (str): nombre del archivo del esquema.
+        - nombreEsquema (str): Nombre del esquema de la bd
+        - logger (logging.Logger): Logger personalizado del modulo que se cargará
+    """
+    try:
+        #1. Localizar la ruta del archivo schema_col.sql
+        ruta_src = os.path.dirname(os.path.abspath(__file__))
+        ruta_raiz = os.path.dirname(ruta_src)
+        rutaSQL = os.path.join(ruta_raiz, 'data', nombreArchivo) 
+        #2. Leer el contenido del archivo SQL como texto
+        with open(rutaSQL, mode='r', encoding='utf-8') as f:
+            esquemaColumnar = f.read()
+        #3. Separar por transacciones
+        sentencias = [s.strip() for s in esquemaColumnar.split(';') if s.strip()]
+        #4. Ejecutarlas una a una
+        async with pool.acquire() as conn:
+            async with conn.transaction():
+                for sentencia in sentencias:
+                    await conn.execute(sentencia + ';')
+                    logger.debug(sentencia)
+                nodos = await conn.fetch('SELECT * FROM pg_dist_node;')
+                tablas = await conn.fetch('SELECT * FROM citus_tables;')
+                shards = await conn.fetch('SELECT * FROM citus_shards;')
+                test= await conn.fetch('SELECT * FROM distribuido.monitor LIMIT 5;')
+                print(f'{len(nodos)} nodos activos, {len(tablas)} tablas distribuidas, {len(shards)} shards.')
+                print(f'TEST DE DATOS INSERTADOS\n{test}')
+        logger.info(f'[IMPORT] --> Datos del modelo {nombreEsquema} importado con éxito.')
+        logger.info(f'{len(nodos)} nodos activos, {len(tablas)} tablas distribuidas, {len(shards)} shards.')
+    except Exception as e: logger.error(f'[INIT] --> Error al ejecutar {nombreArchivo}: {e}')
+
+
 
 
 ## -- ## -- ## -- ## --| REFACTORIZADO |-- ## -- ## -- ## -- ##
