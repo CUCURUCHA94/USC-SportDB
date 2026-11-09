@@ -1,5 +1,5 @@
 ## -- ## -- ## -- ## --| IMPORTAR |-- ## -- ## -- ## -- ##
-from logs import logger, log_rel, log_ext, log_cit, log_main, log_consultas
+from logs import logger, log_rel, log_ext, log_cit, log_main, log_col, log_consultas
 import postgres as pg
 import consultas as cs
 import asyncpg
@@ -29,36 +29,29 @@ tiempos = {}
 async def inicializardb_total(pool: asyncpg.Pool):
     await pg.inicializardb_sh(pool)
     log_main.info('[BD] --> Tablas LOGS inicializadas con éxito')
-    await pg.inicializardb_rel(pool)
+    await pg.inicializar_db(pool, 'schema_rel.sql', 'RELACIONAL', log_rel)
     log_main.info('[BD] --> Tablas RELACIONAL inicializadas con éxito')
-    await pg.inicializardb_ext(pool)
+    await pg.inicializar_db(pool, 'schema_ext.sql', 'EXTENDIDO', log_ext)
     log_main.info('[BD] --> Tablas EXTENDIDO inicializadas con éxito')
-    await pg.inicializardb_cit(pool)
+    await pg.inicializar_db(pool, 'schema_cit.sql', 'DISTRIBUIDO', log_cit)
     log_main.info('[BD] --> Tablas DISTRIBUIDO inicializadas con éxito')
+    await pg.inicializar_db(pool, 'schema_col.sql', 'COLUMNAR', log_col)
+    log_main.info('[BD] --> Tablas COLUMNAR inicializadas con éxito')
 
 #----| Importar los datos
 async def importarcsv_total(pool: asyncpg.Pool) -> None:
+    #Ruta hacia la carpeta de data
     ruta_src = os.path.dirname(os.path.abspath(__file__))
     ruta_raiz = os.path.dirname(ruta_src)
     ruta_data = os.path.join(ruta_raiz, 'data')
-
-    # Define el orden estricto para cada modelo según sus claves foráneas
-    orden_relacional = [
+    #Orden de importacion de los csv
+    orden_csv = [
         'campus.csv', 'instalacion.csv', 'usuario.csv', 'monitor.csv', 
         'deportista.csv', 'disciplina.csv', 'actividad.csv', 
         'material.csv', 'inscripcion.csv', 'utiliza.csv']
-    
-    orden_extendido = []
-    
-    orden_distribuido = []
-
-    # Diccionario: { 'esquema': ('ruta', logger, lista_archivos) }
-    rutas_importacion = {
-        'relacional': (os.path.join(ruta_data, 'relacional'), log_rel, orden_relacional),
-        'extendido': (os.path.join(ruta_data, 'extendido'), log_ext, orden_extendido),
-        'distribuido': (os.path.join(ruta_data, 'distribuido'), log_cit, orden_distribuido)}
-
-    for esquema, (ruta_carpeta, log_mod, orden) in rutas_importacion.items():
+    #Diccionario: { 'esquema': ('ruta', logger, lista_archivos) }
+    ruta_csv = {'relacional': (os.path.join(ruta_data, 'relacional'), log_rel, orden_csv)}
+    for esquema, (ruta_carpeta, log_mod, orden) in ruta_csv.items():
         await pg.cargarcsv(pool, ruta_carpeta, esquema, log_mod, orden)
         log_main.info(f'[IMPORT] --> "{esquema}" cargado con éxito')
         

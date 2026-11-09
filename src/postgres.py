@@ -1,7 +1,8 @@
 ## -- ## -- ## -- ## --| IMPORTAR |-- ## -- ## -- ## -- ##
-from logs import logger, log_rel, log_ext, log_cit
+from logs import logger, log_rel, log_ext, log_cit, log_col, log_test
 from typing import Optional
 import asyncio
+import logging
 import asyncpg
 import config
 import os
@@ -14,7 +15,6 @@ dbUser = config.DB_USER
 dbPassword = config.DB_PASSWORD
 
 ## -- ## -- ## -- ## --| FUNCIONES |-- ## -- ## -- ## -- ##
-
 #----| Crear Pool
 async def crear_pool() -> Optional[asyncpg.Pool]:
     """
@@ -66,91 +66,33 @@ async def inicializardb_sh(pool: asyncpg.Pool) -> None:
                 ''')
         logger.info('[INIT] --> Esquema y tabla de LOGS verificados correctamente.')
     except Exception as e: logger.error(f'[INIT] --> Fallo al inicializar la tabla de logs: {e}')
-
-#----| Inicializar TEST
-async def inicializardb_test(pool: asyncpg.Pool) -> None:
+#----| Inicializar las bases de datos de los distitnos esquemas.
+async def inicializar_db(pool: asyncpg.Pool, nombreArchivo: str, nombreEsquema: str, logger: logging.Logger) -> None:
     """
-    Lee y ejecuta el archivo schema_rel.sql directamente en la base de datos.
+    Función que lee y ejecuta los archivos schema.sql directamente sobre la base de datos
+    Permite reutilizarla llamandola con distitnos parametros simplificando el código.
+
+    Args:
+        - pool (asyncpg.Pool): El pool de la base de datos
+        - nombreArchivo (str): nombre del archivo del esquema.
+        - nombreEsquema (str): Nombre del esquema de la bd
+        - logger (logging.Logger): Logger personalizado del modulo que se cargará
     """
     try:
-        #1. Localizar la ruta del archivo relacional.sql
-        # 1. Localizar la ruta del archivo SQL
+        #1. Localizar la ruta del archivo SQL
         ruta_src = os.path.dirname(os.path.abspath(__file__))
         ruta_raiz = os.path.dirname(ruta_src)
-        rutaSQL = os.path.join(ruta_raiz, 'data', 'test_schema.sql')
+        rutaSQL = os.path.join(ruta_raiz, 'data', nombreArchivo)      
         #2. Leer el contenido del archivo SQL como texto
         with open(rutaSQL, mode='r', encoding='utf-8') as f:
-            esquemaRelacional = f.read()
-
+            esquema = f.read()
         #3. Ejecutarlo todo de golpe en una sola transacción
         async with pool.acquire() as conn:
             async with conn.transaction():
-                await conn.execute(esquemaRelacional)
-        logger.info('[INIT] --> Esquema TEST ejecutado y tablas creadas con éxito.')
-    except Exception as e: logger.error(f'[INIT] --> Error al ejecutar test_schema.sql: {e}')
+                await conn.execute(esquema)     
+        logger.info(f'[INIT] --> Esquema {nombreEsquema} ejecutado y tablas creadas con éxito.')
+    except Exception as e: logger.error(f'[INIT] --> Error al ejecutar {nombreArchivo}: {e}')
 
-#----| Inicializar RELACIONAL
-async def inicializardb_rel(pool: asyncpg.Pool) -> None:
-    """
-    Lee y ejecuta el archivo schema_rel.sql directamente en la base de datos.
-    """
-    try:
-        #1. Localizar la ruta del archivo schema_rel.sql
-        ruta_src = os.path.dirname(os.path.abspath(__file__))
-        ruta_raiz = os.path.dirname(ruta_src)
-        rutaSQL = os.path.join(ruta_raiz, 'data', 'schema_rel.sql')      
-        #2. Leer el contenido del archivo SQL como texto
-        with open(rutaSQL, mode='r', encoding='utf-8') as f:
-            esquemaRelacional = f.read()
-
-        #3. Ejecutarlo todo de golpe en una sola transacción
-        async with pool.acquire() as conn:
-            async with conn.transaction():
-                await conn.execute(esquemaRelacional)
-        log_rel.info('[INIT] --> Esquema RELACIONAL ejecutado y tablas creadas con éxito.')
-    except Exception as e: log_rel.error(f'[INIT] --> Error al ejecutar schema_rel.sql: {e}')
-
-#----| Inicializar EXTENDIDO
-async def inicializardb_ext(pool: asyncpg.Pool) -> None:
-    """
-    Lee y ejecuta el archivo schema_ext.sql directamente en la base de datos.
-    """
-    try:
-        #1. Localizar la ruta del archivo schema_ext.sql
-        ruta_src = os.path.dirname(os.path.abspath(__file__))
-        ruta_raiz = os.path.dirname(ruta_src)
-        rutaSQL = os.path.join(ruta_raiz, 'data', 'schema_ext.sql')   
-        #2. Leer el contenido del archivo SQL como texto
-        with open(rutaSQL, mode='r', encoding='utf-8') as f:
-            esquemaExtendido = f.read()
-
-        #3. Ejecutarlo todo de golpe en una sola transacción
-        async with pool.acquire() as conn:
-            async with conn.transaction():
-                await conn.execute(esquemaExtendido)
-        log_ext.info('[INIT] --> Esquema EXTENDIDO ejecutado y tablas creadas con éxito.')
-    except Exception as e: log_ext.error(f'[INIT] --> Error al ejecutar schema_ext.sql: {e}')
-
-#----| Inicializar DISTRIBUIDO
-async def inicializardb_cit(pool: asyncpg.Pool) -> None:
-    """
-    Lee y ejecuta el archivo schema_cit.sql directamente en la base de datos.
-    """
-    try:
-        #1. Localizar la ruta del archivo schema_cit.sql
-        ruta_src = os.path.dirname(os.path.abspath(__file__))
-        ruta_raiz = os.path.dirname(ruta_src)
-        rutaSQL = os.path.join(ruta_raiz, 'data', 'schema_cit.sql') 
-        #2. Leer el contenido del archivo SQL como texto
-        with open(rutaSQL, mode='r', encoding='utf-8') as f:
-            esquemaDistribuido = f.read()
-
-        #3. Ejecutarlo todo de golpe en una sola transacción
-        async with pool.acquire() as conn:
-            async with conn.transaction():
-                await conn.execute(esquemaDistribuido)
-        log_cit.info('[INIT] --> Esquema DISTRIBUIDO ejecutado y tablas creadas con éxito.')
-    except Exception as e: log_cit.error(f'[INIT] --> Error al ejecutar schema_cit.sql: {e}')
 
 ## -- ## -- ## -- ## --| IMPORTADO DE DATOS |-- ## -- ## -- ## -- ##
 #----| Importar datos desde CSV
@@ -188,6 +130,109 @@ async def cargarcsv(pool: asyncpg.Pool, ruta_carpeta: str, nombre_esquema: str, 
 
 
 
+## -- ## -- ## -- ## --| REFACTORIZADO |-- ## -- ## -- ## -- ##
+#Version antigua de código refactorizado por si acaso
+# #----| Inicializar TEST
+# async def inicializardb_test(pool: asyncpg.Pool) -> None:
+#     """
+#     Lee y ejecuta el archivo schema_rel.sql directamente en la base de datos.
+#     """
+#     try:
+#         #1. Localizar la ruta del archivo relacional.sql
+#         # 1. Localizar la ruta del archivo SQL
+#         ruta_src = os.path.dirname(os.path.abspath(__file__))
+#         ruta_raiz = os.path.dirname(ruta_src)
+#         rutaSQL = os.path.join(ruta_raiz, 'data', 'test_schema.sql')
+#         #2. Leer el contenido del archivo SQL como texto
+#         with open(rutaSQL, mode='r', encoding='utf-8') as f:
+#             esquemaRelacional = f.read()
+
+#         #3. Ejecutarlo todo de golpe en una sola transacción
+#         async with pool.acquire() as conn:
+#             async with conn.transaction():
+#                 await conn.execute(esquemaRelacional)
+#         logger.info('[INIT] --> Esquema TEST ejecutado y tablas creadas con éxito.')
+#     except Exception as e: logger.error(f'[INIT] --> Error al ejecutar test_schema.sql: {e}')
+# #----| Inicializar RELACIONAL
+# async def inicializardb_rel(pool: asyncpg.Pool) -> None:
+#     """
+#     Lee y ejecuta el archivo schema_rel.sql directamente en la base de datos.
+#     """
+#     try:
+#         #1. Localizar la ruta del archivo schema_rel.sql
+#         ruta_src = os.path.dirname(os.path.abspath(__file__))
+#         ruta_raiz = os.path.dirname(ruta_src)
+#         rutaSQL = os.path.join(ruta_raiz, 'data', 'schema_rel.sql')      
+#         #2. Leer el contenido del archivo SQL como texto
+#         with open(rutaSQL, mode='r', encoding='utf-8') as f:
+#             esquemaRelacional = f.read()
+
+#         #3. Ejecutarlo todo de golpe en una sola transacción
+#         async with pool.acquire() as conn:
+#             async with conn.transaction():
+#                 await conn.execute(esquemaRelacional)
+#         log_rel.info('[INIT] --> Esquema RELACIONAL ejecutado y tablas creadas con éxito.')
+#     except Exception as e: log_rel.error(f'[INIT] --> Error al ejecutar schema_rel.sql: {e}')
+# #----| Inicializar EXTENDIDO
+# async def inicializardb_ext(pool: asyncpg.Pool) -> None:
+#     """
+#     Lee y ejecuta el archivo schema_ext.sql directamente en la base de datos.
+#     """
+#     try:
+#         #1. Localizar la ruta del archivo schema_ext.sql
+#         ruta_src = os.path.dirname(os.path.abspath(__file__))
+#         ruta_raiz = os.path.dirname(ruta_src)
+#         rutaSQL = os.path.join(ruta_raiz, 'data', 'schema_ext.sql')   
+#         #2. Leer el contenido del archivo SQL como texto
+#         with open(rutaSQL, mode='r', encoding='utf-8') as f:
+#             esquemaExtendido = f.read()
+
+#         #3. Ejecutarlo todo de golpe en una sola transacción
+#         async with pool.acquire() as conn:
+#             async with conn.transaction():
+#                 await conn.execute(esquemaExtendido)
+#         log_ext.info('[INIT] --> Esquema EXTENDIDO ejecutado y tablas creadas con éxito.')
+#     except Exception as e: log_ext.error(f'[INIT] --> Error al ejecutar schema_ext.sql: {e}')
+# #----| Inicializar DISTRIBUIDO
+# async def inicializardb_cit(pool: asyncpg.Pool) -> None:
+#     """
+#     Lee y ejecuta el archivo schema_cit.sql directamente en la base de datos.
+#     """
+#     try:
+#         #1. Localizar la ruta del archivo schema_cit.sql
+#         ruta_src = os.path.dirname(os.path.abspath(__file__))
+#         ruta_raiz = os.path.dirname(ruta_src)
+#         rutaSQL = os.path.join(ruta_raiz, 'data', 'schema_cit.sql') 
+#         #2. Leer el contenido del archivo SQL como texto
+#         with open(rutaSQL, mode='r', encoding='utf-8') as f:
+#             esquemaDistribuido = f.read()
+
+#         #3. Ejecutarlo todo de golpe en una sola transacción
+#         async with pool.acquire() as conn:
+#             async with conn.transaction():
+#                 await conn.execute(esquemaDistribuido)
+#         log_cit.info('[INIT] --> Esquema DISTRIBUIDO ejecutado y tablas creadas con éxito.')
+#     except Exception as e: log_cit.error(f'[INIT] --> Error al ejecutar schema_cit.sql: {e}')
+# #----| Inicializar COLUMNAR
+# async def inicializardb_col(pool: asyncpg.Pool) -> None:
+#     """
+#     Lee y ejecuta el archivo schema_col.sql directamente en la base de datos.
+#     """
+#     try:
+#         #1. Localizar la ruta del archivo schema_col.sql
+#         ruta_src = os.path.dirname(os.path.abspath(__file__))
+#         ruta_raiz = os.path.dirname(ruta_src)
+#         rutaSQL = os.path.join(ruta_raiz, 'data', 'schema_cit.sql') 
+#         #2. Leer el contenido del archivo SQL como texto
+#         with open(rutaSQL, mode='r', encoding='utf-8') as f:
+#             esquemaColumnar = f.read()
+
+#         #3. Ejecutarlo todo de golpe en una sola transacción
+#         async with pool.acquire() as conn:
+#             async with conn.transaction():
+#                 await conn.execute(esquemaColumnar)
+#         log_col.info('[INIT] --> Esquema COLUMNAR ejecutado y tablas creadas con éxito.')
+#     except Exception as e: log_col.error(f'[INIT] --> Error al ejecutar schema_col.sql: {e}')
 
 
 ## -- ## -- ## -- ## --| TEST |-- ## -- ## -- ## -- ##
@@ -202,7 +247,7 @@ async def test_postgres() -> None:
         #2. Inicializar el esquema común de logs
         await inicializardb_sh(pool)
         #3. Ejecutar los esquemas
-        await inicializardb_test(pool)
+        await inicializar_db(pool, 'test_rel.sql', 'TEST', log_test)
         print('2. Finalizado: Revisa los ficheros .log y la tabla logs.logs.')
     finally:
         #4. Cerrar el pool al terminar el test
