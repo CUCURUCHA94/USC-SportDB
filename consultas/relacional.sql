@@ -59,53 +59,7 @@ ORDER BY profundidad DESC, num_actividades DESC
 LIMIT 1; --Devuelve el mayor (top1)
 
 
--- -- nombre: disciplina_ascendente
--- WITH RECURSIVE ascendentes AS ( --Tabla 1: Union ascendentes
---     --CASO BASE: la propia disciplina
---     SELECT d.id_disciplina, d.nombre, d.disciplina_padre, 0 AS nivel
---     FROM relacional.actividad a
---         JOIN relacional.disciplina d ON d.id_disciplina = a.id_disciplina
---     WHERE a.id_actividad = $1 --ACTIVIDAD
---     UNION ALL
---     --CASO REC: Hasta la superior
---     SELECT padre.id_disciplina, padre.nombre, padre.disciplina_padre, j.nivel + 1
---     FROM relacional.disciplina padre
---         JOIN ascententes j ON padre.id_disciplina = j.disciplina_padre
---     ),
--- hermanas AS ( --Tabla 2: actividades + inscripciones de x disciplina
---     SELECT a.id_actividad, a.nombre, a.id_disciplina,
---         a.plazas, COUNT(i.id_deportista) AS inscritos
---     FROM relacional.actividad a
---         LEFT JOIN relacional.inscripcion i  ON i.id_actividad = a.id_actividad
---     WHERE a.id_disciplina = (SELECT id_disciplina
---                                 FROM relacional.actividad
---                                 WHERE id_actividad = $1) --ACTIVIDAD
---     GROUP BY a.id_actividad, a.nombre, a.id_disciplina, a.plazas
---     ),
--- material_utilizado AS (
---     SELECT id_actividad, SUM(cantidad_utilizada) AS total_utilizado
---     FROM relacional.utiliza
---     GROUP BY id_actividad
---     ),
--- mejor_actividad AS (
---     SELECT h.id_actividad,  h.nombre,
---         ROUND( 100.0 * h.inscritos / NULLIF(h.plazas, 0), 2) AS ocupacion
---     FROM hermanas h
---         LEFT JOIN material_utilizado m ON m.id_actividad = h.id_actividad
---     ORDER BY ocupacion DESC NULLS LAST, COALESCE(m.total_utilizado, 0) ASC
---     LIMIT 1                                --Si no tiene material pongo a 0
---     )
--- SELECT id_disciplina AS id, nombre, 'Disciplina' AS tipo,
---     nivel, NULL::numeric AS ocupacion
--- FROM jerarquia
--- UNION
--- SELECT id_actividad AS id, nombre, 
---     'Actividad con mayor ocupación' AS tipo,
---     NULL::integer AS nivel, ocupacion
--- FROM mejor_actividad;
-
-
--- nombre: disciplina_ascendente_con_media
+-- nombre: disciplina_ascendente
 WITH RECURSIVE ascendentes AS ( 
     -- CASO BASE: propia disciplina
     SELECT d.id_disciplina, d.nombre, d.disciplina_padre
@@ -154,6 +108,54 @@ SELECT id_actividad AS id, nombre, 'Actividad con mayor ocupación' AS tipo, ocu
     FROM mejor_actividad;
 
 
+-- nombre: actividades_descripcion
+SELECT i.nombre AS instalacion, d.nombre AS disciplina, 
+    COUNT(*) AS num_actividades, ROUND(AVG(a.plazas), 2) AS media_plazas
+FROM relacional.actividad a
+    JOIN relacional.instalacion i ON i.id_instalacion = a.id_instalacion
+    JOIN relacional.disciplina d ON d.id_disciplina = a.id_disciplina
+WHERE a.descripcion ILIKE '%' || $1 || '%' --Busco que contengan esto
+GROUP BY i.nombre, d.nombre
+HAVING AVG(a.plazas) > $2 --Filtro por la media de plazas de la actividad
+ORDER BY media_plazas DESC;
 
+
+-- nombre: material_descripcion
+WITH uso_por_material AS (
+    SELECT id_material, SUM(cantidad_utilizada) AS total_utilizado
+    FROM relacional.utiliza
+    GROUP BY id_material
+),
+material_filtrado AS (
+    SELECT m.id_material, m.id_instalacion, m.cantidad_total, m.cantidad_disponible,
+        COALESCE(u.total_utilizado, 0) AS total_utilizado,
+        100.0 * COALESCE(u.total_utilizado, 0)/ NULLIF(m.cantidad_total, 0) AS porcentaje_utilizacion
+    FROM relacional.material m
+        LEFT JOIN uso_por_material u ON u.id_material = m.id_material
+    WHERE m.descripcion ILIKE '%' || $1 || '%'
+),
+resumen AS (
+    SELECT i.id_instalacion, i.nombre AS instalacion, COUNT(m.id_material) AS tipos_material,
+        SUM(m.cantidad_total) AS cantidad_total, SUM(m.cantidad_disponible) AS cantidad_disponible,
+        SUM(m.total_utilizado) AS cantidad_utilizada,
+        ROUND(AVG(m.porcentaje_utilizacion), 2) AS media_utilizacion_pct
+    FROM material_filtrado m
+    JOIN relacional.instalacion i ON i.id_instalacion = m.id_instalacion
+    GROUP BY i.id_instalacion, i.nombre
+),
+extremos AS (
+    SELECT MAX(cantidad_disponible) AS max_disponible, MIN(cantidad_disponible) AS min_disponible
+    FROM resumen
+)
+SELECT r.*, 'Mayor disponibilidad' AS categoria
+FROM resumen r
+    CROSS JOIN extremos e
+WHERE r.cantidad_disponible = e.max_disponible
+UNION
+SELECT r.*, 'Menor disponibilidad' AS categoria
+FROM resumen r
+    CROSS JOIN extremos e
+WHERE r.cantidad_disponible = e.min_disponible
+ORDER BY categoria, instalacion;
 
 
