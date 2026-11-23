@@ -157,21 +157,24 @@ async def importar_citus(pool: asyncpg.Pool, nombreArchivo: str, nombreEsquema: 
         sentencias = [s.strip() for s in esquemaColumnar.split(';') if s.strip()]
         #4. Ejecutarlas una a una
         async with pool.acquire() as conn:
-            async with conn.transaction():
-                for sentencia in sentencias:
+            for num, sentencia in enumerate(sentencias, start=1):
+                try:
                     await conn.execute(sentencia + ';')
-                    logger.debug(sentencia)
-                nodos = await conn.fetch('SELECT * FROM pg_dist_node;')
-                tablas = await conn.fetch('SELECT * FROM citus_tables;')
-                shards = await conn.fetch('SELECT * FROM citus_shards;')
-                test= await conn.fetch('SELECT * FROM distribuido.monitor LIMIT 5;')
-                print(f'{len(nodos)} nodos activos, {len(tablas)} tablas distribuidas, {len(shards)} shards.')
-                print(f'TEST DE DATOS INSERTADOS\n{test}')
-        logger.info(f'[IMPORT] --> Datos del modelo {nombreEsquema} importado con éxito.')
-        logger.info(f'{len(nodos)} nodos activos, {len(tablas)} tablas distribuidas, {len(shards)} shards.')
-    except Exception as e: logger.error(f'[INIT] --> Error al ejecutar {nombreArchivo}: {e}')
-
-
+                    logger.info(f'[SQL {num}/{len(sentencias)}] OK')
+                except Exception:
+                    logger.exception(f'[SQL {num}/{len(sentencias)}] ERROR:\n{sentencia}')
+                    raise
+            nodos = await conn.fetch('SELECT * FROM pg_dist_node;')
+            tablas = await conn.fetch('SELECT * FROM citus_tables;')
+            shards = await conn.fetch('SELECT * FROM citus_shards;')
+            test = await conn.fetch('SELECT * FROM distribuido.monitor LIMIT 5;')
+            print(f'{len(nodos)} nodos activos, {len(tablas)} tablas distribuidas, '
+                    f'{len(shards)} shards.')
+            print(f'TEST DE DATOS INSERTADOS\n{test}')
+        logger.info(f'[IMPORT] --> Datos del modelo {nombreEsquema} importados.')
+    except Exception:
+        logger.exception(f'[INIT] --> Error al ejecutar {nombreArchivo}')
+        raise
 
 
 ## -- ## -- ## -- ## --| REFACTORIZADO |-- ## -- ## -- ## -- ##
