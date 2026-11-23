@@ -394,9 +394,6 @@ async def consultas_sql(pool, archivos= ARCHIVOS_SQL, repeticiones=REPETICIONES,
 
 
 ## -- ## -- ## -- ## --| ANALISIS CONSULTAS |-- ## -- ## -- ## -- ##
-
-
-
 def generar_graficas(csv_path, carpetaSalida="/data/graficas"):
     """
     Genera graficas y tablas visuales para comparar benchmarks.

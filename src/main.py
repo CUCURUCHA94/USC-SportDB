@@ -37,34 +37,30 @@ async def inicializardb_total(pool: asyncpg.Pool):
     log_main.info('[BD] --> Tablas DISTRIBUIDO inicializadas con éxito')
     await pg.inicializar_db(pool, 'schema_col.sql', 'COLUMNAR', log_col)
     log_main.info('[BD] --> Tablas COLUMNAR inicializadas con éxito')
-    await pg.inicializar_db(pool, 'test_rel.sql', 'TEST', log_test)
-    log_main.info('[BD] --> Tablas TEST inicializadas con éxito')
 
 #----| Importar los datos
 async def importar_total(pool: asyncpg.Pool) -> None:
-    # #----| Importar RELACIONAL
-    # #Ruta hacia la carpeta de data
-    # ruta_src = os.path.dirname(os.path.abspath(__file__))
-    # ruta_raiz = os.path.dirname(ruta_src)
-    # ruta_data = os.path.join(ruta_raiz, 'data')
-    # #Orden de importacion de los csv
-    # orden_csv = [
-    #     'campus.csv', 'instalacion.csv', 'usuario.csv', 'monitor.csv', 
-    #     'deportista.csv', 'disciplina.csv', 'actividad.csv', 
-    #     'material.csv', 'inscripcion.csv', 'utiliza.csv']
-    # #Diccionario: { 'esquema': ('ruta', logger, lista_archivos) }
-    # ruta_csv = {'relacional': (os.path.join(ruta_data, 'relacional'), log_rel, orden_csv)}
-    # for esquema, (ruta_carpeta, log_mod, orden) in ruta_csv.items():
-    #     await pg.cargarcsv(pool, ruta_carpeta, esquema, log_mod, orden)
-    #     log_main.info(f'[IMPORT] --> "{esquema.upper()}" cargado con éxito')
+    #----| Importar RELACIONAL
+    #Ruta hacia la carpeta de data
+    ruta_src = os.path.dirname(os.path.abspath(__file__))
+    ruta_raiz = os.path.dirname(ruta_src)
+    ruta_data = os.path.join(ruta_raiz, 'data')
+    #Orden de importacion de los csv
+    orden_csv = [
+        'campus.csv', 'instalacion.csv', 'usuario.csv', 'monitor.csv', 
+        'deportista.csv', 'disciplina.csv', 'actividad.csv', 
+        'material.csv', 'inscripcion.csv', 'utiliza.csv']
+    #Diccionario: { 'esquema': ('ruta', logger, lista_archivos) }
+    ruta_csv = {'relacional': (os.path.join(ruta_data, 'relacional'), log_rel, orden_csv)}
+    for esquema, (ruta_carpeta, log_mod, orden) in ruta_csv.items():
+        await pg.cargarcsv(pool, ruta_carpeta, esquema, log_mod, orden)
+        log_main.info(f'[IMPORT] --> "{esquema.upper()}" cargado con éxito')
 
-    # #----| Importar DISTRIBUIDO y COLUMNAR
-    # await pg.importar_citus(pool, 'config_cit.sql', 'DISTRIBUIDO', log_cit)
-    # log_main.info(f'[IMPORT] --> "DISTRIBUIDO" cargado con éxito')
-    # await pg.importar_citus(pool, 'config_col.sql', 'COLUMNAR', log_col)
-    # log_main.info(f'[IMPORT] --> "COLUMNAR" cargado con éxito')
-    await pg.importar_citus(pool, 'test_config.sql', 'TEST', log_test)
-    log_main.info(f'[IMPORT] --> "TEST" cargado con éxito')
+    #----| Importar DISTRIBUIDO y COLUMNAR
+    await pg.importar_citus(pool, 'config_cit.sql', 'DISTRIBUIDO', log_cit)
+    log_main.info(f'[IMPORT] --> "DISTRIBUIDO" cargado con éxito')
+    await pg.importar_citus(pool, 'config_col.sql', 'COLUMNAR', log_col)
+    log_main.info(f'[IMPORT] --> "COLUMNAR" cargado con éxito')
     
         
 
@@ -85,7 +81,7 @@ async def main():
         # tiempos['iniciardb'] = time.perf_counter()-t1
         # log_main.info('[BD] --> Bases de datos inicializadas con éxito')
 
-    
+
         # #----| IMPORTADO DE DATOS (Comentar luego)
         # t_import = time.perf_counter()
         # await importar_total(pool)
@@ -97,7 +93,8 @@ async def main():
         await cs.consultas_sql(pool)
         tiempos["consultas_sql"] = time.perf_counter() - t_consultas
 
-        #----| GRAFICAS DE LAS 
+
+        #----| GRAFICAS DEL CSV
         t_graficas = time.perf_counter()
         script_dir = os.path.dirname(os.path.abspath(__file__))
         csv_path = os.path.normpath(os.path.join(script_dir, "../consultas/resultados_sql.csv"))
