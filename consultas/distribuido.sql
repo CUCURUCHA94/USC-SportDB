@@ -159,4 +159,61 @@ WHERE r.cantidad_disponible = e.min_disponible
 ORDER BY categoria, instalacion;
 
 
+-- nombre: usuarios_campus
+SELECT
+    u.id_usuario,
+    u.nombre,
+    u.apellidos,
+    c.nombre AS campus,
+    ROUND(
+        ST_Distance(
+            u.ubicacion::geography,
+            ST_Centroid(c.ubicacion)::geography
+        )::numeric, 2
+    ) AS distancia_metros
+FROM distribuido.usuario u
+JOIN distribuido.campus c
+    ON c.id_campus = u.id_campus
+WHERE ST_DWithin(
+    u.ubicacion::geography,
+    ST_Centroid(c.ubicacion)::geography,
+    $1
+)
+ORDER BY distancia_metros;
 
+
+-- nombre: actividades_cercanas
+SELECT
+    u.id_usuario,
+    u.nombre,
+    u.apellidos,
+    d.nombre AS disciplina,
+    COUNT(DISTINCT a.id_actividad) AS actividades_cercanas,
+    COUNT(DISTINCT i.id_instalacion) AS instalaciones_disponibles,
+    ROUND(
+        MIN(
+            ST_Distance(
+                u.ubicacion::geography,
+                i.ubicacion::geography
+            )
+        )::numeric, 2
+    ) AS distancia_minima_metros
+FROM distribuido.usuario u
+JOIN distribuido.instalacion i
+    ON ST_DWithin(
+        u.ubicacion::geography,
+        i.ubicacion::geography,
+        $1
+    )
+JOIN distribuido.actividad a
+    ON a.id_instalacion = i.id_instalacion
+JOIN distribuido.disciplina d
+    ON d.id_disciplina = a.id_disciplina
+WHERE d.id_disciplina = $2
+GROUP BY
+    u.id_usuario,
+    u.nombre,
+    u.apellidos,
+    d.id_disciplina,
+    d.nombre
+ORDER BY actividades_cercanas DESC;

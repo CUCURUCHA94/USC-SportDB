@@ -1,5 +1,5 @@
 ## -- ## -- ## -- ## --| IMPORTAR |-- ## -- ## -- ## -- ##
-from logs import logger, log_rel, log_ext, log_cit, log_col, log_test
+from logs import logger
 from typing import Optional
 import asyncio
 import logging
@@ -124,9 +124,15 @@ async def cargarcsv(pool: asyncpg.Pool, ruta_carpeta: str, nombre_esquema: str, 
                     header=True,
                     delimiter=','
                 )
-            logger_modulo.info(f'[IMPORT] --> Tabla {nombre_esquema}.{nombre_tabla} cargada con éxito.')
+            logger_modulo.info(f'[IMPORT] --> Tabla {nombre_esquema}.{nombre_tabla} cargada con éxito.')    
         except Exception as e:
             logger_modulo.error(f'[IMPORT] --> Fallo al importar {archivo} en {nombre_esquema}.{nombre_tabla}: {e}')
+    async with pool.acquire() as conn:
+        await conn.execute("ANALYZE relacional.usuario;")
+        await conn.execute("ANALYZE relacional.instalacion;")
+        await conn.execute("ANALYZE relacional.campus;")
+        await conn.execute("ANALYZE relacional.actividad;")
+        await conn.execute("ANALYZE relacional.disciplina;")
 
 #----| Importar datos hasta el citus
 async def importar_citus(pool: asyncpg.Pool, nombreArchivo: str, nombreEsquema: str, logger) -> None:
@@ -294,7 +300,7 @@ async def test_postgres() -> None:
         #2. Inicializar el esquema común de logs
         await inicializardb_sh(pool)
         #3. Ejecutar los esquemas
-        await inicializar_db(pool, 'test_rel.sql', 'TEST', log_test)
+        await inicializar_db(pool, 'test_rel.sql', 'TEST', logger)
         print('2. Finalizado: Revisa los ficheros .log y la tabla logs.logs.')
     finally:
         #4. Cerrar el pool al terminar el test

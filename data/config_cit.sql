@@ -27,16 +27,16 @@ SELECT create_distributed_table('distribuido.Utiliza', 'id_actividad', colocate_
 
 --| #--#--# INSERCIONES DE LOS DATOS #--#--# |--
 --1. Campus (Sin dependencias)
-INSERT INTO distribuido.Campus (id_campus, nombre, localizacion)
-SELECT id_campus, nombre, localizacion FROM relacional.Campus;
+INSERT INTO distribuido.Campus (id_campus, nombre, localizacion, ubicacion)
+SELECT id_campus, nombre, localizacion, ubicacion FROM relacional.Campus;
 
 --2. Instalacion (Depende de Campus)
-INSERT INTO distribuido.Instalacion (id_instalacion, nombre, capacidad, id_campus, localizacion, superficie)
-SELECT id_instalacion, nombre, capacidad, id_campus, localizacion, superficie FROM relacional.Instalacion;
+INSERT INTO distribuido.Instalacion (id_instalacion, nombre, capacidad, id_campus, localizacion, superficie, ubicacion)
+SELECT id_instalacion, nombre, capacidad, id_campus, localizacion, superficie, ubicacion FROM relacional.Instalacion;
 
 --3. Usuario (Depende de Campus)
-INSERT INTO distribuido.Usuario (id_usuario, nombre, apellidos, correo, dir_calle, dir_numero, dir_piso, id_campus)
-SELECT id_usuario, nombre, apellidos, correo, dir_calle, dir_numero, dir_piso, id_campus FROM relacional.Usuario;
+INSERT INTO distribuido.Usuario (id_usuario, nombre, apellidos, correo, dir_calle, dir_numero, dir_piso, id_campus, ubicacion)
+SELECT id_usuario, nombre, apellidos, correo, dir_calle, dir_numero, dir_piso, id_campus, ubicacion FROM relacional.Usuario;
 
 --4. Monitor (Depende de Usuario)
 INSERT INTO distribuido.Monitor (id_usuario, especialidad, titulacion)
@@ -96,3 +96,9 @@ WITH RECURSIVE ascendentes AS (
 )
 SELECT id_disciplina_origen, id_disciplina AS id_disciplina_ascendente, nombre
 FROM ascendentes;
+
+ANALYZE distribuido.usuario;
+ANALYZE distribuido.instalacion;
+ANALYZE distribuido.campus;
+ANALYZE distribuido.actividad;
+ANALYZE distribuido.disciplina;

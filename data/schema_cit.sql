@@ -1,10 +1,12 @@
 CREATE SCHEMA IF NOT EXISTS distribuido;
+CREATE EXTENSION IF NOT EXISTS postgis;
 
 --| #--#--# CAMPUS #--#--# |--
 CREATE TABLE IF NOT EXISTS distribuido.Campus (
     id_campus INT PRIMARY KEY,
     nombre VARCHAR(50) NOT NULL,
-    localizacion VARCHAR(150) NOT NULL
+    localizacion VARCHAR(150) NOT NULL,
+    ubicacion GEOMETRY(Polygon, 4326) NOT NULL
 );
 
 --| #--#--# INSTALACION #--#--# |--
@@ -14,9 +16,11 @@ CREATE TABLE IF NOT EXISTS distribuido.Instalacion (
     capacidad INT NOT NULL,
     id_campus INT NOT NULL,
     localizacion VARCHAR(150) NOT NULL,
-    superficie DECIMAL(7, 2) NOT NULL,
+    superficie DECIMAL(12, 2) NOT NULL,
+    ubicacion GEOMETRY(Polygon, 4326) NOT NULL,
     FOREIGN KEY (id_campus) REFERENCES distribuido.Campus(id_campus) ON DELETE CASCADE,
-    CHECK (capacidad > 0)
+    CHECK (capacidad > 0),
+    CHECK (superficie > 0)
 );
 
 --| #--#--# USUARIO #--#--# |--
@@ -29,6 +33,7 @@ CREATE TABLE IF NOT EXISTS distribuido.Usuario (
     dir_numero VARCHAR(10) NOT NULL,
     dir_piso VARCHAR(10) NOT NULL,
     id_campus INT NOT NULL,
+    ubicacion GEOMETRY(Point, 4326) NOT NULL,
     FOREIGN KEY (id_campus) REFERENCES distribuido.Campus(id_campus) ON DELETE CASCADE
 );
 
@@ -83,7 +88,8 @@ CREATE TABLE IF NOT EXISTS distribuido.Material (
     cantidad_disponible INT NOT NULL,
     FOREIGN KEY (id_instalacion) REFERENCES distribuido.Instalacion(id_instalacion) ON DELETE CASCADE,
     CHECK (cantidad_total >= 0),
-    CHECK (cantidad_disponible >= 0)
+    CHECK (cantidad_disponible >= 0),
+    CHECK (cantidad_disponible <= cantidad_total)
 );
 
 --| Utiliza --> Actividad / Material
@@ -106,3 +112,16 @@ CREATE TABLE IF NOT EXISTS distribuido.Inscripcion (
     FOREIGN KEY (id_actividad) REFERENCES distribuido.Actividad(id_actividad) ON DELETE CASCADE,
     FOREIGN KEY (id_deportista) REFERENCES distribuido.Deportista(id_usuario) ON DELETE CASCADE
 );
+
+--| #--#--# INDICES ESPACIALES #--#--# |--
+CREATE INDEX IF NOT EXISTS idx_campus_ubicacion_geog
+ON distribuido.Campus
+USING GIST ((ubicacion::geography));
+
+CREATE INDEX IF NOT EXISTS idx_instalacion_ubicacion_geog
+ON distribuido.Instalacion
+USING GIST ((ubicacion::geography));
+
+CREATE INDEX IF NOT EXISTS idx_usuario_ubicacion_geog
+ON distribuido.Usuario
+USING GIST ((ubicacion::geography));

@@ -1,7 +1,8 @@
 ## -- ## -- ## -- ## --| IMPORTAR |-- ## -- ## -- ## -- ##
-from logs import logger, log_rel, log_ext, log_cit, log_main, log_col, log_consultas, log_test
+from logs import log_rel, log_ext, log_cit, log_main, log_col
 import postgres as pg
 import consultas as cs
+import analisis as an
 import asyncpg
 import asyncio
 import time
@@ -75,17 +76,17 @@ async def main():
         return
     
     try:
-        # #----| INICIALIZACION DE BD (Comentar luego)
-        # t1 = time.perf_counter()
-        # await inicializardb_total(pool)
-        # tiempos['iniciardb'] = time.perf_counter()-t1
-        # log_main.info('[BD] --> Bases de datos inicializadas con éxito')
+        #----| INICIALIZACION DE BD (Comentar luego)
+        t1 = time.perf_counter()
+        await inicializardb_total(pool)
+        tiempos['iniciardb'] = time.perf_counter()-t1
+        log_main.info('[BD] --> Bases de datos inicializadas con éxito')
 
 
-        # #----| IMPORTADO DE DATOS (Comentar luego)
-        # t_import = time.perf_counter()
-        # await importar_total(pool)
-        # tiempos['importar'] = time.perf_counter() - t_import
+        #----| IMPORTADO DE DATOS (Comentar luego)
+        t_import = time.perf_counter()
+        await importar_total(pool)
+        tiempos['importar'] = time.perf_counter() - t_import
 
 
         #----| CONSULTAS SQL
@@ -99,7 +100,7 @@ async def main():
         script_dir = os.path.dirname(os.path.abspath(__file__))
         csv_path = os.path.normpath(os.path.join(script_dir, "../consultas/resultados_sql.csv"))
         carpeta_salida = os.path.normpath(os.path.join(script_dir, "../data/graficas"))
-        cs.generar_graficas(csv_path=csv_path, carpetaSalida=carpeta_salida)
+        an.generar_graficas(csv_path=csv_path, carpetaSalida=carpeta_salida)
         tiempos["graficas"] = time.perf_counter() - t_graficas
 
 

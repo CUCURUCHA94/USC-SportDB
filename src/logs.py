@@ -131,12 +131,12 @@ def MiLoggerPersonalizado(nombreLogger: str, archivoLog: str) -> logging.Logger:
 ## -- ## -- ## -- ## --| LOGGERS |-- ## -- ## -- ## -- ##
 logger = MiLoggerPersonalizado('CONEXION', 'conexion_bd.log')
 log_main = MiLoggerPersonalizado('MAIN', 'main.log')
-log_test = MiLoggerPersonalizado('TEST', 'test.log')
 log_rel = MiLoggerPersonalizado('PG_REL', 'relacional.log')
 log_ext = MiLoggerPersonalizado('PG_EXT', 'extensiones.log')
 log_cit = MiLoggerPersonalizado('PG_CIT', 'citus.log')
 log_col = MiLoggerPersonalizado('PG_COL', 'columnar.log')
 log_consultas = MiLoggerPersonalizado('CONSULTAS', 'consultas.log')
+log_analisis = MiLoggerPersonalizado('CONSULTAS', 'consultas.log')
 
 
 

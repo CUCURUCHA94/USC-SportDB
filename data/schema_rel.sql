@@ -1,10 +1,13 @@
+
 CREATE SCHEMA IF NOT EXISTS relacional;
+CREATE EXTENSION IF NOT EXISTS postgis;
 
 --| #--#--# CAMPUS #--#--# |--
 CREATE TABLE IF NOT EXISTS relacional.Campus (
     id_campus INT PRIMARY KEY,
     nombre VARCHAR(50) NOT NULL,
-    localizacion VARCHAR(150) NOT NULL
+    localizacion VARCHAR(150) NOT NULL,
+    ubicacion GEOMETRY(Polygon, 4326) NOT NULL
 );
 
 --| #--#--# INSTALACION #--#--# |--
@@ -14,9 +17,11 @@ CREATE TABLE IF NOT EXISTS relacional.Instalacion (
     capacidad INT NOT NULL,
     id_campus INT NOT NULL,
     localizacion VARCHAR(150) NOT NULL,
-    superficie DECIMAL(7, 2) NOT NULL,
+    superficie DECIMAL(12, 2) NOT NULL,
+    ubicacion GEOMETRY(Polygon, 4326) NOT NULL,
     FOREIGN KEY (id_campus) REFERENCES relacional.Campus(id_campus) ON DELETE CASCADE,
-    CHECK (capacidad > 0)
+    CHECK (capacidad > 0),
+    CHECK (superficie > 0)
 );
 
 --| #--#--# USUARIO #--#--# |--
@@ -29,6 +34,7 @@ CREATE TABLE IF NOT EXISTS relacional.Usuario (
     dir_numero VARCHAR(10) NOT NULL,
     dir_piso VARCHAR(10) NOT NULL,
     id_campus INT NOT NULL,
+    ubicacion GEOMETRY(Point, 4326) NOT NULL,
     FOREIGN KEY (id_campus) REFERENCES relacional.Campus(id_campus) ON DELETE CASCADE
 );
 
@@ -83,7 +89,8 @@ CREATE TABLE IF NOT EXISTS relacional.Material (
     cantidad_disponible INT NOT NULL,
     FOREIGN KEY (id_instalacion) REFERENCES relacional.Instalacion(id_instalacion) ON DELETE CASCADE,
     CHECK (cantidad_total >= 0),
-    CHECK (cantidad_disponible >= 0)
+    CHECK (cantidad_disponible >= 0),
+    CHECK (cantidad_disponible <= cantidad_total)
 );
 
 --| Utiliza --> Actividad / Material
@@ -106,3 +113,37 @@ CREATE TABLE IF NOT EXISTS relacional.Inscripcion (
     FOREIGN KEY (id_actividad) REFERENCES relacional.Actividad(id_actividad) ON DELETE CASCADE,
     FOREIGN KEY (id_deportista) REFERENCES relacional.Deportista(id_usuario) ON DELETE CASCADE
 );
+
+
+--| #--#--# CALCULO AUTOMATICO DE SUPERFICIE #--#--# |--
+
+CREATE OR REPLACE FUNCTION relacional.calcular_superficie()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.superficie := ST_Area(NEW.ubicacion::geography);
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_calcular_superficie
+ON relacional.Instalacion;
+
+CREATE TRIGGER trg_calcular_superficie
+BEFORE INSERT OR UPDATE OF ubicacion, superficie
+ON relacional.Instalacion
+FOR EACH ROW
+EXECUTE FUNCTION relacional.calcular_superficie();
+
+
+--| #--#--# INDICES ESPACIALES #--#--# |--
+CREATE INDEX IF NOT EXISTS idx_campus_ubicacion_geog
+ON relacional.Campus
+USING GIST ((ubicacion::geography));
+
+CREATE INDEX IF NOT EXISTS idx_instalacion_ubicacion_geog
+ON relacional.Instalacion
+USING GIST ((ubicacion::geography));
+
+CREATE INDEX IF NOT EXISTS idx_usuario_ubicacion_geog
+ON relacional.Usuario
+USING GIST ((ubicacion::geography));

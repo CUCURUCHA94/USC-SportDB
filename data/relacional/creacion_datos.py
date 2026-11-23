@@ -109,38 +109,74 @@ DESC_MATERIALES = [
     'Equipamiento pesado destinado a la estimulación mecánica del sistema óseo y tendinoso.'
 ]
 
+def crear_poligono(campus):
+    min_lon, min_lat, max_lon, max_lat = campus[3:]
+    return (f'SRID=4326;POLYGON(('
+        f'{min_lon} {min_lat}, '
+        f'{max_lon} {min_lat}, '
+        f'{max_lon} {max_lat}, '
+        f'{min_lon} {max_lat}, '
+        f'{min_lon} {min_lat}'
+        f'))')
+
+def crear_superficie(lon, lat):
+    ancho = random.uniform(0.0003, 0.0008)
+    alto = random.uniform(0.0002, 0.0005)
+    return (
+        f'SRID=4326;POLYGON(('
+        f'{lon-ancho} {lat-alto}, '
+        f'{lon+ancho} {lat-alto}, '
+        f'{lon+ancho} {lat+alto}, '
+        f'{lon-ancho} {lat+alto}, '
+        f'{lon-ancho} {lat-alto}'
+        f'))'
+    )
 ## -- ## -- ## -- ## --| GENERACION MASIVA |-- ## -- ## -- ## -- ##
+
 def main():
     #1. Generar 5 Campus
     campuses = [
-    [1, 'Campus Santiago Norte', 'Santiago'],
-    [2, 'Campus Santiago Sur', 'Santiago'],
-    [3, 'Campus Lugo', 'Lugo'],
-    [4, 'Campus Vigo', 'Vigo'],
-    [5, 'Campus Coruña', 'Coruña']
-
+        [1, 'Campus Santiago Norte', 'Santiago', -8.5500, 42.8850, -8.5400, 42.8950],
+        [2, 'Campus Santiago Sur', 'Santiago', -8.5650, 42.8700, -8.5530, 42.8800],
+        [3, 'Campus Lugo', 'Lugo', -7.5650, 43.0040, -7.5480, 43.0160],
+        [4, 'Campus Vigo', 'Vigo', -8.7000, 42.1600, -8.6750, 42.1800],
+        [5, 'Campus Coruña', 'Coruña', -8.4200, 43.3250, -8.4000, 43.3400]
     ]
 
     #2. Generar 50 Instalaciones
     instalaciones = []
     for i in range(1, 51):
+        id_campus = random.randint(1, len(campuses))
+        campus = campuses[id_campus - 1]
+        lon = random.uniform(campus[3], campus[5])
+        lat = random.uniform(campus[4], campus[6])
         instalaciones.append([
-            i, f'{random.choice(TIPOS_INSTALACION)} {i}', random.randint(50, 1000), 
-            random.randint(1, len(campuses)), f'Sector {chr(65 + (i % 26))}', round(random.uniform(200.0, 10000.0), 2)
-        ])
+            i, f'{random.choice(TIPOS_INSTALACION)} {i}', random.randint(50, 1000),
+            id_campus, f'Sector {chr(65 + (i % 26))}',  None, crear_superficie(lon, lat)])
 
     #3. Generar 10.000 Usuarios (2.000 Monitores, 8.000 Deportistas)
     usuarios, monitores, deportistas = [], [], []
     for i in range(1, 10001):
+        id_campus = random.randint(1, len(campuses))
+        campus = campuses[id_campus - 1]
+        centro_lon = (campus[3] + campus[5]) / 2
+        centro_lat = (campus[4] + campus[6]) / 2
+        lon = centro_lon + random.uniform(-0.015, 0.015)
+        lat = centro_lat + random.uniform(-0.015, 0.015)
+
         usuarios.append([
-            i, random.choice(NOMBRES), f'{random.choice(APELLIDOS)} {random.choice(APELLIDOS)}', 
-            f'user{i}@gmail.com', random.choice(CALLES), str(random.randint(1, 200)), 
-            f"{random.randint(1, 15)} {random.choice(['A','B','C'])}", random.randint(1, len(campuses))
-        ])
+            i, random.choice(NOMBRES), f'{random.choice(APELLIDOS)} {random.choice(APELLIDOS)}',
+            f'user{i}@gmail.com', random.choice(CALLES), str(random.randint(1, 200)),
+            f"{random.randint(1, 15)} {random.choice(['A','B','C'])}",
+            id_campus, f'SRID=4326;POINT({lon} {lat})' ])
+
         if i <= 2000:
-            monitores.append([i, random.choice(DISCIPLINAS)[1], random.choice(['Grado CAFyD', 'TAFAD', 'TSEAS'])])
+            monitores.append([
+                i, random.choice(DISCIPLINAS)[1],
+                random.choice(['Grado CAFyD', 'TAFAD', 'TSEAS'])])
         else:
-            deportistas.append([i, random.choices([True, False], weights=[20, 80])[0]]) #20% élite
+            deportistas.append([
+                i, random.choices([True, False], weights=[20, 80])[0]]) #20% élite
 
     #4. Disciplinas
     disciplinas = [[d[0], d[1], d[2], d[3]] for d in DISCIPLINAS]
@@ -183,9 +219,9 @@ def main():
 
     #----| Exportación a carpetas
     exportaciones = {
-        'campus.csv': (['id_campus', 'nombre', 'localizacion'], campuses),
-        'instalacion.csv': (['id_instalacion', 'nombre', 'capacidad', 'id_campus', 'localizacion', 'superficie'], instalaciones),
-        'usuario.csv': (['id_usuario', 'nombre', 'apellidos', 'correo', 'dir_calle', 'dir_numero', 'dir_piso', 'id_campus'], usuarios),
+        'campus.csv': (['id_campus', 'nombre', 'localizacion', 'ubicacion'],[[*c[:3], crear_poligono(c)] for c in campuses]),
+        'instalacion.csv': (['id_instalacion', 'nombre', 'capacidad', 'id_campus', 'localizacion', 'superficie', 'ubicacion'], instalaciones),
+        'usuario.csv': (['id_usuario', 'nombre', 'apellidos', 'correo', 'dir_calle', 'dir_numero', 'dir_piso', 'id_campus', 'ubicacion'], usuarios),
         'monitor.csv': (['id_usuario', 'especialidad', 'titulacion'], monitores),
         'deportista.csv': (['id_usuario', 'elite'], deportistas),
         'disciplina.csv': (['id_disciplina', 'nombre', 'descripcion', 'disciplina_padre'], disciplinas),
@@ -195,16 +231,14 @@ def main():
         'inscripcion.csv': (['id_actividad', 'id_deportista', 'fecha_inscripcion'], inscripciones)
     }
 
-    # Guardar en las 3 carpetas para pruebas de rendimiento
-    carpetas = ['./data/relacional']
-    for carpeta in carpetas:
-        os.makedirs(carpeta, exist_ok=True)
-        for nombre, (headers, filas) in exportaciones.items():
-            ruta_archivo = os.path.join(carpeta, nombre)
-            with open(ruta_archivo, 'w', newline='', encoding='utf-8') as f:
-                writer = csv.writer(f)
-                writer.writerow(headers)
-                writer.writerows([[e if e is not None else '' for e in fila] for fila in filas])
+    carpeta = './data/relacional'
+    os.makedirs(carpeta, exist_ok=True)
+    for nombre, (headers, filas) in exportaciones.items():
+        ruta_archivo = os.path.join(carpeta, nombre)
+        with open(ruta_archivo, 'w', newline='', encoding='utf-8') as f:
+            writer = csv.writer(f)
+            writer.writerow(headers)
+            writer.writerows([[e if e is not None else '' for e in fila] for fila in filas])
 
 if __name__ == '__main__':
     main()
