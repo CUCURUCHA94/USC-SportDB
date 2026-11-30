@@ -34,6 +34,8 @@ async def inicializardb_total(pool: asyncpg.Pool):
     log_main.info('[BD] --> Tablas RELACIONAL inicializadas con éxito')
     await pg.inicializar_db(pool, 'schema_ext.sql', 'EXTENDIDO', log_ext)
     log_main.info('[BD] --> Tablas EXTENDIDO inicializadas con éxito')
+    await pg.inicializar_db(pool, 'schema_ext_json.sql', 'JSON', log_ext)
+    log_main.info('[BD] --> Tablas JSON inicializadas con éxito')
     await pg.inicializar_db(pool, 'schema_cit.sql', 'DISTRIBUIDO', log_cit)
     log_main.info('[BD] --> Tablas DISTRIBUIDO inicializadas con éxito')
     await pg.inicializar_db(pool, 'schema_col.sql', 'COLUMNAR', log_col)
@@ -75,17 +77,17 @@ async def main():
         return
 
     try:
-        # #----| INICIALIZACION DE BD (Comentar luego)
-        # t1 = time.perf_counter()
-        # await inicializardb_total(pool)
-        # tiempos['iniciardb'] = time.perf_counter()-t1
-        # log_main.info('[BD] --> Bases de datos inicializadas con éxito')
+        #----| INICIALIZACION DE BD (Comentar luego)
+        t1 = time.perf_counter()
+        await inicializardb_total(pool)
+        tiempos['iniciardb'] = time.perf_counter()-t1
+        log_main.info('[BD] --> Bases de datos inicializadas con éxito')
 
 
-        # #----| IMPORTADO DE DATOS (Comentar luego)
-        # t_import = time.perf_counter()
-        # await importar_total(pool)
-        # tiempos['importar'] = time.perf_counter() - t_import
+        #----| IMPORTADO DE DATOS (Comentar luego)
+        t_import = time.perf_counter()
+        await importar_total(pool)
+        tiempos['importar'] = time.perf_counter() - t_import
 
 
         #----| CONSULTAS SQL

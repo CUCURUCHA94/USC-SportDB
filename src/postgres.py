@@ -82,7 +82,7 @@ async def inicializar_db(pool: asyncpg.Pool, nombreArchivo: str, nombreEsquema: 
         #1. Localizar la ruta del archivo SQL
         ruta_src = os.path.dirname(os.path.abspath(__file__))
         ruta_raiz = os.path.dirname(ruta_src)
-        rutaSQL = os.path.join(ruta_raiz, 'data', nombreArchivo)      
+        rutaSQL = os.path.join(ruta_raiz, 'esquema', nombreArchivo)
         #2. Leer el contenido del archivo SQL como texto
         with open(rutaSQL, mode='r', encoding='utf-8') as f:
             esquema = f.read()
@@ -155,7 +155,7 @@ async def importar_citus(pool: asyncpg.Pool, nombreArchivo: str, nombreEsquema: 
         #1. Localizar la ruta del archivo schema_col.sql
         ruta_src = os.path.dirname(os.path.abspath(__file__))
         ruta_raiz = os.path.dirname(ruta_src)
-        rutaSQL = os.path.join(ruta_raiz, 'data', nombreArchivo) 
+        rutaSQL = os.path.join(ruta_raiz, 'esquema', nombreArchivo) 
         #2. Leer el contenido del archivo SQL como texto
         with open(rutaSQL, mode='r', encoding='utf-8') as f:
             esquemaColumnar = f.read()
