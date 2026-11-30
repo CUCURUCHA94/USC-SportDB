@@ -109,6 +109,17 @@ DESC_MATERIALES = [
     'Equipamiento pesado destinado a la estimulación mecánica del sistema óseo y tendinoso.'
 ]
 
+# Factor de crecimiento del conjunto de datos
+FACTOR_ESCALA = 5
+
+# Volúmenes originales
+NUM_INSTALACIONES = 50
+NUM_USUARIOS = 10000
+NUM_MONITORES = 2000
+NUM_ACTIVIDADES = 20000
+NUM_MATERIALES = 2000
+
+
 def crear_poligono(campus):
     min_lon, min_lat, max_lon, max_lat = campus[3:]
     return (f'SRID=4326;POLYGON(('
@@ -133,6 +144,7 @@ def crear_superficie(lon, lat):
     )
 ## -- ## -- ## -- ## --| GENERACION MASIVA |-- ## -- ## -- ## -- ##
 
+
 def main():
     #1. Generar 5 Campus
     campuses = [
@@ -145,77 +157,142 @@ def main():
 
     #2. Generar 50 Instalaciones
     instalaciones = []
-    for i in range(1, 51):
+
+    for i in range(1, NUM_INSTALACIONES * FACTOR_ESCALA + 1):
         id_campus = random.randint(1, len(campuses))
         campus = campuses[id_campus - 1]
+
         lon = random.uniform(campus[3], campus[5])
         lat = random.uniform(campus[4], campus[6])
+
         instalaciones.append([
-            i, f'{random.choice(TIPOS_INSTALACION)} {i}', random.randint(50, 1000),
-            id_campus, f'Sector {chr(65 + (i % 26))}',  None, crear_superficie(lon, lat)])
+            i,
+            f'{random.choice(TIPOS_INSTALACION)} {i}',
+            random.randint(50, 1000),
+            id_campus,
+            f'Sector {chr(65 + (i % 26))}',
+            None,
+            crear_superficie(lon, lat)
+        ])
 
     #3. Generar 10.000 Usuarios (2.000 Monitores, 8.000 Deportistas)
     usuarios, monitores, deportistas = [], [], []
-    for i in range(1, 10001):
+
+    total_usuarios = NUM_USUARIOS * FACTOR_ESCALA
+    total_monitores = NUM_MONITORES * FACTOR_ESCALA
+
+    for i in range(1, total_usuarios + 1):
         id_campus = random.randint(1, len(campuses))
         campus = campuses[id_campus - 1]
+
         centro_lon = (campus[3] + campus[5]) / 2
         centro_lat = (campus[4] + campus[6]) / 2
+
         lon = centro_lon + random.uniform(-0.015, 0.015)
         lat = centro_lat + random.uniform(-0.015, 0.015)
 
         usuarios.append([
-            i, random.choice(NOMBRES), f'{random.choice(APELLIDOS)} {random.choice(APELLIDOS)}',
-            f'user{i}@gmail.com', random.choice(CALLES), str(random.randint(1, 200)),
+            i,
+            random.choice(NOMBRES),
+            f'{random.choice(APELLIDOS)} {random.choice(APELLIDOS)}',
+            f'user{i}@gmail.com',
+            random.choice(CALLES),
+            str(random.randint(1, 200)),
             f"{random.randint(1, 15)} {random.choice(['A','B','C'])}",
-            id_campus, f'SRID=4326;POINT({lon} {lat})' ])
+            id_campus,
+            f'SRID=4326;POINT({lon} {lat})'
+        ])
 
-        if i <= 2000:
+        if i <= total_monitores:
             monitores.append([
-                i, random.choice(DISCIPLINAS)[1],
-                random.choice(['Grado CAFyD', 'TAFAD', 'TSEAS'])])
+                i,
+                random.choice(DISCIPLINAS)[1],
+                random.choice(['Grado CAFyD', 'TAFAD', 'TSEAS'])
+            ])
         else:
             deportistas.append([
-                i, random.choices([True, False], weights=[20, 80])[0]]) #20% élite
+                i,
+                random.choices([True, False], weights=[20, 80])[0]
+            ])
 
     #4. Disciplinas
     disciplinas = [[d[0], d[1], d[2], d[3]] for d in DISCIPLINAS]
 
     #5. Generar 20.000 Actividades
     actividades = []
-    for i in range(1, 20001):
-        ini = datetime(2026, 1, 1) + timedelta(days=random.randint(0, 300), hours=random.randint(8, 20))
+
+    for i in range(1, NUM_ACTIVIDADES * FACTOR_ESCALA + 1):
+        ini = datetime(2026, 1, 1) + timedelta(
+            days=random.randint(0, 300),
+            hours=random.randint(8, 20)
+        )
+
         actividades.append([
-            i, f'Sesión numero {i}', random.choice(DESC_ACTIVIDADES), 
-            ini.strftime('%Y-%m-%d %H:%M:%S'), (ini + timedelta(hours=random.choice([1, 2]))).strftime('%Y-%m-%d %H:%M:%S'), 
-            random.randint(20, 100), random.randint(1, len(instalaciones)), 
-            random.randint(1, len(disciplinas)), random.randint(1, len(monitores))
+            i,
+            f'Sesión numero {i}',
+            random.choice(DESC_ACTIVIDADES),
+            ini.strftime('%Y-%m-%d %H:%M:%S'),
+            (ini + timedelta(hours=random.choice([1, 2]))).strftime('%Y-%m-%d %H:%M:%S'),
+            random.randint(20, 100),
+            random.randint(1, len(instalaciones)),
+            random.randint(1, len(disciplinas)),
+            random.randint(1, len(monitores))
         ])
 
     #6. Generar 2.000 Materiales
     materiales = []
-    for i in range(1, 2001):
+
+    for i in range(1, NUM_MATERIALES * FACTOR_ESCALA + 1):
         total = random.randint(10, 100)
+
         materiales.append([
-            i, random.randint(1, len(instalaciones)), f'{random.choice(MATERIALES)} {i}', 
-            random.choice(DESC_MATERIALES), total, random.randint(0, total)
+            i,
+            random.randint(1, len(instalaciones)),
+            f'{random.choice(MATERIALES)} {i}',
+            random.choice(DESC_MATERIALES),
+            total,
+            random.randint(0, total)
         ])
 
     #7 y 8. Generar Utiliza e Inscripciones ultra-rápidas
     utiliza, inscripciones = [], []
+
     for act in actividades:
         # Materiales usados por actividad
         id_act, plazas = act[0], act[5]
-        mat_elegidos = random.sample(materiales, k=random.randint(1, 3))
+
+        # Materiales utilizados por actividad
+        mat_elegidos = random.sample(
+            materiales,
+            k=random.randint(1, 3)
+        )
+
         for m in mat_elegidos:
-            utiliza.append([id_act, m[0], random.randint(1, 5)])
-        
+            utiliza.append([
+                id_act,
+                m[0],
+                random.randint(1, 5)
+            ])
+
         # Inscripciones de deportistas
         num_inscritos = random.randint(5, plazas)
-        deps_elegidos = random.sample(deportistas, k=num_inscritos)
-        fecha_insc = (datetime.strptime(act[3], '%Y-%m-%d %H:%M:%S') - timedelta(days=random.randint(1, 10))).strftime('%Y-%m-%d %H:%M:%S')
+
+        deps_elegidos = random.sample(
+            deportistas,
+            k=num_inscritos
+        )
+
+        fecha_insc = (
+            datetime.strptime(act[3], '%Y-%m-%d %H:%M:%S')
+            - timedelta(days=random.randint(1, 10))
+        ).strftime('%Y-%m-%d %H:%M:%S')
+
         for d in deps_elegidos:
-            inscripciones.append([id_act, d[0], fecha_insc])
+            inscripciones.append([
+                id_act,
+                d[0],
+                fecha_insc
+            ])
 
     #----| Exportación a carpetas
     exportaciones = {
