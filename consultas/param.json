@@ -7,6 +7,6 @@
         ["resistencia", 10], ["hipertrofia", 20], ["flexibilidad", 30],  ["fuerza", 40], ["pliometría", 50]],
     "material_descripcion":[
         ["homologado"], ["equipamiento"], ["movimiento"], ["biomecánico"]],
-    "usuarios_campus": [[500], [1000], [2000], [5000]],
-    "actividades_cercanas": [[500, 1], [1000, 4], [2000, 15], [5000, 14]]
+    "usuarios_campus": [[20], [50], [200], [500], [1000], [2000]],
+    "actividades_cercanas": [[100, 1], [200, 4], [300, 15], [400, 14]]
 }

@@ -62,8 +62,7 @@ async def importar_total(pool: asyncpg.Pool) -> None:
     log_main.info(f'[IMPORT] --> "DISTRIBUIDO" cargado con éxito')
     await pg.importar_citus(pool, 'config_col.sql', 'COLUMNAR', log_col)
     log_main.info(f'[IMPORT] --> "COLUMNAR" cargado con éxito')
-    
-        
+
 
 
 ## -- ## -- ## -- ## --| MAIN |-- ## -- ## -- ## -- ##
@@ -74,19 +73,19 @@ async def main():
     if not pool:
         log_main.error('[POOL] --> No se pudo conectar a PostgreSQL.')
         return
-    
+
     try:
-        #----| INICIALIZACION DE BD (Comentar luego)
-        t1 = time.perf_counter()
-        await inicializardb_total(pool)
-        tiempos['iniciardb'] = time.perf_counter()-t1
-        log_main.info('[BD] --> Bases de datos inicializadas con éxito')
+        # #----| INICIALIZACION DE BD (Comentar luego)
+        # t1 = time.perf_counter()
+        # await inicializardb_total(pool)
+        # tiempos['iniciardb'] = time.perf_counter()-t1
+        # log_main.info('[BD] --> Bases de datos inicializadas con éxito')
 
 
-        #----| IMPORTADO DE DATOS (Comentar luego)
-        t_import = time.perf_counter()
-        await importar_total(pool)
-        tiempos['importar'] = time.perf_counter() - t_import
+        # #----| IMPORTADO DE DATOS (Comentar luego)
+        # t_import = time.perf_counter()
+        # await importar_total(pool)
+        # tiempos['importar'] = time.perf_counter() - t_import
 
 
         #----| CONSULTAS SQL

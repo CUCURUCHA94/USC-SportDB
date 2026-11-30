@@ -1,5 +1,5 @@
 --| #--#--# CONFIGURACIÖN DE LOS WORKERS #--#--# |--
---TODO: CAMBIAR LUEGO A PUNTO Y COMA
+--#TODO: CAMBIAR LUEGO A PUNTO Y COMA
 --Añadimos los nodos worker al sistema distribuido
 -- SELECT * from citus_add_node('edge-worker1', 5432),
 -- SELECT * from citus_add_node('edge-worker2', 5432),
