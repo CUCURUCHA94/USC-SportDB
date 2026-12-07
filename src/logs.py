@@ -136,7 +136,7 @@ log_ext = MiLoggerPersonalizado('PG_EXT', 'extensiones.log')
 log_cit = MiLoggerPersonalizado('PG_CIT', 'citus.log')
 log_col = MiLoggerPersonalizado('PG_COL', 'columnar.log')
 log_consultas = MiLoggerPersonalizado('CONSULTAS', 'consultas.log')
-log_analisis = MiLoggerPersonalizado('CONSULTAS', 'consultas.log')
+log_analisis = MiLoggerPersonalizado('ANALISIS', 'analisis.log')
 
 
 

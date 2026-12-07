@@ -4,10 +4,10 @@
 -- usuario
 -- deportista
 
-DROP SCHEMA IF EXISTS extendido CASCADE;
-CREATE SCHEMA extendido;
+DROP SCHEMA IF EXISTS exjson CASCADE;
+CREATE SCHEMA exjson;
 
-CREATE TABLE extendido.actividad_agregado (
+CREATE TABLE exjson.actividad_agregado (
     id_actividad INTEGER PRIMARY KEY,
     actividad JSONB,
     monitor JSONB,
@@ -16,29 +16,29 @@ CREATE TABLE extendido.actividad_agregado (
     campus JSONB
 );
 
-CREATE TABLE extendido.utiliza_agregado (
+CREATE TABLE exjson.utiliza_agregado (
     id_instalacion INTEGER PRIMARY KEY,
     instalacion JSONB,
     materiales JSONB
 );
 
-CREATE TABLE extendido.inscripcion_agregado (
+CREATE TABLE exjson.inscripcion_agregado (
     id_actividad INTEGER PRIMARY KEY,
     actividad JSONB,
     inscripciones JSONB
 );
 
-CREATE TABLE extendido.usuario (
+CREATE TABLE exjson.usuario (
     id_usuario INTEGER PRIMARY KEY,
     usuario JSONB
 );
 
-CREATE TABLE extendido.deportista (
+CREATE TABLE exjson.deportista (
     id_usuario INTEGER PRIMARY KEY,
     deportista JSONB
 );
 
-INSERT INTO extendido.actividad_agregado
+INSERT INTO exjson.actividad_agregado
 SELECT
     a.id_actividad,
     jsonb_build_object(
@@ -83,7 +83,7 @@ JOIN relacional.disciplina d
 JOIN relacional.monitor m
     ON m.id_usuario = a.id_monitor;
 
-INSERT INTO extendido.utiliza_agregado
+INSERT INTO exjson.utiliza_agregado
 SELECT
     i.id_instalacion,
     jsonb_build_object(
@@ -126,7 +126,7 @@ SELECT
     )
 FROM relacional.instalacion i;
 
-INSERT INTO extendido.inscripcion_agregado
+INSERT INTO exjson.inscripcion_agregado
 SELECT
     a.id_actividad,
     jsonb_build_object(
@@ -163,7 +163,7 @@ GROUP BY
     a.id_disciplina,
     a.id_monitor;
 
-INSERT INTO extendido.usuario
+INSERT INTO exjson.usuario
 SELECT
     u.id_usuario,
     jsonb_build_object(
@@ -178,7 +178,7 @@ SELECT
     )
 FROM relacional.usuario u;
 
-INSERT INTO extendido.deportista
+INSERT INTO exjson.deportista
 SELECT
     d.id_usuario,
     jsonb_build_object(
@@ -188,16 +188,16 @@ SELECT
 FROM relacional.deportista d;
 
 SELECT 'actividad_agregado', COUNT(*)
-FROM extendido.actividad_agregado
+FROM exjson.actividad_agregado
 UNION ALL
 SELECT 'utiliza_agregado', COUNT(*)
-FROM extendido.utiliza_agregado
+FROM exjson.utiliza_agregado
 UNION ALL
 SELECT 'inscripcion_agregado', COUNT(*)
-FROM extendido.inscripcion_agregado
+FROM exjson.inscripcion_agregado
 UNION ALL
 SELECT 'usuario', COUNT(*)
-FROM extendido.usuario
+FROM exjson.usuario
 UNION ALL
 SELECT 'deportista', COUNT(*)
-FROM extendido.deportista;
+FROM exjson.deportista;

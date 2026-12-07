@@ -3,6 +3,7 @@ from logs import log_rel, log_ext, log_cit, log_main, log_col
 import postgres as pg
 import consultas as cs
 import analisis as an
+import config as cf
 import asyncpg
 import asyncio
 import time
@@ -99,8 +100,9 @@ async def main():
         #----| GRAFICAS DEL CSV
         t_graficas = time.perf_counter()
         script_dir = os.path.dirname(os.path.abspath(__file__))
-        csv_path = os.path.normpath(os.path.join(script_dir, "../consultas/resultados_sql.csv"))
-        carpeta_salida = os.path.normpath(os.path.join(script_dir, "../data/graficas"))
+        ruta_raiz = os.path.dirname(script_dir)
+        csv_path = os.path.normpath(os.path.join(ruta_raiz, 'consultas', 'resultados_sql.csv'))
+        carpeta_salida = os.path.normpath(os.path.join(ruta_raiz, 'data', 'graficas'))
         an.generar_graficas(csv_path=csv_path, carpetaSalida=carpeta_salida)
         tiempos["graficas"] = time.perf_counter() - t_graficas
 

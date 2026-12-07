@@ -7,7 +7,8 @@ RUN apt update && \
     apt update && \
     apt install -y postgresql-16 && \
     apt install -y postgresql-16-citus-12.1 && \
-    apt install -y postgresql-16-postgis-3 
+    apt install -y postgresql-16-postgis-3 && \
+    apt install -y postgresql-16-columnar
 
 COPY pg_hba.conf /etc/postgresql/16/main/
 
