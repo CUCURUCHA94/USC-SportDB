@@ -10,7 +10,7 @@ import csv
 import os
 
 ## -- ## -- ## -- ## --| CONFIGURAR |-- ## -- ## -- ## -- ##
-ARCHIVOS_SQL = cf.ARCHIVOS_SQL 
+ARCHIVOS_SQL = cf.ARCHIVOS_SQL
 REPETICIONES = cf.REPETICIONES
 USUARIOS_SIMULTANEOS = cf.USUARIOS_SIMULTANEOS
 REPETICIONES_CONCURRENTES = cf.REPETICIONES_CONCURRENTES
@@ -55,7 +55,7 @@ def cargar_sql(ruta_sql: str) -> dict:
             lineas_sql.append(linea)
     if nombre_actual:
         consultas[nombre_actual] = '\n'.join(lineas_sql).strip()
-    log_consultas.info('[IMPORT] --> Consultas cargadas con éxito')    
+    log_consultas.info('[IMPORT] --> Consultas cargadas con éxito')
     return consultas
 
 #----| Cargar los parámetros
@@ -134,7 +134,7 @@ def calcular_estadisticas(tiempos: list) -> dict:
     """
     return {'media': statistics.mean(tiempos),
             'mediana': statistics.median(tiempos),
-            'desviacion': (statistics.stdev(tiempos) 
+            'desviacion': (statistics.stdev(tiempos)
                         if len(tiempos) > 1 else 0.0)}
 
 #----| Guardar resultados en una estructura común
@@ -153,7 +153,7 @@ def guardar_resultado(resultados, modelo, modalidad, escenario, usuarios,
         mediana = None
         desviacion = None
     resultados.append({'modelo': modelo, 'modalidad': modalidad, 'escenario': escenario,
-        'usuarios': usuarios, 'consulta': consulta, 'media_ms': media, 'mediana_ms': mediana, 
+        'usuarios': usuarios, 'consulta': consulta, 'media_ms': media, 'mediana_ms': mediana,
         'desviacion_ms': desviacion, 'repeticiones': repeticiones, 'filas': filas,
         'tiempo_grupo_ms': tiempo_grupo, #Dump de abajo transforma json a texto
         'parametros': (json.dumps(parametros, ensure_ascii=False) if parametros is not None else None),})
@@ -161,9 +161,13 @@ def guardar_resultado(resultados, modelo, modalidad, escenario, usuarios,
 
 ## -- ## -- ## -- ## --| CONSULTAS SQL |-- ## -- ## -- ## -- ##
 #----| Probar consultas
-async def consultas_sql(pool, archivos= ARCHIVOS_SQL, repeticiones=REPETICIONES,
-                        usuarios_sim= USUARIOS_SIMULTANEOS, repeticion_conc=REPETICIONES_CONCURRENTES,
-                        param: str= 'param.json', seed: int=204406):
+async def consultas_sql(pool,
+                        archivos=ARCHIVOS_SQL,
+                        repeticiones=REPETICIONES,
+                        usuarios_sim=USUARIOS_SIMULTANEOS,
+                        repeticion_conc=REPETICIONES_CONCURRENTES,
+                        param: str = 'param.json',
+                        seed: int = 204406):
     """
     Ejecuta las consultas de cada modelo SQL en secuencial
     aleatoria y concurrente, y exporta los resultados a un CSV.
@@ -184,13 +188,14 @@ async def consultas_sql(pool, archivos= ARCHIVOS_SQL, repeticiones=REPETICIONES,
         ruta_sql = crear_ruta(archivo_sql)
         if not os.path.isfile(ruta_sql):
             log_consultas.warning(f'[INIT] --> No se encontró {archivo_sql}')
-            continue #Igual alguno no existe
+            continue  #Igual alguno no existe
 
         #----| Cargamos las consultas y nombre + variables
         consultas = cargar_sql(ruta_sql)
         modelo = os.path.splitext(archivo_sql)[0]
         if not consultas:
-            log_consultas.warning(f'[INIT] --> No hay consultas en {archivo_sql}')
+            log_consultas.warning(
+                f'[INIT] --> No hay consultas en {archivo_sql}')
             continue
         medias_todas_consultas = []
         consultas_correctas = 0
@@ -204,47 +209,61 @@ async def consultas_sql(pool, archivos= ARCHIVOS_SQL, repeticiones=REPETICIONES,
 
         #----| Preparamos todas las combinaciones de consulta y parámetros
         for nombre, sql in consultas.items():
-            casos = parametros_config.get(nombre, [[]]) #Cada consutla
-            for parametros in casos: #Hacemos la combinaicion con sus parametros, luego añado a opciones
-                param_grid.append({ 'nombre': nombre, 'sql': sql, 'parametros': parametros})
+            casos = parametros_config.get(nombre, [[]])  #Cada consutla
+            for parametros in casos:  #Hacemos la combinaicion con sus parametros, luego añado a opciones
+                param_grid.append({
+                    'nombre': nombre,
+                    'sql': sql,
+                    'parametros': parametros
+                })
         if not param_grid:
-            log_consultas.warning(f'[INIT] --> No hay combinaciones para {modelo}')
+            log_consultas.warning(
+                f'[INIT] --> No hay combinaciones para {modelo}')
             continue
         log_consultas.info('[INIT] --> Combinaciones creadas correctamente')
 
-
         ## -- ## -- | 1. EJECUCIÓN SECUENCIAL ALEATORIA | -- ## -- ##
         log_consultas.info('[SECUENCIAL] --> Inicio de ejecuciones aleatorias')
-        print('\n--- EJECUCIÓN SECUENCIAL ALEATORIA ---') #TODO: eliminar print
+        print(
+            '\n--- EJECUCIÓN SECUENCIAL ALEATORIA ---')  #TODO: eliminar print
 
         #----| Creamos una lista con todas las repeticiones
         trabajos = []
         for opcion in param_grid:
             for _ in range(repeticiones):
                 trabajos.append(opcion)
-        random.shuffle(trabajos) #Las mezclamos para aleatorio
-        mediciones = {} #Guardamos para medir
-        async with pool.acquire() as conn: #Solo UNA conexion para todo
+        random.shuffle(trabajos)  #Las mezclamos para aleatorio
+        mediciones = {}  #Guardamos para medir
+        async with pool.acquire() as conn:  #Solo UNA conexion para todo
             #----| Recorremos la lista ya mezclada de trabajos
             for trabajo in trabajos:
                 nombre = trabajo['nombre']
                 sql = trabajo['sql']
                 parametros = trabajo['parametros']
-                clave_combinacion = (nombre,json.dumps(parametros, ensure_ascii=False))
-                if clave_combinacion not in mediciones: #Si no es repetida
-                    mediciones[clave_combinacion] = {'nombre': nombre, 'parametros': parametros,
-                                        'tiempos': [], 'filas': 0}
-                try: #En secuencial medimos la ejecucion
-                    tiempo_ms, n_filas = await medir_ejecucion(conn, sql, parametros)
+                clave_combinacion = (nombre,
+                                     json.dumps(parametros,
+                                                ensure_ascii=False))
+                if clave_combinacion not in mediciones:  #Si no es repetida
+                    mediciones[clave_combinacion] = {
+                        'nombre': nombre,
+                        'parametros': parametros,
+                        'tiempos': [],
+                        'filas': 0
+                    }
+                try:  #En secuencial medimos la ejecucion
+                    tiempo_ms, n_filas = await medir_ejecucion(
+                        conn, sql, parametros)
                     mediciones[clave_combinacion]['tiempos'].append(tiempo_ms)
                     mediciones[clave_combinacion]['filas'] = n_filas
                 except Exception as error:
-                    log_consultas.error(f'[SECUENCIAL] --> Error en {clave_combinacion}: {error}')
+                    log_consultas.error(
+                        f'[SECUENCIAL] --> Error en {clave_combinacion}: {error}'
+                    )
 
         #----| Calculamos las estadísticas de cada combinación
-        mediaXconsulta = {} 
+        mediaXconsulta = {}
         #[dato1: {nombre:x, parametros:}, dato2: {nombre:x, parametros:}]
-        for datos in mediciones.values(): 
+        for datos in mediciones.values():
             nombre = datos['nombre']
             parametros = datos['parametros']
             tiempos = datos['tiempos']
@@ -257,10 +276,12 @@ async def consultas_sql(pool, archivos= ARCHIVOS_SQL, repeticiones=REPETICIONES,
                 #----| Guardamos la media de la combinacion
                 mediaXconsulta.setdefault(nombre, []).append(media)
                 consultas_correctas += 1
-                guardar_resultado(resultados, modelo, 'secuencial', 'aleatorio',
-                    1, nombre, len(tiempos), tiempos, datos['filas'], parametros)
-                
-                print(#TODO: eliminar prints
+                guardar_resultado(resultados, modelo,
+                                  'secuencial', 'aleatorio', 1, nombre,
+                                  len(tiempos), tiempos, datos['filas'],
+                                  parametros)
+
+                print(  #TODO: eliminar prints
                     f'[SECUENCIAL] {nombre}, parámetros={parametros}: '
                     f'media={media:.3f} ms, '
                     f'mediana={mediana:.3f} ms, '
@@ -268,20 +289,22 @@ async def consultas_sql(pool, archivos= ARCHIVOS_SQL, repeticiones=REPETICIONES,
                     f'filas={datos["filas"]}, '
                     f'ejecuciones={len(tiempos)}/{repeticiones}')
                 log_consultas.debug(f'[SECUENCIAL] --> LLEGO AL PRINT ')
-            else: 
+            else:
                 consultas_fallidas += 1
 
         log_consultas.debug(f'[SECUENCIAL] --> TRAS BUCLE DE MEDICIONES')
-        
+
         #----| Calculamos la media de cada consulta
         for nombre, medias in mediaXconsulta.items():
-            log_consultas.debug(f'[SECUENCIAL] --> ITERACION DE MEDIA X CONSULTA')
+            log_consultas.debug(
+                f'[SECUENCIAL] --> ITERACION DE MEDIA X CONSULTA')
             media_consulta = statistics.mean(medias)
             medias_todas_consultas.append(media_consulta)
-            print(f'Media secuencial de {nombre}: {media_consulta:.3f} ms') #TODO: eliminar prints
-        
-        log_consultas.info(f'[SECUENCIAL] --> Simulacion ejecutada correctamente')
+            print(f'Media secuencial de {nombre}: {media_consulta:.3f} ms'
+                  )  #TODO: eliminar prints
 
+        log_consultas.info(
+            f'[SECUENCIAL] --> Simulacion ejecutada correctamente')
 
         ## -- ## -- | 2. EJECUCIÓN CONCURRENTE | -- ## -- ##
         escenarios = ['misma_consulta', 'consultas_diferentes', 'aleatorio']
@@ -290,50 +313,73 @@ async def consultas_sql(pool, archivos= ARCHIVOS_SQL, repeticiones=REPETICIONES,
             mediciones_concurrentes = {}
             tiempos_grupo = []
             rng = random.Random(seed + indice_escenario)
-            print(f'\n--- CONCURRENTE: {escenario} ---') #TODO: eliminar prints
+            print(
+                f'\n--- CONCURRENTE: {escenario} ---')  #TODO: eliminar prints
 
             #----| Repetimos las veces el experimento y seleccionamos consulta x user
             for repeticion in range(repeticion_conc):
                 #Todos ejecutan la misma consulta y los mismos parámetros
                 if escenario == 'misma_consulta':
                     nombres_disponibles = list(consultas.keys())
-                    nombre = nombres_disponibles[repeticion % len(nombres_disponibles)]
-                    opciones = [opcion for opcion in param_grid if opcion['nombre'] == nombre]
+                    nombre = nombres_disponibles[repeticion %
+                                                 len(nombres_disponibles)]
+                    opciones = [
+                        opcion for opcion in param_grid
+                        if opcion['nombre'] == nombre
+                    ]
                     opcion = rng.choice(opciones)
                     seleccionadas = [opcion for _ in range(usuarios_sim)]
                 #Cada usuario ejecuta una consulta SQL diferente
                 elif escenario == 'consultas_diferentes':
                     nombres_disponibles = list(consultas.keys())
                     cantidad = min(usuarios_sim, len(nombres_disponibles))
-                    nombres_seleccionados = rng.sample(nombres_disponibles, cantidad)
+                    nombres_seleccionados = rng.sample(nombres_disponibles,
+                                                       cantidad)
                     seleccionadas = [
-                        rng.choice([opcion for opcion in param_grid
-                                    if opcion['nombre'] == nombre])
-                                    for nombre in nombres_seleccionados]
+                        rng.choice([
+                            opcion for opcion in param_grid
+                            if opcion['nombre'] == nombre
+                        ]) for nombre in nombres_seleccionados
+                    ]
                 #Cada usuario recibe una combinación aleatoria
-                else: seleccionadas = [rng.choice(param_grid) for _ in range(usuarios_sim)]
+                else:
+                    seleccionadas = [
+                        rng.choice(param_grid) for _ in range(usuarios_sim)
+                    ]
 
                 #----| Trabajos de tanda
-                trabajos_concurrentes = [(opcion['sql'], opcion['parametros']) for opcion in seleccionadas]
-                respuestas, tiempo_total = await ejecutar_concurrentes(pool, trabajos_concurrentes)
+                trabajos_concurrentes = [(opcion['sql'], opcion['parametros'])
+                                         for opcion in seleccionadas]
+                respuestas, tiempo_total = await ejecutar_concurrentes(
+                    pool, trabajos_concurrentes)
                 tiempos_grupo.append(tiempo_total)
 
                 #----| Procesamos el resultado de cada usuario
                 for opcion, respuesta in zip(seleccionadas, respuestas):
                     nombre = opcion['nombre']
                     parametros = opcion['parametros']
-                    clave_combinacion = (nombre, json.dumps(parametros, ensure_ascii=False))
+                    clave_combinacion = (nombre,
+                                         json.dumps(parametros,
+                                                    ensure_ascii=False))
 
                     if clave_combinacion not in mediciones_concurrentes:
-                        mediciones_concurrentes[clave_combinacion] = {'nombre': nombre,
-                            'parametros': parametros,'tiempos': [],'filas': 0}
+                        mediciones_concurrentes[clave_combinacion] = {
+                            'nombre': nombre,
+                            'parametros': parametros,
+                            'tiempos': [],
+                            'filas': 0
+                        }
                     if isinstance(respuesta, Exception):
-                        log_consultas.error(f'[{escenario}] --> Error en {nombre} con parámetros={parametros}: {respuesta}')
-                    else: 
+                        log_consultas.error(
+                            f'[{escenario}] --> Error en {nombre} con parámetros={parametros}: {respuesta}'
+                        )
+                    else:
                         #----| Guardamos el tiempo experimentado por el usuario
                         tiempo_total_usuario, _, n_filas = respuesta
-                        mediciones_concurrentes[clave_combinacion]['tiempos'].append(tiempo_total_usuario)
-                        mediciones_concurrentes[clave_combinacion]['filas'] = n_filas
+                        mediciones_concurrentes[clave_combinacion][
+                            'tiempos'].append(tiempo_total_usuario)
+                        mediciones_concurrentes[clave_combinacion][
+                            'filas'] = n_filas
 
             #----| Calculamos las estadísticas de cada combinación
             for datos in mediciones_concurrentes.values():
@@ -345,17 +391,17 @@ async def consultas_sql(pool, archivos= ARCHIVOS_SQL, repeticiones=REPETICIONES,
                     media = estadisticas['media']
                     mediana = estadisticas['mediana']
                     desviacion = estadisticas['desviacion']
-                    guardar_resultado(resultados, modelo, 'concurrente', escenario,
-                                        USUARIOS_SIMULTANEOS, nombre, len(tiempos),
-                                        tiempos, datos['filas'], parametros)
-                    print( #TODO: eliminar prints
+                    guardar_resultado(resultados, modelo, 'concurrente',
+                                      escenario, USUARIOS_SIMULTANEOS, nombre,
+                                      len(tiempos), tiempos, datos['filas'],
+                                      parametros)
+                    print(  #TODO: eliminar prints
                         f'[{escenario}] {nombre}, parámetros={parametros}: '
                         f'media={media:.3f} ms, '
                         f'mediana={mediana:.3f} ms, '
                         f'desv=±{desviacion:.3f} ms, '
                         f'filas={datos["filas"]}, '
-                        f'ejecuciones={len(tiempos)}'
-                    )
+                        f'ejecuciones={len(tiempos)}')
 
             #----| Calculamos las estadísticas del tiempo total de cada tanda
             if tiempos_grupo:
@@ -364,7 +410,7 @@ async def consultas_sql(pool, archivos= ARCHIVOS_SQL, repeticiones=REPETICIONES,
                 mediana_grupo = estadisticas_grupo['mediana']
                 desviacion_grupo = estadisticas_grupo['desviacion']
 
-                print( #TODO: eliminar prints
+                print(  #TODO: eliminar prints
                     f'Tiempo total del grupo ({escenario}): '
                     f'media={media_grupo:.3f} ms, '
                     f'mediana={mediana_grupo:.3f} ms, '
@@ -372,14 +418,17 @@ async def consultas_sql(pool, archivos= ARCHIVOS_SQL, repeticiones=REPETICIONES,
 
                 #----| Guardamos el resumen de las tandas concurrentes
                 guardar_resultado(resultados, modelo, 'concurrente', escenario,
-                    USUARIOS_SIMULTANEOS, 'RESUMEN_GRUPO', len(tiempos_grupo),
-                    tiempos_grupo, 0, None, round(media_grupo, 3))
-                
+                                  USUARIOS_SIMULTANEOS, 'RESUMEN_GRUPO',
+                                  len(tiempos_grupo), tiempos_grupo, 0, None,
+                                  round(media_grupo, 3))
 
     ## -- ## -- | 3. EXPORTAMOS | -- ## -- ##
     ruta_csv = crear_ruta('resultados_sql.csv')
-    columnas = ['modelo', 'modalidad', 'escenario', 'usuarios', 'consulta', 'parametros',
-        'media_ms', 'mediana_ms', 'desviacion_ms', 'repeticiones', 'filas', 'tiempo_grupo_ms']
+    columnas = [
+        'modelo', 'modalidad', 'escenario', 'usuarios', 'consulta',
+        'parametros', 'media_ms', 'mediana_ms', 'desviacion_ms',
+        'repeticiones', 'filas', 'tiempo_grupo_ms'
+    ]
     #----| Todo al csv
     try:
         with open(ruta_csv, 'w', newline='', encoding='utf-8') as archivo:
@@ -387,5 +436,13 @@ async def consultas_sql(pool, archivos= ARCHIVOS_SQL, repeticiones=REPETICIONES,
             escritor.writeheader()
             escritor.writerows(resultados)
         log_consultas.info('[EXPORTACION] --> SQL completado y exportado')
-    except Exception as e: 
+    except Exception as e:
         log_consultas.info(f'[EXPORTACION] --> Exportacion fallida: {e}')
+
+
+## -- ## -- ## -- ## --| CONSULTAS MONGO |-- ## -- ## -- ## -- ##
+
+
+
+
+## -- ## -- ## -- ## --| CONSULTAS NEO4J |-- ## -- ## -- ## -- ##
