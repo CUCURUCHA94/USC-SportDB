@@ -10,6 +10,19 @@ services:
       - practicas-edge
     environment:
       - POSTGRES_PASSWORD=pwalumnobd
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -h localhost -p 5432"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+    depends_on:
+      worker1:
+        condition: service_healthy
+      worker2:
+        condition: service_healthy
+      worker3:
+        condition: service_healthy
 
   worker1:
     build: .
@@ -20,6 +33,12 @@ services:
       - practicas-edge
     environment:
       - POSTGRES_PASSWORD=pwalumnobd
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -h localhost -p 5432"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
 
   worker2:
     build: .
@@ -30,6 +49,12 @@ services:
       - practicas-edge
     environment:
       - POSTGRES_PASSWORD=pwalumnobd
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -h localhost -p 5432"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
 
   worker3:
     build: .
@@ -40,6 +65,12 @@ services:
       - practicas-edge
     environment:
       - POSTGRES_PASSWORD=pwalumnobd
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -h localhost -p 5432"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
 
 networks:
   practicas-edge:

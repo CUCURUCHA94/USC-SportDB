@@ -29,8 +29,8 @@ tiempos = {}
 ## -- ## -- ## -- ## --| FUNCIONES |-- ## -- ## -- ## -- ##
 #----| Inicializar las bases de datos
 async def inicializardb_total(pool: asyncpg.Pool):
-    await pg.inicializardb_sh(pool)
-    log_main.info('[BD] --> Tablas LOGS inicializadas con éxito')
+    # await pg.inicializardb_sh(pool)
+    # log_main.info('[BD] --> Tablas LOGS inicializadas con éxito')
     await pg.inicializar_db(pool, 'schema_rel.sql', 'RELACIONAL', log_rel)
     log_main.info('[BD] --> Tablas RELACIONAL inicializadas con éxito')
     await pg.inicializar_db(pool, 'schema_ext.sql', 'EXTENDIDO', log_ext)

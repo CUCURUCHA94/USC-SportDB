@@ -35,6 +35,18 @@ class PostgresHandler(logging.Handler):
                 connect_timeout=3  # Evita que el hilo se congele si la BD no responde
             )
             self.conn.autocommit = True  # Inserciones directas sin transacciones manuales
+            # Crear esquema y tabla de logs si no existen (para que los logs funcionen desde el inicio)
+            with self.conn.cursor() as cursor:
+                cursor.execute('CREATE SCHEMA IF NOT EXISTS logs;')
+                cursor.execute('''
+                    CREATE TABLE IF NOT EXISTS logs.logs (
+                        id SERIAL PRIMARY KEY,
+                        fecha TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+                        nivel VARCHAR(50),
+                        modulo VARCHAR(100),
+                        mensaje TEXT
+                    );
+                ''')
         return self.conn    
 
     #----| Insertar el log
@@ -105,7 +117,7 @@ def MiLoggerPersonalizado(nombreLogger: str, archivoLog: str) -> logging.Logger:
     logger: logging.Logger = logging.getLogger(nombreLogger)
     #1. Prevención de duplicidad de Handlers
     if not logger.handlers:
-        logger.setLevel(logging.DEBUG) #TODO: luego cambiar a info
+        logger.setLevel(logging.INFO)
         
         #2. Gestión de Rutas y Directorios
         ruta_src = os.path.dirname(os.path.abspath(__file__))

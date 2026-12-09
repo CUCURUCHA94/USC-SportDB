@@ -1,12 +1,14 @@
 --| #--#--# CONFIGURACIÓN DE LOS WORKERS #--#--# |--
---#TODO: CAMBIAR LUEGO A PUNTO Y COMA
+CREATE EXTENSION IF NOT EXISTS citus;
+-- Espera a que los workers estén listos antes de añadirlos
+SELECT pg_sleep(20);
 --Añadimos los nodos worker al sistema distribuido
--- SELECT * from citus_add_node('edge-worker1', 5432),
--- SELECT * from citus_add_node('edge-worker2', 5432),
--- SELECT * from citus_add_node('edge-worker3', 5432),
-SELECT * FROM citus_add_node('edge-gria-citus-worker1', 5432);
-SELECT * FROM citus_add_node('edge-gria-citus-worker2', 5432);
-SELECT * FROM citus_add_node('edge-gria-citus-worker3', 5432);
+SELECT * from citus_add_node('edge-worker1', 5432);
+SELECT * from citus_add_node('edge-worker2', 5432);
+SELECT * from citus_add_node('edge-worker3', 5432);
+-- SELECT * FROM citus_add_node('edge-gria-citus-worker1', 5432)
+-- SELECT * FROM citus_add_node('edge-gria-citus-worker2', 5432)
+-- SELECT * FROM citus_add_node('edge-gria-citus-worker3', 5432)
 
 
 -- Tablas de referencia

@@ -197,7 +197,7 @@ async def consultas_sql(pool, archivos= ARCHIVOS_SQL, repeticiones=REPETICIONES,
         consultas_fallidas = 0
         param_grid = []
         log_consultas.info(f'[INIT] --> Ejecutando {archivo_sql}')
-        #TODO: Luego eliminar prints
+        #TODO: eliminar prints
         print(f'\n{"=" * 60}')
         print(f'MODELO: {modelo}')
         print(f'{"=" * 60}')
@@ -215,7 +215,7 @@ async def consultas_sql(pool, archivos= ARCHIVOS_SQL, repeticiones=REPETICIONES,
 
         ## -- ## -- | 1. EJECUCIÓN SECUENCIAL ALEATORIA | -- ## -- ##
         log_consultas.info('[SECUENCIAL] --> Inicio de ejecuciones aleatorias')
-        print('\n--- EJECUCIÓN SECUENCIAL ALEATORIA ---') #TODO: Luego eliminar print
+        print('\n--- EJECUCIÓN SECUENCIAL ALEATORIA ---') #TODO: eliminar print
 
         #----| Creamos una lista con todas las repeticiones
         trabajos = []
