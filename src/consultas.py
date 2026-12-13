@@ -9,6 +9,10 @@ import json
 import csv
 import os
 
+## -- ## -- ## -- ## --| IMPORTAR NEO4J|-- ## -- ## -- ## -- ##
+from neo4j import AsyncGraphDatabase
+import re
+
 ## -- ## -- ## -- ## --| CONFIGURAR |-- ## -- ## -- ## -- ##
 ARCHIVOS_SQL = cf.ARCHIVOS_SQL
 REPETICIONES = cf.REPETICIONES
@@ -446,3 +450,257 @@ async def consultas_sql(pool,
 
 
 ## -- ## -- ## -- ## --| CONSULTAS NEO4J |-- ## -- ## -- ## -- ##
+def cargar_cypher(ruta):
+    """
+    Carga las consultas Cypher desde un archivo.
+    Cada consulta debe comenzar por // -- nombre:
+    """
+    with open(ruta, 'r', encoding='utf-8') as archivo: contenido = archivo.read()
+
+    partes = re.split( r'(?m)^\s*//\s*(?:--\s*)?nombre:\s*([^\n]+)$', contenido )
+    consultas = {}
+
+    for i in range(1, len(partes) - 1, 2):
+        nombre = partes[i].strip()
+        cypher = partes[i + 1].strip().rstrip(';').strip()
+        if cypher:
+            consultas[nombre] = cypher
+
+    return consultas
+
+async def medir_ejecucion_neo4j(driver, cypher):
+    """
+    Ejecuta una consulta Cypher y mide su duración.
+    """
+    inicio = time.perf_counter()
+
+    async with driver.session(database="neo4j") as session:
+        resultado = await session.run(cypher)
+        filas = 0
+        async for registro in resultado:
+            filas += 1
+        await resultado.consume()
+    duracion_ms = (time.perf_counter() - inicio) * 1000
+    return duracion_ms, filas
+
+def exportar_resultados_neo4j(resultados):
+    """
+    Engade os resultados de Neo4J ao CSV existente,
+    conservando os resultados SQL.
+    """
+    ruta_csv = crear_ruta('resultados_sql.csv')
+    columnas = [ 'modelo', 'modalidad', 'escenario', 'usuarios', 'consulta', 'parametros', 'media_ms', 'mediana_ms', 'desviacion_ms', 'repeticiones', 'filas', 'tiempo_grupo_ms' ]
+    anteriores = []
+    if os.path.exists(ruta_csv):
+        with open(ruta_csv, 'r', newline='', encoding='utf-8') as archivo:
+            lector = csv.DictReader(archivo)
+            anteriores = [fila for fila in lector if fila['modelo'] != 'neo4j' ]
+    with open(ruta_csv, 'w', newline='', encoding='utf-8') as archivo:
+        escritor = csv.DictWriter(archivo, fieldnames=columnas)
+        escritor.writeheader()
+        escritor.writerows(anteriores + resultados)
+
+    log_consultas.info(
+        '[NEO4J] --> Resultados exportados correctamente'
+    )
+
+
+
+async def consultas_neo4j( archivo='neo4j.cypher', repeticiones=REPETICIONES, usuarios_sim=USUARIOS_SIMULTANEOS, repeticion_conc=REPETICIONES_CONCURRENTES, seed=204406):
+    """
+    Ejecuta las consultas Cypher en Neo4J.
+
+    Realiza pruebas secuenciales y concurrentes,
+    calcula estadísticas y exporta los resultados
+    al CSV compartido con PostgreSQL.
+    """
+
+    #----| CONFIGURACIÓN
+    ruta_cypher = crear_ruta(archivo)
+
+    if not os.path.isfile(ruta_cypher):
+        log_consultas.error( f'[NEO4J] --> No se encontró {archivo}' )
+        return []
+
+    consultas = cargar_cypher(ruta_cypher)
+
+    if not consultas:
+        log_consultas.warning( '[NEO4J] --> No hay consultas disponibles')
+        return []
+
+    modelo = 'neo4j'
+    resultados = []
+
+    rng = random.Random(seed)
+
+    driver = AsyncGraphDatabase.driver(
+        os.getenv('NEO4J_URI', 'bolt://localhost:7687'), auth=( os.getenv('NEO4J_USER', 'neo4j'), os.getenv('NEO4J_PASSWORD', 'pwalumnobd') ) )
+
+    #----| FUNCIÓN INTERNA PARA EXECUTAR UNHA CONSULTA
+    async def ejecutar_cypher(cypher):
+        inicio = time.perf_counter()
+
+        async with driver.session(database='neo4j') as session:
+            resultado = await session.run(cypher)
+            filas = 0
+            async for registro in resultado:
+                filas += 1
+            await resultado.consume()
+
+        duracion_ms = ( time.perf_counter() - inicio ) * 1000
+        return duracion_ms, filas
+
+    try:
+        await driver.verify_connectivity()
+        log_consultas.info( '[NEO4J] --> Conexión establecida correctamente')
+
+        print(f'\n{"=" * 60}')
+        print('MODELO: NEO4J')
+        print(f'{"=" * 60}')
+
+        ## -- ## -- | 1. EJECUCIÓN SECUENCIAL ALEATORIA | -- ## -- ##
+
+        log_consultas.info( '[NEO4J] --> Inicio de ejecución secuencial' )
+
+        print('\n--- EJECUCIÓN SECUENCIAL ALEATORIA ---')
+        trabajos = []
+
+        for nombre, cypher in consultas.items():
+            for _ in range(repeticiones):
+                trabajos.append((nombre, cypher))
+
+        rng.shuffle(trabajos)
+        mediciones = {}
+
+        for nombre, cypher in trabajos:
+
+            if nombre not in mediciones:
+                mediciones[nombre] = { 'tiempos': [], 'filas': 0 }
+
+            try:
+                tiempo_ms, n_filas = await ejecutar_cypher( cypher )
+                mediciones[nombre]['tiempos'].append( tiempo_ms)
+                mediciones[nombre]['filas'] = n_filas
+
+            except Exception as error:
+                log_consultas.error( f'[NEO4J SECUENCIAL] --> ' f'Error en {nombre}: {error}' )
+
+        #----| CALCULAR ESTADÍSTICAS
+
+        for nombre, datos in mediciones.items():
+            tiempos = datos['tiempos']
+            if not tiempos:
+                continue
+
+            estadisticas = calcular_estadisticas(tiempos)
+
+            guardar_resultado( resultados, modelo, 'secuencial', 'aleatorio', 1, nombre, len(tiempos), tiempos, datos['filas'], {} )
+
+            print(
+                f'[NEO4J SECUENCIAL] {nombre}: '
+                f'media={estadisticas["media"]:.3f} ms, '
+                f'mediana={estadisticas["mediana"]:.3f} ms, '
+                f'desv=±{estadisticas["desviacion"]:.3f} ms, '
+                f'filas={datos["filas"]}'
+            )
+
+        ## -- ## -- | 2. EJECUCIÓN CONCURRENTE| -- ## -- ##
+        escenarios = [ 'misma_consulta', 'consultas_diferentes', 'aleatorio' ]
+        nombres = list(consultas.keys())
+
+        for indice_escenario, escenario in enumerate( escenarios ):
+            log_consultas.info( f'[NEO4J CONCURRENTE] --> {escenario}' )
+            print(f'\n--- CONCURRENTE: {escenario} ---')
+            rng_escenario = random.Random( seed + indice_escenario )
+
+            mediciones_concurrentes = {}
+            tiempos_grupo = []
+
+            for repeticion in range(repeticion_conc):
+                #----| SELECCIONAR CONSULTAS
+                if escenario == 'misma_consulta':
+                    nombre = nombres[repeticion % len(nombres)]
+                    seleccionadas = [nombre for _ in range(usuarios_sim)]
+
+                elif escenario == 'consultas_diferentes':
+                    cantidad = min(usuarios_sim, len(nombres))
+                    seleccionadas = rng_escenario.sample(nombres,cantidad)
+
+                else:
+                    seleccionadas = [rng_escenario.choice(nombres) for _ in range(usuarios_sim)]
+
+                #----| EXECUTAR EN PARALELO
+                inicio_grupo = time.perf_counter()
+                respuestas = await asyncio.gather(*[ejecutar_cypher(consultas[nombre])for nombre in seleccionadas],return_exceptions=True)
+
+                tiempo_grupo = (time.perf_counter() - inicio_grupo) * 1000
+                tiempos_grupo.append(tiempo_grupo)
+
+                #----| PROCESAR RESULTADOS
+                for nombre, respuesta in zip(seleccionadas,respuestas):
+
+                    if nombre not in mediciones_concurrentes:
+                        mediciones_concurrentes[nombre] = {'tiempos': [],'filas': 0}
+
+                    if isinstance(respuesta, BaseException):
+                        log_consultas.error(f'[NEO4J {escenario}] --> 'f'Error en {nombre}: {respuesta}')
+                        continue
+
+                    tiempo_ms, n_filas = respuesta
+                    mediciones_concurrentes[nombre]['tiempos'].append(tiempo_ms)
+                    mediciones_concurrentes[nombre]['filas'] = n_filas
+
+            #----| ESTADÍSTICAS POR CONSULTA
+            for nombre, datos in mediciones_concurrentes.items():
+                tiempos = datos['tiempos']
+
+                if not tiempos:
+                    continue
+
+                estadisticas = calcular_estadisticas(tiempos)
+
+                guardar_resultado(resultados,modelo,'concurrente',escenario,usuarios_sim,nombre,len(tiempos),tiempos,datos['filas'],{})
+
+                print(
+                    f'[NEO4J {escenario}] {nombre}: '
+                    f'media={estadisticas["media"]:.3f} ms, '
+                    f'mediana={estadisticas["mediana"]:.3f} ms, '
+                    f'desv=±{estadisticas["desviacion"]:.3f} ms'
+                )
+
+            #----| ESTADÍSTICAS DO GRUPO
+            if tiempos_grupo:
+                estadisticas_grupo = calcular_estadisticas( tiempos_grupo)
+                media_grupo = estadisticas_grupo['media']
+
+                guardar_resultado( resultados,modelo,'concurrente',escenario,usuarios_sim,'RESUMEN_GRUPO',len(tiempos_grupo),tiempos_grupo,0,None,round(media_grupo, 3))
+
+                print( f'[NEO4J {escenario}] ' f'Tiempo medio del grupo: ' f'{media_grupo:.3f} ms')
+
+    finally:
+        await driver.close()
+
+    ## -- ## -- | 3. EXPORTACIÓN AO CSV | -- ## -- ##
+    ruta_csv = crear_ruta('resultados_sql.csv')
+    columnas = ['modelo', 'modalidad', 'escenario', 'usuarios', 'consulta', 'parametros', 'media_ms', 'mediana_ms', 'desviacion_ms', 'repeticiones', 'filas', 'tiempo_grupo_ms' ]
+
+    anteriores = []
+    if os.path.exists(ruta_csv):
+
+        with open(ruta_csv, 'r', newline='', encoding='utf-8') as archivo:
+
+            lector = csv.DictReader(archivo)
+            anteriores = [ fila for fila in lector if fila['modelo'] != 'neo4j']
+
+    with open( ruta_csv, 'w', newline='', encoding='utf-8' ) as archivo:
+        escritor = csv.DictWriter( archivo, fieldnames=columnas )
+        escritor.writeheader()
+        escritor.writerows( anteriores + resultados)
+
+    log_consultas.info( '[NEO4J] --> Resultados exportados correctamente' )
+
+    print(
+        f'\n[NEO4J] Resultados guardados en {ruta_csv}'
+    )
+
+    return resultados

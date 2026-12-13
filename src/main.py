@@ -1,4 +1,5 @@
 ## -- ## -- ## -- ## --| IMPORTAR |-- ## -- ## -- ## -- ##
+from importar_neo4j import importar_neo4j
 from logs import log_rel, log_ext, log_cit, log_main, log_col
 import postgres as pg
 import consultas as cs
@@ -73,9 +74,12 @@ async def main():
     t_inicio_total = time.perf_counter()
     #----| Crear el pool que utilizaremos
     pool = await pg.crear_pool()
+
     if not pool:
         log_main.error('[POOL] --> No se pudo conectar a PostgreSQL.')
         return
+
+
 
     try:
         #----| INICIALIZACION DE BD (Comentar luego)
@@ -90,11 +94,20 @@ async def main():
         await importar_total(pool)
         tiempos['importar'] = time.perf_counter() - t_import
 
+        #----| IMPORTACION NEO4J (Comentar luego)
+        t_neo4j = time.perf_counter()
+        await importar_neo4j()
+        tiempos["importar_neo4j"] = time.perf_counter() - t_neo4j
 
         #----| CONSULTAS SQL
         t_consultas = time.perf_counter()
         await cs.consultas_sql(pool)
         tiempos["consultas_sql"] = time.perf_counter() - t_consultas
+
+        #----| CONSULTAS NEO4J
+        t_neo4j = time.perf_counter()
+        resultados_neo4j = await cs.consultas_neo4j()
+        tiempos["consultas_neo4j"] = time.perf_counter() - t_neo4j
 
 
         #----| GRAFICAS DEL CSV
@@ -105,9 +118,6 @@ async def main():
         carpeta_salida = os.path.normpath(os.path.join(ruta_raiz, 'data', 'graficas'))
         an.generar_graficas(csv_path=csv_path, carpetaSalida=carpeta_salida)
         tiempos["graficas"] = time.perf_counter() - t_graficas
-
-
-
 
 
     except Exception as e: 
