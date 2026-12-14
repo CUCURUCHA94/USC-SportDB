@@ -1,6 +1,0 @@
-id_campus,nombre,localizacion,ubicacion
-1,Campus Santiago Norte,Santiago,"SRID=4326;POLYGON((-8.55 42.885, -8.54 42.885, -8.54 42.895, -8.55 42.895, -8.55 42.885))"
-2,Campus Santiago Sur,Santiago,"SRID=4326;POLYGON((-8.565 42.87, -8.553 42.87, -8.553 42.88, -8.565 42.88, -8.565 42.87))"
-3,Campus Lugo,Lugo,"SRID=4326;POLYGON((-7.565 43.004, -7.548 43.004, -7.548 43.016, -7.565 43.016, -7.565 43.004))"
-4,Campus Vigo,Vigo,"SRID=4326;POLYGON((-8.7 42.16, -8.675 42.16, -8.675 42.18, -8.7 42.18, -8.7 42.16))"
-5,Campus Coruña,Coruña,"SRID=4326;POLYGON((-8.42 43.325, -8.4 43.325, -8.4 43.34, -8.42 43.34, -8.42 43.325))"
