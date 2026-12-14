@@ -2,3 +2,4 @@ psycopg2-binary
 asyncpg
 pandas
 matplotlib.pyplot
+neo4j
