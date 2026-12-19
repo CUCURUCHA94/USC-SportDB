@@ -506,15 +506,11 @@ def exportar_resultados_neo4j(resultados):
 
 
 
-async def consultas_neo4j( archivo='neo4j.cypher', repeticiones=REPETICIONES, usuarios_sim=USUARIOS_SIMULTANEOS, repeticion_conc=REPETICIONES_CONCURRENTES, seed=204406):
+async def consultas_neo4j(archivo=cf.NEO4J_CONSULTAS, repeticiones=REPETICIONES, usuarios_sim=USUARIOS_SIMULTANEOS, repeticion_conc=REPETICIONES_CONCURRENTES, seed=204406 ):
     """
     Ejecuta las consultas Cypher en Neo4J.
-
-    Realiza pruebas secuenciales y concurrentes,
-    calcula estadísticas y exporta los resultados
-    al CSV compartido con PostgreSQL.
+    Realiza pruebas secuenciales y concurrentes, calcula estadísticas y exporta los resultados al CSV compartido con PostgreSQL.
     """
-
     #----| CONFIGURACIÓN
     ruta_cypher = crear_ruta(archivo)
 
@@ -533,14 +529,13 @@ async def consultas_neo4j( archivo='neo4j.cypher', repeticiones=REPETICIONES, us
 
     rng = random.Random(seed)
 
-    driver = AsyncGraphDatabase.driver(
-        os.getenv('NEO4J_URI', 'bolt://localhost:7687'), auth=( os.getenv('NEO4J_USER', 'neo4j'), os.getenv('NEO4J_PASSWORD', 'pwalumnobd') ) )
+    driver = AsyncGraphDatabase.driver( cf.NEO4J_URI, auth=(cf.NEO4J_USER, cf.NEO4J_PASSWORD) )
 
     #----| FUNCIÓN INTERNA PARA EXECUTAR UNHA CONSULTA
     async def ejecutar_cypher(cypher):
         inicio = time.perf_counter()
 
-        async with driver.session(database='neo4j') as session:
+        async with driver.session(database=cf.NEO4J_DATABASE) as session:
             resultado = await session.run(cypher)
             filas = 0
             async for registro in resultado:

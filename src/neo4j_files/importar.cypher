@@ -1,8 +1,7 @@
 // INICIO
 
 MATCH (n)
-WITH n LIMIT 10000
-DETACH DELETE n;
+CALL (n) { DETACH DELETE n } IN TRANSACTIONS OF 10000 ROWS;
 
 // RESTRICIONS
 
@@ -33,26 +32,34 @@ REQUIRE m.id IS UNIQUE;
 
 // CAMPUS
 
-WITH "jdbc:postgresql://edge-coordinador/postgres?user=postgres&password=pwalumnobd" AS url
+WITH "jdbc:postgresql://edge-coordinador/edge?user=alumnobd&password=pwalumnobd" AS url
 CALL apoc.load.jdbc(
  url,
- "SELECT id_campus,nombre,localizacion
+ "SELECT id_campus,nombre,localizacion,
+      ST_X(ST_PointOnSurface(ubicacion)) AS lon,
+      ST_Y(ST_PointOnSurface(ubicacion)) AS lat
   FROM relacional.campus"
 )
 YIELD row
 CREATE (:Campus{
  id: row.id_campus,
  nombre: row.nombre,
- localizacion: row.localizacion
+ localizacion: row.localizacion,
+ ubicacion: point({
+   longitude: row.lon,
+   latitude: row.lat
+ })
 });
 
 // USUARIO
 
-WITH "jdbc:postgresql://edge-coordinador/postgres?user=postgres&password=pwalumnobd" AS url
+WITH "jdbc:postgresql://edge-coordinador/edge?user=alumnobd&password=pwalumnobd" AS url
 CALL apoc.load.jdbc(
  url,
- "SELECT *
-  FROM relacional.usuario"
+ "SELECT id_usuario, nombre, apellidos, correo, dir_calle, dir_numero, dir_piso, id_campus,
+      ST_X(ubicacion) AS lon,
+      ST_Y(ubicacion) AS lat
+ FROM relacional.usuario"
 )
 YIELD row
 CREATE (:Usuario{
@@ -63,13 +70,17 @@ CREATE (:Usuario{
  dir_calle: row.dir_calle,
  dir_numero: row.dir_numero,
  dir_piso: row.dir_piso,
- id_campus: row.id_campus
+ id_campus: row.id_campus,
+ ubicacion: point({
+   longitude: row.lon,
+   latitude: row.lat
+ })
 });
 
 
 // DISCIPLINA
 
-WITH "jdbc:postgresql://edge-coordinador/postgres?user=postgres&password=pwalumnobd" AS url
+WITH "jdbc:postgresql://edge-coordinador/edge?user=alumnobd&password=pwalumnobd" AS url
 CALL apoc.load.jdbc(
  url,
  "SELECT *
@@ -86,10 +97,12 @@ CREATE (:Disciplina{
 
 // INSTALACION
 
-WITH "jdbc:postgresql://edge-coordinador/postgres?user=postgres&password=pwalumnobd" AS url
+WITH "jdbc:postgresql://edge-coordinador/edge?user=alumnobd&password=pwalumnobd" AS url
 CALL apoc.load.jdbc(
  url,
- "SELECT *
+ "SELECT id_instalacion, nombre, capacidad, localizacion, superficie, id_campus,
+      ST_X(ST_PointOnSurface(ubicacion)) AS lon,
+      ST_Y(ST_PointOnSurface(ubicacion)) AS lat
   FROM relacional.instalacion"
 )
 YIELD row
@@ -99,13 +112,17 @@ CREATE (:Instalacion{
  capacidad: row.capacidad,
  localizacion: row.localizacion,
  superficie: row.superficie,
- id_campus: row.id_campus
+ id_campus: row.id_campus,
+ ubicacion: point({
+   longitude: row.lon,
+   latitude: row.lat
+ })
 });
 
 
 // MATERIAL
 
-WITH "jdbc:postgresql://edge-coordinador/postgres?user=postgres&password=pwalumnobd" AS url
+WITH "jdbc:postgresql://edge-coordinador/edge?user=alumnobd&password=pwalumnobd" AS url
 CALL apoc.load.jdbc(
  url,
  "SELECT *
@@ -123,7 +140,7 @@ CREATE (:Material{
 
 // ACTIVIDAD
 
-WITH "jdbc:postgresql://edge-coordinador/postgres?user=postgres&password=pwalumnobd" AS url
+WITH "jdbc:postgresql://edge-coordinador/edge?user=alumnobd&password=pwalumnobd" AS url
 CALL apoc.load.jdbc(
  url,
  "SELECT *
@@ -145,7 +162,7 @@ CREATE (:Actividad{
 
 // MONITOR
 
-WITH "jdbc:postgresql://edge-coordinador/postgres?user=postgres&password=pwalumnobd" AS url
+WITH "jdbc:postgresql://edge-coordinador/edge?user=alumnobd&password=pwalumnobd" AS url
 CALL apoc.load.jdbc(
  url,
  "SELECT *
@@ -160,7 +177,7 @@ CREATE (:Monitor{
 
 // DEPORTISTA
 
-WITH "jdbc:postgresql://edge-coordinador/postgres?user=postgres&password=pwalumnobd" AS url
+WITH "jdbc:postgresql://edge-coordinador/edge?user=alumnobd&password=pwalumnobd" AS url
 CALL apoc.load.jdbc(
  url,
  "SELECT *
@@ -219,7 +236,7 @@ CREATE INDEX monitor_usuario IF NOT EXISTS
 FOR (m:Monitor)
 ON (m.id_usuario);
 
-WITH "jdbc:postgresql://edge-coordinador/postgres?user=postgres&password=pwalumnobd" AS url
+WITH "jdbc:postgresql://edge-coordinador/edge?user=alumnobd&password=pwalumnobd" AS url
 CALL apoc.load.jdbc(
   url,
   "
@@ -241,7 +258,7 @@ CREATE (d)-[:INSCRITO_EN {
 
 // UTILIZA
 
-WITH "jdbc:postgresql://edge-coordinador/postgres?user=postgres&password=pwalumnobd" AS url
+WITH "jdbc:postgresql://edge-coordinador/edge?user=alumnobd&password=pwalumnobd" AS url
 CALL apoc.load.jdbc(
  url,
  "SELECT *

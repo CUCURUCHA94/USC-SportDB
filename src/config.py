@@ -10,3 +10,13 @@ DB_PORT = '35432' #'25432' -> Con la normal, '35432' -> Con distribuido/iniciar.
 DB_NAME ='edge' #'postgres' #'edge'
 DB_USER ='alumnobd' #'postgres' #'alumnobd'
 DB_PASSWORD ='pwalumnobd'#' '  #'pwalumnobd'
+
+
+## -- ## -- ## -- ## --| NEO4J |-- ## -- ## -- ## -- ##
+NEO4J_URI = 'bolt://localhost:7687'
+NEO4J_USER = 'neo4j'
+NEO4J_PASSWORD = 'pwalumnobd'
+NEO4J_DATABASE = 'neo4j'
+NEO4J_CONTAINER = 'edge-neo4j'
+NEO4J_IMPORT = '/plugins/importar.cypher'
+NEO4J_CONSULTAS = 'neo4j.cypher'

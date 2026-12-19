@@ -67,7 +67,7 @@ async def importar_total(pool: asyncpg.Pool) -> None:
     log_main.info(f'[IMPORT] --> "COLUMNAR" cargado con éxito')
 
     #----| Importar NEO
-    #await importar_neo4j()
+    await importar_neo4j()
 
 
 
@@ -80,8 +80,6 @@ async def main():
     if not pool:
         log_main.error('[POOL] --> No se pudo conectar a PostgreSQL.')
         return
-
-
 
     try:
         #----| INICIALIZACION DE BD (Comentar luego)
@@ -102,9 +100,9 @@ async def main():
         tiempos["consultas_sql"] = time.perf_counter() - t_consultas
 
         # #----| CONSULTAS NEO4J
-        # t_neo4j = time.perf_counter()
-        # await cs.consultas_neo4j()
-        # tiempos["consultas_neo4j"] = time.perf_counter() - t_neo4j
+        t_neo4j = time.perf_counter()
+        await cs.consultas_neo4j()
+        tiempos["consultas_neo4j"] = time.perf_counter() - t_neo4j
 
 
         #----| GRAFICAS DEL CSV
@@ -117,9 +115,16 @@ async def main():
         tiempos["graficas"] = time.perf_counter() - t_graficas
 
 
-    except Exception as e: 
-        log_main.error(f'[MAIN] --> Error al inicializar BD: {e}')
+   # except Exception as e:
+    #    log_main.error(f'[MAIN] --> Error al inicializar BD: {e}')
+     #   return
+
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        log_main.error(f'[MAIN] --> Error: {e}')
         return
+
     finally:
         await pool.close()
         log_main.info('[POOL] --> Pool cerrado correctamente al finalizar el programa.')
