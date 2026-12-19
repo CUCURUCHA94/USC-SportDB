@@ -33,10 +33,6 @@ async def inicializardb_total(pool: asyncpg.Pool):
     # log_main.info('[BD] --> Tablas LOGS inicializadas con éxito')
     await pg.inicializar_db(pool, 'schema_rel.sql', 'RELACIONAL', log_rel)
     log_main.info('[BD] --> Tablas RELACIONAL inicializadas con éxito')
-    await pg.inicializar_db(pool, 'schema_ext.sql', 'EXTENDIDO', log_ext)
-    log_main.info('[BD] --> Tablas EXTENDIDO inicializadas con éxito')
-    await pg.inicializar_db(pool, 'schema_ext_json.sql', 'JSON', log_ext)
-    log_main.info('[BD] --> Tablas JSON inicializadas con éxito')
     await pg.inicializar_db(pool, 'schema_cit.sql', 'DISTRIBUIDO', log_cit)
     log_main.info('[BD] --> Tablas DISTRIBUIDO inicializadas con éxito')
     await pg.inicializar_db(pool, 'schema_col.sql', 'COLUMNAR', log_col)
@@ -87,6 +83,15 @@ async def main():
         #await inicializardb_total(pool)
         #tiempos['iniciardb'] = time.perf_counter()-t1
         #log_main.info('[BD] --> Bases de datos inicializadas con éxito')
+
+        # #----| MODELO EXTENDIDO
+        # tex = time.perf_counter()
+        # await pg.inicializar_db(pool, 'schema_ext.sql', 'EXTENDIDO', log_ext)
+        # log_main.info('[BD] --> Tablas EXTENDIDO inicializadas con éxito')
+        # await pg.inicializar_db(pool, 'schema_ext_json.sql', 'JSON', log_ext)
+        # log_main.info('[BD] --> Tablas JSON inicializadas con éxito')
+        # tiempos['iniciar_ex'] = time.perf_counter()-t1
+        # log_main.info('[BD] --> Bases de datos extendida inicializadas con éxito')
 
 
         #----| IMPORTADO DE DATOS (Comentar luego)
