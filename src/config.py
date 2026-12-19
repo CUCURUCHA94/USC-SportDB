@@ -1,5 +1,5 @@
 ## -- ## -- ## -- ## --| CONSULTAS |-- ## -- ## -- ## -- ##
-ARCHIVOS_SQL = ['relacional.sql', 'distribuido.sql', 'columnar.sql' ] #
+ARCHIVOS_SQL = ['relacional.sql',] #
 REPETICIONES = 5
 USUARIOS_SIMULTANEOS = 5
 REPETICIONES_CONCURRENTES = 30
