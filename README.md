@@ -23,6 +23,14 @@ Proyecto de bases de datos para la gestión de instalaciones deportivas de la US
 - **Git**
 - *(Opcional, solo para HBase)* **JDK** y un cluster HBase/Hadoop accesible: el código Java de `src/hbase_files/` es independiente y no lo lanza el flujo principal
 
+## Requisitos e ejecución de HBase
+Antes de ejecutar `src/main.py`, exportar las rutas de la máquina (Java 17 e HBase 2.6.7):
+```bash
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+export HBASE_HOME=/ruta/a/hbase-2.6.7
+export HBASE_CP="${HBASE_HOME}/conf:${HBASE_HOME}/lib/*:${HBASE_HOME}/lib/client-facing-thirdparty/*"
+```
+
 ### Dependencias Python
 ```bash
 pip install -r requirements.txt
