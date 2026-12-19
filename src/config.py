@@ -1,5 +1,5 @@
 ## -- ## -- ## -- ## --| CONSULTAS |-- ## -- ## -- ## -- ##
-ARCHIVOS_SQL = ['relacional.sql', 'distribuido.sql', 'columnar.sql' ] #
+ARCHIVOS_SQL = ['relacional.sql']#, 'distribuido.sql', 'columnar.sql' ] #
 REPETICIONES = 5
 USUARIOS_SIMULTANEOS = 5
 REPETICIONES_CONCURRENTES = 30
@@ -13,13 +13,13 @@ DB_PASSWORD ='pwalumnobd'#' '  #'pwalumnobd'
 
 
 ## -- ## -- ## -- ## --| NEO4J |-- ## -- ## -- ## -- ##
-NEO4J_URI = 'bolt://localhost:7687'
-NEO4J_USER = 'neo4j'
-NEO4J_PASSWORD = 'pwalumnobd'
-NEO4J_DATABASE = 'neo4j'
-NEO4J_CONTAINER = 'edge-neo4j'
-NEO4J_IMPORT = '/plugins/importar.cypher'
-NEO4J_CONSULTAS = 'neo4j.cypher'
+#NEO4J_URI = 'bolt://localhost:7687'
+#NEO4J_USER = 'neo4j'
+#NEO4J_PASSWORD = 'pwalumnobd'
+#NEO4J_DATABASE = 'neo4j'
+#NEO4J_CONTAINER = 'edge-neo4j'
+#NEO4J_IMPORT = '/plugins/importar.cypher'
+#NEO4J_CONSULTAS = 'neo4j.cypher'
 
 ## -- ## -- ## -- ## --| HBASE |-- ## -- ## -- ## -- ##
 HBASE_HOME = '/home/candela/Descargas/hbase-2.6.7'
