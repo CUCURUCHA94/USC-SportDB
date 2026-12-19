@@ -3,6 +3,7 @@ from importar_neo4j import importar_neo4j
 from logs import log_rel, log_ext, log_cit, log_main, log_col
 import postgres as pg
 import consultas as cs
+import consultas_mongodb as cm
 import analisis as an
 import asyncpg
 import asyncio
@@ -108,6 +109,11 @@ async def main():
         #t_neo4j = time.perf_counter()
         #await cs.consultas_neo4j()
         #tiempos["consultas_neo4j"] = time.perf_counter() - t_neo4j
+
+        #----| CONSULTAS MONGODB
+        t_mongodb = time.perf_counter()
+        await cm.consultas_mongodb()
+        tiempos["consultas_mongodb"] = time.perf_counter() - t_mongodb
 
         #----| CONSULTAS HBASE
         t_hbase = time.perf_counter()

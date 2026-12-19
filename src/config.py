@@ -21,6 +21,11 @@ DB_PASSWORD ='pwalumnobd'#' '  #'pwalumnobd'
 #NEO4J_IMPORT = '/plugins/importar.cypher'
 #NEO4J_CONSULTAS = 'neo4j.cypher'
 
+## -- ## -- ## -- ## --| MONGODB |-- ## -- ## -- ## -- ##
+MONGO_URI = 'mongodb://127.0.0.1:27117'
+MONGO_DATABASE = 'sportdb'
+MONGO_SERVER_SELECTION_TIMEOUT_MS = 5000
+
 ## -- ## -- ## -- ## --| HBASE |-- ## -- ## -- ## -- ##
 HBASE_HOME = '/home/candela/Descargas/hbase-2.6.7'
 HBASE_JAVA_HOME = '/usr/lib/jvm/java-17-openjdk-amd64'

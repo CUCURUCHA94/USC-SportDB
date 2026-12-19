@@ -88,6 +88,212 @@ services:
       retries: 12
       start_period: 15s
 
+  # MAQUINA 1
+  m1-conf:
+    image: mongo:8.0.15
+    container_name: m1-conf
+    command: ["mongod", "--configsvr", "--replSet", "rsConfServer", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - m1-conf-data:/data/configdb
+    networks:
+      - practicas-edge
+    restart: unless-stopped
+
+  m1-shard1:
+    image: mongo:8.0.15
+    container_name: m1-shard1
+    command: ["mongod", "--shardsvr", "--replSet", "rsShard1", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - m1-shard1-data:/data/db
+    networks:
+      - practicas-edge
+    restart: unless-stopped
+
+  m1-shard2:
+    image: mongo:8.0.15
+    container_name: m1-shard2
+    command: ["mongod", "--shardsvr", "--replSet", "rsShard2", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - m1-shard2-data:/data/db
+    networks:
+      - practicas-edge
+    restart: unless-stopped
+
+  m1-shard3:
+    image: mongo:8.0.15
+    container_name: m1-shard3
+    command: ["mongod", "--shardsvr", "--replSet", "rsShard3", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - m1-shard3-data:/data/db
+    networks:
+      - practicas-edge
+    restart: unless-stopped
+
+  m1-router:
+    image: mongo:8.0.15
+    container_name: m1-router
+    command: ["mongos", "--configdb", "rsConfServer/m1-conf:27017,m2-conf:27017,m3-conf:27017", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27117:27017"
+    networks:
+      - practicas-edge
+    depends_on:
+      - m1-conf
+      - m2-conf
+      - m3-conf
+    restart: unless-stopped
+
+  # MAQUINA 2
+  m2-conf:
+    image: mongo:8.0.15
+    container_name: m2-conf
+    command: ["mongod", "--configsvr", "--replSet", "rsConfServer", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - m2-conf-data:/data/configdb
+    networks:
+      - practicas-edge
+    restart: unless-stopped
+
+  m2-shard1:
+    image: mongo:8.0.15
+    container_name: m2-shard1
+    command: ["mongod", "--shardsvr", "--replSet", "rsShard1", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - m2-shard1-data:/data/db
+    networks:
+      - practicas-edge
+    restart: unless-stopped
+
+  m2-shard2:
+    image: mongo:8.0.15
+    container_name: m2-shard2
+    command: ["mongod", "--shardsvr", "--replSet", "rsShard2", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - m2-shard2-data:/data/db
+    networks:
+      - practicas-edge
+    restart: unless-stopped
+
+  m2-shard3:
+    image: mongo:8.0.15
+    container_name: m2-shard3
+    command: ["mongod", "--shardsvr", "--replSet", "rsShard3", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - m2-shard3-data:/data/db
+    networks:
+      - practicas-edge
+    restart: unless-stopped
+
+  m2-router:
+    image: mongo:8.0.15
+    container_name: m2-router
+    command: ["mongos", "--configdb", "rsConfServer/m1-conf:27017,m2-conf:27017,m3-conf:27017", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27118:27017"
+    networks:
+      - practicas-edge
+    depends_on:
+      - m1-conf
+      - m2-conf
+      - m3-conf
+    restart: unless-stopped
+
+  # MAQUINA 3
+  m3-conf:
+    image: mongo:8.0.15
+    container_name: m3-conf
+    command: ["mongod", "--configsvr", "--replSet", "rsConfServer", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - m3-conf-data:/data/configdb
+    networks:
+      - practicas-edge
+    restart: unless-stopped
+
+  m3-shard1:
+    image: mongo:8.0.15
+    container_name: m3-shard1
+    command: ["mongod", "--shardsvr", "--replSet", "rsShard1", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - m3-shard1-data:/data/db
+    networks:
+      - practicas-edge
+    restart: unless-stopped
+
+  m3-shard2:
+    image: mongo:8.0.15
+    container_name: m3-shard2
+    command: ["mongod", "--shardsvr", "--replSet", "rsShard2", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - m3-shard2-data:/data/db
+    networks:
+      - practicas-edge
+    restart: unless-stopped
+
+  m3-shard3:
+    image: mongo:8.0.15
+    container_name: m3-shard3
+    command: ["mongod", "--shardsvr", "--replSet", "rsShard3", "--port", "27017", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes:
+      - m3-shard3-data:/data/db
+    networks:
+      - practicas-edge
+    restart: unless-stopped
+
+  m3-router:
+    image: mongo:8.0.15
+    container_name: m3-router
+    command: ["mongos", "--configdb", "rsConfServer/m1-conf:27017,m2-conf:27017,m3-conf:27017", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27119:27017"
+    networks:
+      - practicas-edge
+    depends_on:
+      - m1-conf
+      - m2-conf
+      - m3-conf
+    restart: unless-stopped
+
+  mongo-init:
+    image: mongo:8.0.15
+    container_name: edge-mongo-init
+    entrypoint: ["bash", "/scripts/init-mongo.sh"]
+    volumes:
+      - ./src/mongodb_files:/scripts:ro
+      - ./data/mongodb:/data/mongodb:ro
+    networks:
+      - practicas-edge
+    depends_on:
+      - m1-conf
+      - m2-conf
+      - m3-conf
+      - m1-shard1
+      - m2-shard1
+      - m3-shard1
+      - m1-shard2
+      - m2-shard2
+      - m3-shard2
+      - m1-shard3
+      - m2-shard3
+      - m3-shard3
+      - m1-router
+      - m2-router
+      - m3-router
+    restart: "no"
+
+volumes:
+  m1-conf-data:
+  m2-conf-data:
+  m3-conf-data:
+  m1-shard1-data:
+  m2-shard1-data:
+  m3-shard1-data:
+  m1-shard2-data:
+  m2-shard2-data:
+  m3-shard2-data:
+  m1-shard3-data:
+  m2-shard3-data:
+  m3-shard3-data:
+
 networks:
   practicas-edge:
     driver: bridge

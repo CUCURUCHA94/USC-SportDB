@@ -3,3 +3,4 @@ asyncpg
 pandas
 matplotlib.pyplot
 neo4j
+motor

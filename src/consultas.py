@@ -444,11 +444,6 @@ async def consultas_sql(pool,
         log_consultas.info(f'[EXPORTACION] --> Exportacion fallida: {e}')
 
 
-## -- ## -- ## -- ## --| CONSULTAS MONGO |-- ## -- ## -- ## -- ##
-
-
-
-
 ## -- ## -- ## -- ## --| CONSULTAS NEO4J |-- ## -- ## -- ## -- ##
 def cargar_cypher(ruta):
     """
