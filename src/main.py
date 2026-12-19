@@ -83,26 +83,31 @@ async def main():
 
     try:
         #----| INICIALIZACION DE BD (Comentar luego)
-        t1 = time.perf_counter()
-        await inicializardb_total(pool)
-        tiempos['iniciardb'] = time.perf_counter()-t1
-        log_main.info('[BD] --> Bases de datos inicializadas con éxito')
+        #t1 = time.perf_counter()
+        #await inicializardb_total(pool)
+        #tiempos['iniciardb'] = time.perf_counter()-t1
+        #log_main.info('[BD] --> Bases de datos inicializadas con éxito')
 
 
         #----| IMPORTADO DE DATOS (Comentar luego)
-        t_import = time.perf_counter()
-        await importar_total(pool)
-        tiempos['importar'] = time.perf_counter() - t_import
+        #t_import = time.perf_counter()
+        #await importar_total(pool)
+        #tiempos['importar'] = time.perf_counter() - t_import
 
         #----| CONSULTAS SQL
-        t_consultas = time.perf_counter()
-        await cs.consultas_sql(pool)
-        tiempos["consultas_sql"] = time.perf_counter() - t_consultas
+        #t_consultas = time.perf_counter()
+        #await cs.consultas_sql(pool)
+        #tiempos["consultas_sql"] = time.perf_counter() - t_consultas
 
         # #----| CONSULTAS NEO4J
-        t_neo4j = time.perf_counter()
-        await cs.consultas_neo4j()
-        tiempos["consultas_neo4j"] = time.perf_counter() - t_neo4j
+        #t_neo4j = time.perf_counter()
+        #await cs.consultas_neo4j()
+        #tiempos["consultas_neo4j"] = time.perf_counter() - t_neo4j
+
+        #----| CONSULTAS HBASE
+        t_hbase = time.perf_counter()
+        await cs.consultas_hbase()
+        tiempos["consultas_hbase"] = time.perf_counter() - t_hbase
 
 
         #----| GRAFICAS DEL CSV

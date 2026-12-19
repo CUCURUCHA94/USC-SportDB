@@ -20,3 +20,11 @@ NEO4J_DATABASE = 'neo4j'
 NEO4J_CONTAINER = 'edge-neo4j'
 NEO4J_IMPORT = '/plugins/importar.cypher'
 NEO4J_CONSULTAS = 'neo4j.cypher'
+
+## -- ## -- ## -- ## --| HBASE |-- ## -- ## -- ## -- ##
+HBASE_HOME = '/home/candela/Descargas/hbase-2.6.7'
+HBASE_JAVA_HOME = '/usr/lib/jvm/java-17-openjdk-amd64'
+HBASE_CLASES = 'src/hbase_files'
+HBASE_MAIN = 'MainHBase'
+CONSULTAS_HBASE = [ 'ocupacion_actividades', 'instalaciones_material', 'disciplina_descendiente', 'disciplina_ascendente', 'actividades_descripcion',
+                   'material_descripcion', 'usuarios_campus', 'actividades_cercanas', ]

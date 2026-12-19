@@ -699,3 +699,202 @@ async def consultas_neo4j(archivo=cf.NEO4J_CONSULTAS, repeticiones=REPETICIONES,
     )
 
     return resultados
+
+
+## -- ## -- ## -- ## --| CONSULTAS HBASE |-- ## -- ## -- ## -- ##
+COLUMNAS_RESULTADOS = [
+    'modelo', 'modalidad', 'escenario', 'usuarios', 'consulta',
+    'parametros', 'media_ms', 'mediana_ms', 'desviacion_ms',
+    'repeticiones', 'filas', 'tiempo_grupo_ms'
+]
+
+_HBASE_CP_CACHE = None
+
+
+def _ruta_clases_hbase() -> str:
+    if os.path.isabs(cf.HBASE_CLASES):
+        return cf.HBASE_CLASES
+    ruta_raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(ruta_raiz, cf.HBASE_CLASES)
+
+
+async def _obtener_hbase_cp() -> str:
+    global _HBASE_CP_CACHE
+    if _HBASE_CP_CACHE is not None:
+        return _HBASE_CP_CACHE
+
+    env_cp = os.environ.get("HBASE_CP")
+    if env_cp:
+        _HBASE_CP_CACHE = env_cp.strip()
+        return _HBASE_CP_CACHE
+
+    hbase_bin = os.path.join(cf.HBASE_HOME, "bin", "hbase")
+    proceso_cp = await asyncio.create_subprocess_exec(
+        hbase_bin,
+        "classpath",
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
+    )
+    stdout, stderr = await proceso_cp.communicate()
+    if proceso_cp.returncode != 0:
+        raise RuntimeError(
+            f"Error al obtener classpath de HBase ({hbase_bin}): "
+            f"{stderr.decode('utf-8', 'replace')}"
+        )
+    _HBASE_CP_CACHE = stdout.decode("utf-8").strip()
+    return _HBASE_CP_CACHE
+
+
+async def medir_ejecucion_hbase(nombre: str) -> float:
+    hbase_cp = await _obtener_hbase_cp()
+    clases_dir = _ruta_clases_hbase()
+    classpath = f"{clases_dir}:{hbase_cp}" if hbase_cp else clases_dir
+
+    entorno = os.environ.copy()
+    entorno["JAVA_HOME"] = cf.HBASE_JAVA_HOME
+    entorno["PATH"] = f"{cf.HBASE_JAVA_HOME}/bin:{entorno.get('PATH', '')}"
+
+    java_bin = os.path.join(cf.HBASE_JAVA_HOME, "bin", "java")
+    proceso = await asyncio.create_subprocess_exec(
+        java_bin, "-cp", classpath, cf.HBASE_MAIN, nombre,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
+        env=entorno,
+    )
+    stdout, stderr = await proceso.communicate()
+
+    if proceso.returncode != 0:
+        raise RuntimeError(stderr.decode("utf-8", "replace"))
+
+    for linea in stdout.decode("utf-8", "replace").splitlines():
+        if linea.startswith("HBASE_TIEMPO_MS="):
+            return float(linea.split("=", 1)[1])
+
+    raise RuntimeError("No se encontro HBASE_TIEMPO_MS en la salida de Java")
+
+
+async def consultas_hbase(
+    consultas=cf.CONSULTAS_HBASE,
+    repeticiones=REPETICIONES,
+    usuarios_sim=USUARIOS_SIMULTANEOS,
+    repeticion_conc=REPETICIONES_CONCURRENTES,
+    seed=204406,
+):
+    if not consultas:
+        log_consultas.warning('[HBASE] --> No hay consultas configuradas')
+        return []
+
+    modelo = 'hbase'
+    resultados = []
+    rng = random.Random(seed)
+
+    print(f'\n{"=" * 60}')
+    print('MODELO: HBASE')
+    print(f'{"=" * 60}', flush=True)
+
+    # 1. Secuencial aleatoria
+    log_consultas.info('[HBASE] --> Inicio de ejecución secuencial')
+    print('\n--- EJECUCIÓN SECUENCIAL ALEATORIA ---', flush=True)
+    trabajos = [nombre for nombre in consultas for _ in range(repeticiones)]
+    rng.shuffle(trabajos)
+    mediciones = {}
+
+    for nombre in trabajos:
+        mediciones.setdefault(nombre, [])
+        try:
+            mediciones[nombre].append(await medir_ejecucion_hbase(nombre))
+        except Exception as error:
+            log_consultas.error(f'[HBASE SECUENCIAL] --> Error en {nombre}: {error}')
+
+    for nombre, tiempos in mediciones.items():
+        if not tiempos:
+            continue
+        est = calcular_estadisticas(tiempos)
+        guardar_resultado(
+            resultados, modelo, 'secuencial', 'aleatorio', 1,
+            nombre, len(tiempos), tiempos, 0, {}
+        )
+        print(
+            f'[HBASE SECUENCIAL] {nombre}: '
+            f'media={est["media"]:.3f} ms, '
+            f'mediana={est["mediana"]:.3f} ms, '
+            f'desv=±{est["desviacion"]:.3f} ms',
+            flush=True,
+        )
+
+    # 2. Concurrente (mismos 3 escenarios que Neo4j)
+    escenarios = ['misma_consulta', 'consultas_diferentes', 'aleatorio']
+    for idx, escenario in enumerate(escenarios):
+        log_consultas.info(f'[HBASE CONCURRENTE] --> {escenario}')
+        print(f'\n--- CONCURRENTE: {escenario} ---', flush=True)
+        rng_esc = random.Random(seed + idx)
+        mediciones_conc = {}
+        tiempos_grupo = []
+
+        for rep in range(repeticion_conc):
+            if escenario == 'misma_consulta':
+                seleccionadas = [consultas[rep % len(consultas)]] * usuarios_sim
+            elif escenario == 'consultas_diferentes':
+                seleccionadas = rng_esc.sample(consultas, min(usuarios_sim, len(consultas)))
+            else:
+                seleccionadas = [rng_esc.choice(consultas) for _ in range(usuarios_sim)]
+
+            inicio_grupo = time.perf_counter()
+            respuestas = await asyncio.gather(
+                *[medir_ejecucion_hbase(n) for n in seleccionadas],
+                return_exceptions=True,
+            )
+            tiempos_grupo.append((time.perf_counter() - inicio_grupo) * 1000)
+
+            for nombre, resp in zip(seleccionadas, respuestas):
+                if isinstance(resp, BaseException):
+                    log_consultas.error(f'[HBASE {escenario}] --> Error en {nombre}: {resp}')
+                    continue
+                mediciones_conc.setdefault(nombre, []).append(resp)
+
+        # Imprimir y guardar una sola vez al terminar el escenario
+        for nombre, tiempos in mediciones_conc.items():
+            if not tiempos:
+                continue
+            est = calcular_estadisticas(tiempos)
+            guardar_resultado(
+                resultados, modelo, 'concurrente', escenario, usuarios_sim,
+                nombre, len(tiempos), tiempos, 0, {}
+            )
+            print(
+                f'[HBASE {escenario}] {nombre}: '
+                f'media={est["media"]:.3f} ms, '
+                f'mediana={est["mediana"]:.3f} ms, '
+                f'desv=±{est["desviacion"]:.3f} ms',
+                flush=True,
+            )
+
+        if tiempos_grupo:
+            media_grupo = calcular_estadisticas(tiempos_grupo)['media']
+            guardar_resultado(
+                resultados, modelo, 'concurrente', escenario, usuarios_sim,
+                'RESUMEN_GRUPO', len(tiempos_grupo), tiempos_grupo, 0, None,
+                round(media_grupo, 3),
+            )
+            print(
+                f'[HBASE {escenario}] Tiempo medio del grupo: {media_grupo:.3f} ms',
+                flush=True,
+            )
+
+    # 3. Exportar conservando el resto de modelos
+    ruta_csv = crear_ruta('resultados_sql.csv')
+    anteriores = []
+    if os.path.exists(ruta_csv):
+        with open(ruta_csv, 'r', newline='', encoding='utf-8') as archivo:
+            anteriores = [
+                fila for fila in csv.DictReader(archivo)
+                if fila.get('modelo') != modelo
+            ]
+    with open(ruta_csv, 'w', newline='', encoding='utf-8') as archivo:
+        escritor = csv.DictWriter(archivo, fieldnames=COLUMNAS_RESULTADOS)
+        escritor.writeheader()
+        escritor.writerows(anteriores + resultados)
+
+    log_consultas.info('[HBASE] --> Resultados exportados correctamente')
+    print(f'\n[HBASE] Resultados guardados en {ruta_csv}', flush=True)
+    return resultados
