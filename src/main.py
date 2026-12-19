@@ -100,9 +100,9 @@ async def main():
         #tiempos['importar'] = time.perf_counter() - t_import
 
         #----| CONSULTAS SQL
-        #t_consultas = time.perf_counter()
-        #await cs.consultas_sql(pool)
-        #tiempos["consultas_sql"] = time.perf_counter() - t_consultas
+        t_consultas = time.perf_counter()
+        await cs.consultas_sql(pool)
+        tiempos["consultas_sql"] = time.perf_counter() - t_consultas
 
         # #----| CONSULTAS NEO4J
         #t_neo4j = time.perf_counter()
