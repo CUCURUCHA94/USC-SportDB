@@ -12,7 +12,7 @@ Proyecto de bases de datos para la gestión de instalaciones deportivas de la US
 | **Grafos** (Neo4j) | ✅ Se importa y consulta | `src/importar_neo4j.py`, `src/neo4j_files/importar.cypher`, `consultas/neo4j.cypher` |
 | **Extendido / JSON** | ⚠️ Esquema creado, sin consultas en el flujo principal | `esquema/schema_ext.sql`, `esquema/schema_ext_json.sql`, `consultas/extendido.sql`, `consultas/json.sql` |
 | **MongoDB** | ⚠️ Pendiente de integración (sin servicio en Docker ni consultas en `main.py`); sección vacía en `src/consultas.py` | `consultas/mongodb.js` |
-| **HBase** | ⚠️ Trabajo independiente en Java, sin servicio en Docker ni llamada desde `main.py` | `esquema/schema_hbase.rb`, `src/hbase_files/*.java`
+| **HBase** | ⚠️ Trabajo independiente en Java | `esquema/schema_hbase.rb`, `src/hbase_files/*.java`
 
 ---
 
@@ -21,7 +21,8 @@ Proyecto de bases de datos para la gestión de instalaciones deportivas de la US
 - **Docker** y **Docker Compose** instalados (el CLI de Docker debe ser accesible desde Python: la importación a Neo4j usa `docker exec`)
 - **Python 3.10+** con pip
 - **Git**
-- *(Opcional, solo para HBase)* **OpenJDK-17** y un cluster HBase/Hadoop accesible: el código Java de `src/hbase_files/` es independiente y no lo lanza el flujo principal
+- *(Opcional, solo para HBase)* **OpenJDK-17** y un cluster **Apache HBase 2.6.7** instalado en modo Standalone. Es necesario configurar JAVA_HOME y disponer de las bibliotecas de HBase para compilar y ejecutar el código Java de src/hbase_files/.
+
 
 ## Requisitos e ejecución de HBase
 Antes de ejecutar `src/main.py`, exportar las rutas de la máquina (Java 17 e HBase 2.6.7):
