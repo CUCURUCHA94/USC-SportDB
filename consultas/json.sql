@@ -9,8 +9,8 @@ SELECT
         100.0 * jsonb_array_length(i.inscripciones) /
         NULLIF((a.actividad->>'plazas')::INTEGER, 0), 2
     ) AS ocupacion
-FROM extendido.actividad_agregado a
-    JOIN extendido.inscripcion_agregado i
+FROM exjson.actividad_agregado a
+    JOIN exjson.inscripcion_agregado i
         ON i.id_actividad = a.id_actividad
 ORDER BY ocupacion DESC NULLS LAST;
 
@@ -21,7 +21,7 @@ WITH material_utilizado AS (
         ua.id_instalacion,
         mat->>'id_material' AS id_material,
         SUM((u->>'cantidad_utilizada')::INTEGER) AS total_utilizado
-    FROM extendido.utiliza_agregado ua
+    FROM exjson.utiliza_agregado ua
         CROSS JOIN LATERAL jsonb_array_elements(ua.materiales) mat
         CROSS JOIN LATERAL jsonb_array_elements(mat->'utilizaciones') u
     GROUP BY ua.id_instalacion, mat->>'id_material'
@@ -32,7 +32,7 @@ act_filtradas AS (
         a.instalacion->>'nombre' AS nombre,
         m.total_utilizado
     FROM material_utilizado m
-        JOIN extendido.actividad_agregado a
+        JOIN exjson.actividad_agregado a
             ON (a.instalacion->>'id_instalacion')::INTEGER = m.id_instalacion
     WHERE m.total_utilizado > $1
 )
@@ -52,7 +52,7 @@ WITH RECURSIVE disciplinas AS (
         (disciplina->>'id_disciplina')::INTEGER AS id_disciplina,
         disciplina->>'nombre' AS nombre,
         (disciplina->>'disciplina_padre')::INTEGER AS disciplina_padre
-    FROM extendido.actividad_agregado
+    FROM exjson.actividad_agregado
 ),
 descendientes AS (
     -- CASO BASE: Hijos directos
@@ -84,7 +84,7 @@ estadisticas AS (
         h.camino,
         COUNT(a.id_actividad) AS num_actividades
     FROM descendientes h
-        LEFT JOIN extendido.actividad_agregado a
+        LEFT JOIN exjson.actividad_agregado a
             ON (a.disciplina->>'id_disciplina')::INTEGER = h.id_disciplina
     GROUP BY h.id_disciplina, h.nombre, h.profundidad, h.camino
 )
@@ -104,7 +104,7 @@ WITH RECURSIVE disciplinas AS (
         (disciplina->>'id_disciplina')::INTEGER AS id_disciplina,
         disciplina->>'nombre' AS nombre,
         (disciplina->>'disciplina_padre')::INTEGER AS disciplina_padre
-    FROM extendido.actividad_agregado
+    FROM exjson.actividad_agregado
 ),
 ascendentes AS (
     -- CASO BASE: Propia disciplina
@@ -112,7 +112,7 @@ ascendentes AS (
         (a.disciplina->>'id_disciplina')::INTEGER AS id_disciplina,
         a.disciplina->>'nombre' AS nombre,
         (a.disciplina->>'disciplina_padre')::INTEGER AS disciplina_padre
-    FROM extendido.actividad_agregado a
+    FROM exjson.actividad_agregado a
     WHERE a.id_actividad = $1
     UNION ALL
     -- CASO RECURSIVO: Hasta la raíz
@@ -135,8 +135,8 @@ ocupacion_actividades AS (
             100.0 * jsonb_array_length(i.inscripciones) /
             NULLIF((a.actividad->>'plazas')::INTEGER, 0), 2
         ) AS ocupacion
-    FROM extendido.actividad_agregado a
-        JOIN extendido.inscripcion_agregado i
+    FROM exjson.actividad_agregado a
+        JOIN exjson.inscripcion_agregado i
             ON i.id_actividad = a.id_actividad
 ),
 media_disciplinas AS (
@@ -152,7 +152,7 @@ material_utilizado AS (
     SELECT
         (u->>'id_actividad')::INTEGER AS id_actividad,
         SUM((u->>'cantidad_utilizada')::INTEGER) AS total_utilizado
-    FROM extendido.utiliza_agregado ua
+    FROM exjson.utiliza_agregado ua
         CROSS JOIN LATERAL jsonb_array_elements(ua.materiales) mat
         CROSS JOIN LATERAL jsonb_array_elements(mat->'utilizaciones') u
     GROUP BY (u->>'id_actividad')::INTEGER
@@ -168,7 +168,7 @@ mejor_actividad AS (
             ON m.id_actividad = oa.id_actividad
     WHERE oa.id_disciplina = (
         SELECT (disciplina->>'id_disciplina')::INTEGER
-        FROM extendido.actividad_agregado
+        FROM exjson.actividad_agregado
         WHERE id_actividad = $1
     )
     ORDER BY
@@ -199,7 +199,7 @@ SELECT
     a.disciplina->>'nombre' AS disciplina,
     COUNT(*) AS num_actividades,
     ROUND(AVG((a.actividad->>'plazas')::INTEGER), 2) AS media_plazas
-FROM extendido.actividad_agregado a
+FROM exjson.actividad_agregado a
 WHERE a.actividad->>'descripcion' ILIKE '%' || $1 || '%'
 GROUP BY
     a.instalacion->>'nombre',
@@ -221,7 +221,7 @@ WITH materiales AS (
             SELECT SUM((u->>'cantidad_utilizada')::INTEGER)
             FROM jsonb_array_elements(mat->'utilizaciones') u
         ), 0) AS total_utilizado
-    FROM extendido.utiliza_agregado ua
+    FROM exjson.utiliza_agregado ua
         CROSS JOIN LATERAL jsonb_array_elements(ua.materiales) mat
 ),
 material_filtrado AS (
@@ -269,3 +269,66 @@ FROM resumen r
     CROSS JOIN extremos e
 WHERE r.cantidad_disponible = e.min_disponible
 ORDER BY categoria, instalacion;
+
+
+
+-- nombre: usuarios_campus
+WITH campus_distintos AS (
+    SELECT DISTINCT
+        (campus->>'id_campus')::INTEGER AS id_campus,
+        campus->>'nombre' AS nombre,
+        ST_GeomFromGeoJSON(campus->>'ubicacion') AS ubicacion
+    FROM exjson.actividad_agregado
+)
+SELECT
+    u.usuario->>'nombre' AS nombre,
+    u.usuario->>'apellidos' AS apellidos,
+    c.nombre AS campus,
+    ROUND(
+        ST_Distance(
+            ST_GeomFromGeoJSON(u.usuario->>'ubicacion')::geography,
+            ST_Centroid(c.ubicacion)::geography
+        )::numeric,
+        2
+    ) AS distancia_metros
+FROM exjson.usuario u
+JOIN campus_distintos c
+    ON c.id_campus = (u.usuario->>'id_campus')::INTEGER
+WHERE ST_DWithin(
+    ST_GeomFromGeoJSON(u.usuario->>'ubicacion')::geography,
+    ST_Centroid(c.ubicacion)::geography,
+    $1
+)
+ORDER BY distancia_metros;
+
+-- nombre: actividades_cercanas
+SELECT
+    u.usuario->>'nombre' AS nombre,
+    u.usuario->>'apellidos' AS apellidos,
+    a.disciplina->>'nombre' AS disciplina,
+    COUNT(DISTINCT a.id_actividad) AS actividades_cercanas,
+    COUNT(DISTINCT (a.instalacion->>'id_instalacion')::INTEGER) AS instalaciones_disponibles,
+    ROUND(
+        MIN(
+            ST_Distance(
+                ST_GeomFromGeoJSON(u.usuario->>'ubicacion')::geography,
+                ST_GeomFromGeoJSON(a.instalacion->>'ubicacion')::geography
+            )
+        )::numeric,
+        2
+    ) AS distancia_minima_metros
+FROM exjson.usuario u
+JOIN exjson.actividad_agregado a
+    ON ST_DWithin(
+        ST_GeomFromGeoJSON(u.usuario->>'ubicacion')::geography,
+        ST_GeomFromGeoJSON(a.instalacion->>'ubicacion')::geography,
+        $1
+    )
+WHERE (a.disciplina->>'id_disciplina')::INTEGER = $2
+GROUP BY
+    u.id_usuario,
+    u.usuario->>'nombre',
+    u.usuario->>'apellidos',
+    a.disciplina->>'id_disciplina',
+    a.disciplina->>'nombre'
+ORDER BY actividades_cercanas DESC;

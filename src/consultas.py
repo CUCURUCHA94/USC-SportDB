@@ -206,10 +206,6 @@ async def consultas_sql(pool,
         consultas_fallidas = 0
         param_grid = []
         log_consultas.info(f'[INIT] --> Ejecutando {archivo_sql}')
-        #TODO: eliminar prints
-        print(f'\n{"=" * 60}')
-        print(f'MODELO: {modelo}')
-        print(f'{"=" * 60}')
 
         #----| Preparamos todas las combinaciones de consulta y parámetros
         for nombre, sql in consultas.items():
@@ -228,8 +224,6 @@ async def consultas_sql(pool,
 
         ## -- ## -- | 1. EJECUCIÓN SECUENCIAL ALEATORIA | -- ## -- ##
         log_consultas.info('[SECUENCIAL] --> Inicio de ejecuciones aleatorias')
-        print(
-            '\n--- EJECUCIÓN SECUENCIAL ALEATORIA ---')  #TODO: eliminar print
 
         #----| Creamos una lista con todas las repeticiones
         trabajos = []
@@ -284,14 +278,6 @@ async def consultas_sql(pool,
                                   'secuencial', 'aleatorio', 1, nombre,
                                   len(tiempos), tiempos, datos['filas'],
                                   parametros)
-
-                print(  #TODO: eliminar prints
-                    f'[SECUENCIAL] {nombre}, parámetros={parametros}: '
-                    f'media={media:.3f} ms, '
-                    f'mediana={mediana:.3f} ms, '
-                    f'desv=±{desviacion:.3f} ms, '
-                    f'filas={datos["filas"]}, '
-                    f'ejecuciones={len(tiempos)}/{repeticiones}')
                 log_consultas.debug(f'[SECUENCIAL] --> LLEGO AL PRINT ')
             else:
                 consultas_fallidas += 1
@@ -304,8 +290,6 @@ async def consultas_sql(pool,
                 f'[SECUENCIAL] --> ITERACION DE MEDIA X CONSULTA')
             media_consulta = statistics.mean(medias)
             medias_todas_consultas.append(media_consulta)
-            print(f'Media secuencial de {nombre}: {media_consulta:.3f} ms'
-                  )  #TODO: eliminar prints
 
         log_consultas.info(
             f'[SECUENCIAL] --> Simulacion ejecutada correctamente')
@@ -317,8 +301,6 @@ async def consultas_sql(pool,
             mediciones_concurrentes = {}
             tiempos_grupo = []
             rng = random.Random(seed + indice_escenario)
-            print(
-                f'\n--- CONCURRENTE: {escenario} ---')  #TODO: eliminar prints
 
             #----| Repetimos las veces el experimento y seleccionamos consulta x user
             for repeticion in range(repeticion_conc):
@@ -399,13 +381,6 @@ async def consultas_sql(pool,
                                       escenario, USUARIOS_SIMULTANEOS, nombre,
                                       len(tiempos), tiempos, datos['filas'],
                                       parametros)
-                    print(  #TODO: eliminar prints
-                        f'[{escenario}] {nombre}, parámetros={parametros}: '
-                        f'media={media:.3f} ms, '
-                        f'mediana={mediana:.3f} ms, '
-                        f'desv=±{desviacion:.3f} ms, '
-                        f'filas={datos["filas"]}, '
-                        f'ejecuciones={len(tiempos)}')
 
             #----| Calculamos las estadísticas del tiempo total de cada tanda
             if tiempos_grupo:
@@ -413,12 +388,6 @@ async def consultas_sql(pool,
                 media_grupo = estadisticas_grupo['media']
                 mediana_grupo = estadisticas_grupo['mediana']
                 desviacion_grupo = estadisticas_grupo['desviacion']
-
-                print(  #TODO: eliminar prints
-                    f'Tiempo total del grupo ({escenario}): '
-                    f'media={media_grupo:.3f} ms, '
-                    f'mediana={mediana_grupo:.3f} ms, '
-                    f'desv=±{desviacion_grupo:.3f} ms')
 
                 #----| Guardamos el resumen de las tandas concurrentes
                 guardar_resultado(resultados, modelo, 'concurrente', escenario,

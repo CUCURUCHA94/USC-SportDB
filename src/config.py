@@ -1,5 +1,5 @@
 ## -- ## -- ## -- ## --| CONSULTAS |-- ## -- ## -- ## -- ##
-ARCHIVOS_SQL = ['relacional.sql']#, 'distribuido.sql', 'columnar.sql' ] #
+ARCHIVOS_SQL = ['relacional.sql', 'json.sql', 'extendido.sql']#, 'distribuido.sql', 'columnar.sql' ] 
 REPETICIONES = 5
 USUARIOS_SIMULTANEOS = 5
 REPETICIONES_CONCURRENTES = 30
@@ -32,7 +32,7 @@ MONGO_SERVER_SELECTION_TIMEOUT_MS = 5000
 #HBASE_CLASES = 'src/hbase_files'
 #HBASE_MAIN = 'MainHBase'
 CONSULTAS_HBASE = [ 'ocupacion_actividades', 'instalaciones_material', 'disciplina_descendiente', 'disciplina_ascendente', 'actividades_descripcion',
-                   'material_descripcion', 'usuarios_campus', 'actividades_cercanas', ]
+                    'material_descripcion', 'usuarios_campus', 'actividades_cercanas', ]
 
 
 import os

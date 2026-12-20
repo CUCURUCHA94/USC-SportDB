@@ -60,7 +60,8 @@ SELECT
         'capacidad', i.capacidad,
         'id_campus', i.id_campus,
         'localizacion', i.localizacion,
-        'superficie', i.superficie
+        'superficie', i.superficie,
+        'ubicacion', ST_AsGeoJSON(i.ubicacion)::jsonb
     ),
     jsonb_build_object(
         'id_disciplina', d.id_disciplina,
@@ -71,7 +72,8 @@ SELECT
     jsonb_build_object(
         'id_campus', c.id_campus,
         'nombre', c.nombre,
-        'localizacion', c.localizacion
+        'localizacion', c.localizacion,
+        'ubicacion', ST_AsGeoJSON(c.ubicacion)::jsonb
     )
 FROM relacional.actividad a
 JOIN relacional.instalacion i
@@ -92,7 +94,8 @@ SELECT
         'capacidad', i.capacidad,
         'id_campus', i.id_campus,
         'localizacion', i.localizacion,
-        'superficie', i.superficie
+        'superficie', i.superficie,
+        'ubicacion', ST_AsGeoJSON(i.ubicacion)::jsonb
     ),
     COALESCE(
         (
@@ -103,7 +106,6 @@ SELECT
                     'descripcion', mat.descripcion,
                     'cantidad_total', mat.cantidad_total,
                     'cantidad_disponible', mat.cantidad_disponible,
-
                     'utilizaciones', COALESCE(
                         (
                             SELECT jsonb_agg(
@@ -174,7 +176,8 @@ SELECT
         'dir_calle', u.dir_calle,
         'dir_numero', u.dir_numero,
         'dir_piso', u.dir_piso,
-        'id_campus', u.id_campus
+        'id_campus', u.id_campus,
+        'ubicacion', ST_AsGeoJSON(u.ubicacion)::jsonb
     )
 FROM relacional.usuario u;
 
@@ -186,6 +189,15 @@ SELECT
         'elite', d.elite
     )
 FROM relacional.deportista d;
+
+-- Índices espaciales funcionales sobre GeoJSON
+CREATE INDEX IF NOT EXISTS idx_exjson_usuario_ubicacion_geog
+ON exjson.usuario
+USING GIST ((ST_GeomFromGeoJSON((usuario->>'ubicacion'))::geography));
+
+CREATE INDEX IF NOT EXISTS idx_exjson_act_instalacion_ubicacion_geog
+ON exjson.actividad_agregado
+USING GIST ((ST_GeomFromGeoJSON((instalacion->>'ubicacion'))::geography));
 
 SELECT 'actividad_agregado', COUNT(*)
 FROM exjson.actividad_agregado
