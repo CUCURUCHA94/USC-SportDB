@@ -1,7 +1,14 @@
 ## -- ## -- ## -- ## --| IMPORTAR |-- ## -- ## -- ## -- ##
 from logs import log_consultas
 import config as cf
+import consultas as cs
 from motor.motor_asyncio import AsyncIOMotorClient
+import asyncio
+import csv
+import copy
+import json
+import os
+import random
 import time
 
 
@@ -431,9 +438,48 @@ MONGODB_PIPELINES = {
     ),
 }
 
+def _reemplazar_valores(valor, reemplazos):
+    if isinstance(valor, dict):
+        return {
+            clave: _reemplazar_valores(contenido, reemplazos)
+            for clave, contenido in valor.items()
+        }
+    if isinstance(valor, list):
+        return [_reemplazar_valores(elemento, reemplazos) for elemento in valor]
+    return reemplazos.get(valor, valor)
+
+
+def construir_pipeline(nombre, parametros):
+    coleccion, pipeline = MONGODB_PIPELINES[nombre]
+    pipeline = copy.deepcopy(pipeline)
+
+    if nombre == 'instalaciones_material':
+        pipeline = _reemplazar_valores(pipeline, {10: parametros[0]})
+    elif nombre == 'disciplina_descendiente':
+        pipeline[0]['$match']['id_disciplina'] = parametros[0]
+    elif nombre == 'disciplina_ascendente':
+        pipeline[0]['$match'] = {'id_actividad': parametros[0]}
+    elif nombre == 'actividades_descripcion':
+        pipeline = _reemplazar_valores(
+            pipeline, {'de': parametros[0], 30: parametros[1]}
+        )
+    elif nombre == 'material_descripcion':
+        pipeline = _reemplazar_valores(pipeline, {'de': parametros[0]})
+
+    return coleccion, pipeline
+
+
+async def _ejecutar_pipeline(db, nombre, parametros):
+    coleccion, pipeline = construir_pipeline(nombre, parametros)
+    inicio = time.perf_counter()
+    cursor = db[coleccion].aggregate(pipeline)
+    documentos = await cursor.to_list(length=None)
+    return (time.perf_counter() - inicio) * 1000, len(documentos)
+
+
 async def consultas_mongodb():
     """
-    Ejecuta y mide las consultas MongoDB configuradas.
+    Ejecuta el protocolo secuencial y concurrente de MongoDB.
     """
     cliente = AsyncIOMotorClient(
         cf.MONGO_URI,
@@ -443,29 +489,177 @@ async def consultas_mongodb():
     try:
         db = cliente[cf.MONGO_DATABASE]
         await db.command('ping')
+        parametros_config = cs.cargar_parametros('param.json')
+        param_grid = []
+        for nombre in MONGODB_PIPELINES:
+            for parametros in parametros_config.get(nombre, [[]]):
+                param_grid.append({
+                    'nombre': nombre,
+                    'parametros': parametros,
+                })
+
+        random.seed(204406)
+        resultados = []
+        trabajos = []
+        for opcion in param_grid:
+            for _ in range(cf.REPETICIONES):
+                trabajos.append(opcion)
+        random.shuffle(trabajos)
+
         mediciones = {}
-
-        for nombre, (coleccion, pipeline) in MONGODB_PIPELINES.items():
-            inicio = time.perf_counter()
-            cursor = db[coleccion].aggregate(pipeline)
-            documentos = await cursor.to_list(length=None)
-            duracion_ms = (time.perf_counter() - inicio) * 1000
-            mediciones[nombre] = {
-                'duracion_ms': duracion_ms,
-                'filas': len(documentos),
-            }
-            print(
-                f'[MONGODB] {nombre}: {duracion_ms:.3f} ms, '
-                f'{len(documentos)} filas'
+        for opcion in trabajos:
+            nombre = opcion['nombre']
+            parametros = opcion['parametros']
+            clave = (nombre, json.dumps(parametros, ensure_ascii=False))
+            if clave not in mediciones:
+                mediciones[clave] = {
+                    'nombre': nombre,
+                    'parametros': parametros,
+                    'tiempos': [],
+                    'filas': 0,
+                }
+            duracion_ms, filas = await _ejecutar_pipeline(
+                db, nombre, parametros
             )
-            log_consultas.info(
-                f'[MONGODB] --> {nombre}: {duracion_ms:.3f} ms, '
-                f'{len(documentos)} filas'
+            mediciones[clave]['tiempos'].append(duracion_ms)
+            mediciones[clave]['filas'] = filas
+
+        for datos in mediciones.values():
+            cs.guardar_resultado(
+                resultados, 'mongodb', 'secuencial', 'aleatorio', 1,
+                datos['nombre'], len(datos['tiempos']), datos['tiempos'],
+                datos['filas'], datos['parametros'],
             )
 
-        return mediciones
+        escenarios = [
+            'misma_consulta',
+            'consultas_diferentes',
+            'aleatorio',
+        ]
+        for indice, escenario in enumerate(escenarios):
+            rng = random.Random(204406 + indice)
+            mediciones_concurrentes = {}
+            tiempos_grupo = []
+            nombres = list(MONGODB_PIPELINES)
+            print(f'\n[MONGODB] CONCURRENTE: {escenario}')
+
+            for repeticion in range(cf.REPETICIONES_CONCURRENTES):
+                if escenario == 'misma_consulta':
+                    nombre = nombres[repeticion % len(nombres)]
+                    opciones = [
+                        opcion for opcion in param_grid
+                        if opcion['nombre'] == nombre
+                    ]
+                    seleccionadas = [
+                        rng.choice(opciones)
+                        for _ in range(cf.USUARIOS_SIMULTANEOS)
+                    ]
+                elif escenario == 'consultas_diferentes':
+                    seleccionadas = []
+                    seleccionados = rng.sample(
+                        nombres,
+                        min(cf.USUARIOS_SIMULTANEOS, len(nombres)),
+                    )
+                    for nombre in seleccionados:
+                        opciones = [
+                            opcion for opcion in param_grid
+                            if opcion['nombre'] == nombre
+                        ]
+                        seleccionadas.append(rng.choice(opciones))
+                else:
+                    seleccionadas = [
+                        rng.choice(param_grid)
+                        for _ in range(cf.USUARIOS_SIMULTANEOS)
+                    ]
+
+                inicio_grupo = time.perf_counter()
+                respuestas = await asyncio.gather(*[
+                    _ejecutar_pipeline(
+                        db, opcion['nombre'], opcion['parametros']
+                    )
+                    for opcion in seleccionadas
+                ], return_exceptions=True)
+                tiempos_grupo.append(
+                    (time.perf_counter() - inicio_grupo) * 1000
+                )
+
+                for opcion, respuesta in zip(seleccionadas, respuestas):
+                    if isinstance(respuesta, Exception):
+                        log_consultas.error(
+                            f'[MONGODB {escenario}] --> Error en '
+                            f'{opcion["nombre"]}: {respuesta}'
+                        )
+                        continue
+                    duracion_ms, filas = respuesta
+                    clave = (
+                        opcion['nombre'],
+                        json.dumps(
+                            opcion['parametros'], ensure_ascii=False
+                        ),
+                    )
+                    if clave not in mediciones_concurrentes:
+                        mediciones_concurrentes[clave] = {
+                            'nombre': opcion['nombre'],
+                            'parametros': opcion['parametros'],
+                            'tiempos': [],
+                            'filas': filas,
+                        }
+                    mediciones_concurrentes[clave]['tiempos'].append(
+                        duracion_ms
+                    )
+
+            for datos in mediciones_concurrentes.values():
+                cs.guardar_resultado(
+                    resultados, 'mongodb', 'concurrente', escenario,
+                    cf.USUARIOS_SIMULTANEOS, datos['nombre'],
+                    len(datos['tiempos']), datos['tiempos'],
+                    datos['filas'], datos['parametros'],
+                )
+
+            if tiempos_grupo:
+                estadisticas = cs.calcular_estadisticas(tiempos_grupo)
+                cs.guardar_resultado(
+                    resultados, 'mongodb', 'concurrente', escenario,
+                    cf.USUARIOS_SIMULTANEOS, 'RESUMEN_GRUPO',
+                    len(tiempos_grupo), tiempos_grupo, 0, None,
+                    round(estadisticas['media'], 3),
+                )
+
+        return resultados
     finally:
         cliente.close()
+
+
+def exportar_resultados_mongodb(resultados):
+    """
+    Exporta las mediciones MongoDB al CSV usado por el analisis.
+    """
+    columnas = [
+        'modelo', 'modalidad', 'escenario', 'usuarios', 'consulta',
+        'parametros', 'media_ms', 'mediana_ms', 'desviacion_ms',
+        'repeticiones', 'filas', 'tiempo_grupo_ms'
+    ]
+    ruta_src = os.path.dirname(os.path.abspath(__file__))
+    ruta_raiz = os.path.dirname(ruta_src)
+    ruta_csv = os.path.join(ruta_raiz, 'consultas', 'resultados_sql.csv')
+    resultados_existentes = []
+    if os.path.exists(ruta_csv):
+        with open(ruta_csv, 'r', newline='', encoding='utf-8') as archivo:
+            resultados_existentes = [
+                fila for fila in csv.DictReader(archivo)
+                if fila.get('modelo') != 'mongodb'
+            ]
+
+    with open(ruta_csv, 'w', newline='', encoding='utf-8') as archivo:
+        escritor = csv.DictWriter(archivo, fieldnames=columnas)
+        escritor.writeheader()
+        escritor.writerows(resultados_existentes)
+        escritor.writerows(resultados)
+
+    log_consultas.info(
+        f'[MONGODB] --> Resultados guardados en {ruta_csv}'
+    )
+    print(f'\n[MONGODB] Resultados guardados en {ruta_csv}', flush=True)
 
 
 

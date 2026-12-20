@@ -43,6 +43,8 @@ def generar_graficas(csv_path, carpetaSalida="/data/graficas"):
     carpeta_consultas = carpetaSalida / "consultas"
     carpeta_global.mkdir(parents=True, exist_ok=True)
     carpeta_consultas.mkdir(parents=True, exist_ok=True)
+    for archivo in carpeta_global.glob("*.png"):
+        archivo.unlink()
     for archivo in carpeta_consultas.glob("*.png"):
         archivo.unlink()
     log_analisis.info('[GRAFICAS] --> Carpetas creadas correctamente')

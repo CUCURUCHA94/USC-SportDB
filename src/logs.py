@@ -87,13 +87,17 @@ class PostgresHandler(logging.Handler):
         super().close()
 
 #----|Iniciar el Listener único en segundo plano
-_pg_handler = PostgresHandler()
-_listener = QueueListener(log_queue, _pg_handler)
-_listener.start()
+_postgres_logs_enabled = os.environ.get('MONGO_ONLY') != '1'
+_pg_handler = PostgresHandler() if _postgres_logs_enabled else None
+_listener = QueueListener(log_queue, _pg_handler) if _pg_handler else None
+if _listener:
+    _listener.start()
 #----| Cierre automático al apagar el script
 def _cerrar_todo():
-    _listener.stop()
-    _pg_handler.close()
+    if _listener:
+        _listener.stop()
+    if _pg_handler:
+        _pg_handler.close()
 atexit.register(_cerrar_todo)
 
 
@@ -134,8 +138,9 @@ def MiLoggerPersonalizado(nombreLogger: str, archivoLog: str) -> logging.Logger:
         logger.addHandler(fileHandler)
 
         #4. Configuración del Sistema de Colas (Asincronía)
-        queue_handler = QueueHandler(log_queue)
-        logger.addHandler(queue_handler)
+        if _postgres_logs_enabled:
+            queue_handler = QueueHandler(log_queue)
+            logger.addHandler(queue_handler)
         
     return logger
 
