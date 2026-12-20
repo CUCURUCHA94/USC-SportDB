@@ -77,17 +77,19 @@ USC-SportDB/
 ├── entrypoint.sh            # Entry point Docker
 ├── src/
 │   ├── main.py              # Orquestador principal (init → import PG → import Neo4j → consultas → gráficas)
-│   ├── config.py            # Conexión PostgreSQL y parámetros de las consultas
-│   ├── consultas_mongodb.py  # Soporte MongoDB (pendiente de integración en main.py)
+│   ├── config.py            # Parámetros de conexión y consultas
 │   ├── postgres.py          # Operaciones BD (pool, init, import CSV, Citus)
 │   ├── consultas.py         # Benchmarks SQL + Neo4j (secuencial/concurrente) y exportación CSV
 │   ├── importar_neo4j.py    # Importación a Neo4j vía 'docker exec … cypher-shell'
+│   ├── consultas_mongodb.py # Soporte MongoDB
 │   ├── analisis.py          # Generación de gráficas desde el CSV (modelos autodetectados)
 │   ├── logs.py              # Configuración logging
 │   ├── neo4j_files/         # Montado en el contenedor Neo4j como /plugins
 │   │   ├── importar.cypher  # Limpieza, constraints y carga desde PostgreSQL (APOC/JDBC)
 │   │   ├── apoc-5.26.0-core.jar / apoc-5.26.0-extended.jar
 │   │   └── postgresql-42.7.6.jar
+│   ├── mongodb_files/       # Scripts setup/índices/sharding 
+│   │   ├── init-mongo.sh / setup.js / indices.js / sharding.js
 │   └── hbase_files/         # (Independiente) Cliente Java HBase: Main/Importar/Consultas/ConexionHBase.java (+ .class)
 ├── esquema/                 # Esquemas / DDL
 │   ├── schema_rel.sql       # Relacional (con PostGIS)
@@ -98,14 +100,13 @@ USC-SportDB/
 │   ├── config_cit.sql       # Registro de workers y distribución (modelo distribuido)
 │   ├── config_col.sql       # Registro de workers y distribución (modelo columnar)
 │   └── schema_hbase.rb      # (Independiente) Creación de tablas HBase (script Ruby de shell)
-├── consultas/               # Consultas por modelo + parámetros + resultados
+├── consultas/               # Consultas por modelo + parámetros
 │   ├── relacional.sql / distribuido.sql / columnar.sql   # Baterías SQL (marcador '-- nombre:')
 │   ├── extendido.sql / json.sql                          # Preparadas, no ejecutadas por main.py
 │   ├── neo4j.cypher         # Consultas Cypher ('// -- nombre:')
 │   ├── mongodb.js           # Borrador MongoDB (pendiente de integración)
 │   ├── hbase.txt            # Notas/borrador HBase
-│   ├── param.json           # Parámetros por consulta SQL
-│   └── resultados_sql.csv   # ← SALIDA PRINCIPAL (SQL + Neo4j)
+│   └── param.json           # Parámetros por consulta SQL
 ├── data/
 │   ├── relacional/          # CSVs origen (10 tablas, campus es la raíz)
 │   │   ├── campus.csv       # ¡Imprescindible! Sin él fallan en cascada instalacion/usuario/…
@@ -113,16 +114,24 @@ USC-SportDB/
 │   │   ├── disciplina.csv, actividad.csv, material.csv
 │   │   ├── inscripcion.csv, utiliza.csv
 │   │   └── creacion_datos.py  # Generador de los CSV (incluye campus.csv con columna ubicacion)
+│   ├── mongodb/             # Documentos JSON de ejemplo para MongoDB
+│   │   ├── usuarios.json
+│   │   ├── instalaciones.json
+│   │   └── actividades.json
 │   └── graficas/            # ← GRÁFICAS GENERADAS al ejecutar
 │       ├── consultas/       # Una .png por consulta del CSV
 │       └── global/          # comparacion_global.png, resumen_global.png
-├── res_calculados/          # Resultados y datos de referencia (no se regeneran al ejecutar)
-│   ├── datos_base/          # resultados_sql.csv + gráficas con el dataset base
-│   ├── datos_x5/            # resultados_sql.csv + gráficas con el dataset x5
-│   └── csv/datos_base|datos_x5/  # Copia de los 10 CSV de cada dataset
-└── img/                     # Diagramas modelo relacional
+├── precalculados/           # Resultados y gráficas de referencia (no se regeneran al ejecutar)
+│   ├── neo4j/               # resultados_sql.csv + consultas/ y global/
+│   ├── distribuido/         # datos_base/ y datos_x5/ con resultados_sql.csv + consultas/ y global/
+│   │   └── csv/             # CSV de datasets base y x5 usados
+│   ├── extendido/           # resultados_sql.csv + consultas/ y global/
+│   ├── hbase/               # consultas/ y global/
+│   └── datos_csv/           # x1 y x5 con los 10 CSV de cada dataset
+└── img/                     # Diagramas y capturas
     ├── modelo_relacional.drawio
-    └── modelo_relacional.png
+    ├── modelo_relacional.png
+    └── neo4j.png            # Captura del modelo de grafos
 ```
 
 ## ⚠️ Notas Importantes
