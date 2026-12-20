@@ -19,25 +19,25 @@ tiempos = {}
 'consultas_rel': Tiempo que se tarda en realizar las consultas en el modelo relacional
 'consultas_ext': Tiempo que se tarda en relizar las consultas en el modelo extendido
 'consultas_cit': Tiempo que se tarda en relizar las consultas en el modelo distribuído
-
-
-
+'importar_neo4j': Tiempo que se tarda en importar los datos a Neo4j (ejecuta importar.cypher vía docker exec cypher-shell)
+'consultas_sql': Tiempo que se tarda en ejecutar las consultas SQL (relacional, distribuido y columnar) en secuencial y concurrente, y exportar los resultados a CSV
+'consultas_neo4j': Tiempo que se tarda en ejecutar las consultas Cypher en Neo4j (secuencial y concurrente) y añadirlas al CSV de resultados
+'graficas': Tiempo que se tarda en generar las gráficas a partir del CS
 'main_total': Tiempo total de ejecución del programa
-
 """
 
 
 ## -- ## -- ## -- ## --| FUNCIONES |-- ## -- ## -- ## -- ##
 #----| Inicializar las bases de datos
 async def inicializardb_total(pool: asyncpg.Pool):
-    # await pg.inicializardb_sh(pool)
-    # log_main.info('[BD] --> Tablas LOGS inicializadas con éxito')
+    await pg.inicializardb_sh(pool)
+    log_main.info('[BD] --> Tablas LOGS inicializadas con éxito')
     await pg.inicializar_db(pool, 'schema_rel.sql', 'RELACIONAL', log_rel)
     log_main.info('[BD] --> Tablas RELACIONAL inicializadas con éxito')
-    # await pg.inicializar_db(pool, 'schema_cit.sql', 'DISTRIBUIDO', log_cit)
-    # log_main.info('[BD] --> Tablas DISTRIBUIDO inicializadas con éxito')
-    # await pg.inicializar_db(pool, 'schema_col.sql', 'COLUMNAR', log_col)
-    # log_main.info('[BD] --> Tablas COLUMNAR inicializadas con éxito')
+    await pg.inicializar_db(pool, 'schema_cit.sql', 'DISTRIBUIDO', log_cit)
+    log_main.info('[BD] --> Tablas DISTRIBUIDO inicializadas con éxito')
+    await pg.inicializar_db(pool, 'schema_col.sql', 'COLUMNAR', log_col)
+    log_main.info('[BD] --> Tablas COLUMNAR inicializadas con éxito')
 
 #----| Importar los datos
 async def importar_total(pool: asyncpg.Pool) -> None:
@@ -56,13 +56,13 @@ async def importar_total(pool: asyncpg.Pool) -> None:
     for esquema, (ruta_carpeta, log_mod, orden) in ruta_csv.items():
         await pg.cargarcsv(pool, ruta_carpeta, esquema, log_mod, orden)
         log_main.info(f'[IMPORT] --> "{esquema.upper()}" cargado con éxito')
-    # #----| Importar DISTRIBUIDO y COLUMNAR
-    # await pg.importar_citus(pool, 'config_cit.sql', 'DISTRIBUIDO', log_cit)
-    # log_main.info(f'[IMPORT] --> "DISTRIBUIDO" cargado con éxito')
-    # await pg.importar_citus(pool, 'config_col.sql', 'COLUMNAR', log_col)
-    # log_main.info(f'[IMPORT] --> "COLUMNAR" cargado con éxito')
+    #----| Importar DISTRIBUIDO y COLUMNAR
+    await pg.importar_citus(pool, 'config_cit.sql', 'DISTRIBUIDO', log_cit)
+    log_main.info(f'[IMPORT] --> "DISTRIBUIDO" cargado con éxito')
+    await pg.importar_citus(pool, 'config_col.sql', 'COLUMNAR', log_col)
+    log_main.info(f'[IMPORT] --> "COLUMNAR" cargado con éxito')
     #----| Importar NEO
-    # await importar_neo4j()
+    await importar_neo4j()
 
 
 
@@ -83,6 +83,11 @@ async def main():
         tiempos['iniciardb'] = time.perf_counter()-t1
         log_main.info('[BD] --> Bases de datos inicializadas con éxito')
 
+        #----| IMPORTADO DE DATOS (Comentar luego)
+        t_import = time.perf_counter()
+        await importar_total(pool)
+        tiempos['importar'] = time.perf_counter() - t_import
+
         #----| MODELO EXTENDIDO
         tex = time.perf_counter()
         await pg.inicializar_db(pool, 'schema_ext.sql', 'EXTENDIDO', log_ext)
@@ -93,30 +98,27 @@ async def main():
         log_main.info('[BD] --> Bases de datos extendida inicializadas con éxito')
 
 
-        #----| IMPORTADO DE DATOS (Comentar luego)
-        t_import = time.perf_counter()
-        await importar_total(pool)
-        tiempos['importar'] = time.perf_counter() - t_import
-
         #----| CONSULTAS SQL
         t_consultas = time.perf_counter()
         await cs.consultas_sql(pool)
         tiempos["consultas_sql"] = time.perf_counter() - t_consultas
 
-        # #----| CONSULTAS NEO4J
-        #t_neo4j = time.perf_counter()
-        #await cs.consultas_neo4j()
-        #tiempos["consultas_neo4j"] = time.perf_counter() - t_neo4j
+        #----| CONSULTAS NEO4J
+        t_neo4j = time.perf_counter()
+        await cs.consultas_neo4j()
+        tiempos["consultas_neo4j"] = time.perf_counter() - t_neo4j
 
-        # #----| CONSULTAS MONGODB
-        # t_mongodb = time.perf_counter()
-        # await cm.consultas_mongodb()
-        # tiempos["consultas_mongodb"] = time.perf_counter() - t_mongodb
 
-        # #----| CONSULTAS HBASE
-        # t_hbase = time.perf_counter()
-        # await cs.consultas_hbase()
-        # tiempos["consultas_hbase"] = time.perf_counter() - t_hbase
+        #----| CONSULTAS MONGODB
+        t_mongodb = time.perf_counter()
+        await cm.consultas_mongodb()
+        tiempos["consultas_mongodb"] = time.perf_counter() - t_mongodb
+
+
+        #----| CONSULTAS HBASE
+        t_hbase = time.perf_counter()
+        await cs.consultas_hbase()
+        tiempos["consultas_hbase"] = time.perf_counter() - t_hbase
 
 
         #----| GRAFICAS DEL CSV
@@ -128,11 +130,6 @@ async def main():
         an.generar_graficas(csv_path=csv_path, carpetaSalida=carpeta_salida)
         tiempos["graficas"] = time.perf_counter() - t_graficas
 
-
-   # except Exception as e:
-    #    log_main.error(f'[MAIN] --> Error al inicializar BD: {e}')
-     #   return
-
     except Exception as e:
         import traceback
         traceback.print_exc()
@@ -143,12 +140,7 @@ async def main():
         await pool.close()
         log_main.info('[POOL] --> Pool cerrado correctamente al finalizar el programa.')
 
-
-
-
-
-
-    #TODO: Hacer tiempos bonitos
+    #----| IMPRIMIR TIEMPOS
     tiempos['main_total'] = time.perf_counter() - t_inicio_total
     for clave, valor in tiempos.items():
         print(f'{clave} : {valor:.4f} s')
