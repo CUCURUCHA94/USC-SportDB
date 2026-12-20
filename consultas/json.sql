@@ -269,3 +269,66 @@ FROM resumen r
     CROSS JOIN extremos e
 WHERE r.cantidad_disponible = e.min_disponible
 ORDER BY categoria, instalacion;
+
+
+
+-- nombre: usuarios_campus
+WITH campus_distintos AS (
+    SELECT DISTINCT
+        (campus->>'id_campus')::INTEGER AS id_campus,
+        campus->>'nombre' AS nombre,
+        ST_GeomFromGeoJSON(campus->>'ubicacion') AS ubicacion
+    FROM exjson.actividad_agregado
+)
+SELECT
+    u.usuario->>'nombre' AS nombre,
+    u.usuario->>'apellidos' AS apellidos,
+    c.nombre AS campus,
+    ROUND(
+        ST_Distance(
+            ST_GeomFromGeoJSON(u.usuario->>'ubicacion')::geography,
+            ST_Centroid(c.ubicacion)::geography
+        )::numeric,
+        2
+    ) AS distancia_metros
+FROM exjson.usuario u
+JOIN campus_distintos c
+    ON c.id_campus = (u.usuario->>'id_campus')::INTEGER
+WHERE ST_DWithin(
+    ST_GeomFromGeoJSON(u.usuario->>'ubicacion')::geography,
+    ST_Centroid(c.ubicacion)::geography,
+    $1
+)
+ORDER BY distancia_metros;
+
+-- nombre: actividades_cercanas
+SELECT
+    u.usuario->>'nombre' AS nombre,
+    u.usuario->>'apellidos' AS apellidos,
+    a.disciplina->>'nombre' AS disciplina,
+    COUNT(DISTINCT a.id_actividad) AS actividades_cercanas,
+    COUNT(DISTINCT (a.instalacion->>'id_instalacion')::INTEGER) AS instalaciones_disponibles,
+    ROUND(
+        MIN(
+            ST_Distance(
+                ST_GeomFromGeoJSON(u.usuario->>'ubicacion')::geography,
+                ST_GeomFromGeoJSON(a.instalacion->>'ubicacion')::geography
+            )
+        )::numeric,
+        2
+    ) AS distancia_minima_metros
+FROM exjson.usuario u
+JOIN exjson.actividad_agregado a
+    ON ST_DWithin(
+        ST_GeomFromGeoJSON(u.usuario->>'ubicacion')::geography,
+        ST_GeomFromGeoJSON(a.instalacion->>'ubicacion')::geography,
+        $1
+    )
+WHERE (a.disciplina->>'id_disciplina')::INTEGER = $2
+GROUP BY
+    u.id_usuario,
+    u.usuario->>'nombre',
+    u.usuario->>'apellidos',
+    a.disciplina->>'id_disciplina',
+    a.disciplina->>'nombre'
+ORDER BY actividades_cercanas DESC;

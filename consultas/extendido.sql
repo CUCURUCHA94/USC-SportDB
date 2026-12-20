@@ -254,3 +254,66 @@ FROM resumen r
 CROSS JOIN extremos e
 WHERE r.cantidad_disponible = e.min_disponible
 ORDER BY categoria, instalacion;
+
+
+-- nombre: usuarios_campus
+SELECT
+    (u.usuario).nombre AS nombre,
+    (u.usuario).apellidos AS apellidos,
+    (a.campus).nombre AS campus,
+    ROUND(
+        ST_Distance(
+            (u.usuario).ubicacion::geography,
+            ST_Centroid((a.campus).ubicacion)::geography
+        )::numeric,
+        2
+    ) AS distancia_metros
+FROM extendido.usuario u
+JOIN extendido.actividad_agregado a
+    ON (a.campus).id_campus = (u.usuario).id_campus
+WHERE ST_DWithin(
+    (u.usuario).ubicacion::geography,
+    ST_Centroid((a.campus).ubicacion)::geography,
+    $1
+)
+GROUP BY
+    u.id_usuario,
+    (u.usuario).nombre,
+    (u.usuario).apellidos,
+    (a.campus).id_campus,
+    (a.campus).nombre,
+    (u.usuario).ubicacion,
+    (a.campus).ubicacion
+ORDER BY distancia_metros;
+
+-- nombre: actividades_cercanas
+SELECT
+    (u.usuario).nombre AS nombre,
+    (u.usuario).apellidos AS apellidos,
+    (a.disciplina).nombre AS disciplina,
+    COUNT(DISTINCT a.id_actividad) AS actividades_cercanas,
+    COUNT(DISTINCT (a.instalacion).id_instalacion) AS instalaciones_disponibles,
+    ROUND(
+        MIN(
+            ST_Distance(
+                (u.usuario).ubicacion::geography,
+                (a.instalacion).ubicacion::geography
+            )
+        )::numeric,
+        2
+    ) AS distancia_minima_metros
+FROM extendido.usuario u
+JOIN extendido.actividad_agregado a
+    ON ST_DWithin(
+        (u.usuario).ubicacion::geography,
+        (a.instalacion).ubicacion::geography,
+        $1
+    )
+WHERE (a.disciplina).id_disciplina = $2
+GROUP BY
+    u.id_usuario,
+    (u.usuario).nombre,
+    (u.usuario).apellidos,
+    (a.disciplina).id_disciplina,
+    (a.disciplina).nombre
+ORDER BY actividades_cercanas DESC;

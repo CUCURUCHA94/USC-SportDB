@@ -9,12 +9,6 @@
 --usuario	10000 (tiene datos de usuario e id campus) --> campus
 --utiliza	40108 (id actividad, id material y sus datos) --> actividad y material
 
--- actividad_agregado = actividad (20000) + monitor (2000) + instalación (50) + disciplina (24) + campus (5)
--- utiliza_agregado = utiliza (40108) + material (2000) + instalación (50)
--- inscripción_agregado = inscripción (649706) + (actividad)
--- usuario
--- deportista
-
 CREATE SCHEMA IF NOT EXISTS extendido;
 DROP SCHEMA extendido CASCADE;
 CREATE SCHEMA extendido;
@@ -22,7 +16,8 @@ CREATE SCHEMA extendido;
 CREATE TYPE extendido.t_campus AS (
     id_campus integer,
     nombre varchar,
-    localizacion varchar
+    localizacion varchar,
+    ubicacion geometry(Polygon, 4326)
 );
 
 CREATE TYPE extendido.t_usuario AS (
@@ -33,7 +28,8 @@ CREATE TYPE extendido.t_usuario AS (
     dir_calle varchar,
     dir_numero varchar,
     dir_piso varchar,
-    id_campus integer
+    id_campus integer,
+    ubicacion geometry(Point, 4326)
 );
 
 CREATE TYPE extendido.t_deportista AS (
@@ -60,7 +56,8 @@ CREATE TYPE extendido.t_instalacion AS (
     capacidad integer,
     id_campus integer,
     localizacion varchar,
-    superficie numeric
+    superficie numeric,
+    ubicacion geometry(Polygon, 4326)
 );
 
 CREATE TYPE extendido.t_actividad AS (
@@ -142,8 +139,8 @@ SELECT
         a.fecha_fin, a.plazas, a.id_instalacion,
         a.id_disciplina, a.id_monitor)::extendido.t_actividad,
     ROW(i.id_instalacion, i.nombre, i.capacidad, i.id_campus,
-        i.localizacion, i.superficie)::extendido.t_instalacion,
-    ROW(c.id_campus, c.nombre, c.localizacion)::extendido.t_campus,
+        i.localizacion, i.superficie, i.ubicacion)::extendido.t_instalacion,
+    ROW(c.id_campus, c.nombre, c.localizacion, c.ubicacion)::extendido.t_campus,
     ROW(d.id_disciplina, d.nombre, d.descripcion,
         d.disciplina_padre)::extendido.t_disciplina,
     ROW(m.id_usuario, m.especialidad, m.titulacion)::extendido.t_monitor
@@ -162,7 +159,7 @@ SELECT
         mat.descripcion, mat.cantidad_total,
         mat.cantidad_disponible)::extendido.t_material,
     ROW(i.id_instalacion, i.nombre, i.capacidad, i.id_campus,
-        i.localizacion, i.superficie)::extendido.t_instalacion
+        i.localizacion, i.superficie, i.ubicacion)::extendido.t_instalacion
 FROM relacional.utiliza u
 JOIN relacional.material mat ON mat.id_material = u.id_material
 JOIN relacional.instalacion i ON i.id_instalacion = mat.id_instalacion;
@@ -184,7 +181,7 @@ SELECT
     u.id_usuario,
     ROW(u.id_usuario, u.nombre, u.apellidos, u.correo,
         u.dir_calle, u.dir_numero, u.dir_piso,
-        u.id_campus)::extendido.t_usuario
+        u.id_campus, u.ubicacion)::extendido.t_usuario
 FROM relacional.usuario u;
 
 INSERT INTO extendido.deportista
@@ -192,6 +189,19 @@ SELECT
     d.id_usuario,
     ROW(d.id_usuario, d.elite)::extendido.t_deportista
 FROM relacional.deportista d;
+
+-- Índices espaciales para acelerar consultas geográficas
+CREATE INDEX IF NOT EXISTS idx_ext_usuario_ubicacion_geog
+ON extendido.usuario
+USING GIST ((((usuario).ubicacion)::geography));
+
+CREATE INDEX IF NOT EXISTS idx_ext_act_instalacion_ubicacion_geog
+ON extendido.actividad_agregado
+USING GIST ((((instalacion).ubicacion)::geography));
+
+CREATE INDEX IF NOT EXISTS idx_ext_act_campus_ubicacion_geog
+ON extendido.actividad_agregado
+USING GIST ((((campus).ubicacion)::geography));
 
 SELECT 'actividad_agregado', COUNT(*) FROM extendido.actividad_agregado
 UNION ALL
