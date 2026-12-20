@@ -1,9 +1,11 @@
 ## -- ## -- ## -- ## --| IMPORTAR |-- ## -- ## -- ## -- ##
-from logs import log_rel, log_main
+from importar_neo4j import importar_neo4j
+from logs import log_rel, log_ext, log_cit, log_main, log_col
 import postgres as pg
 import consultas as cs
 import consultas_mongodb as cm
 import analisis as an
+import asyncpg
 import asyncio
 import time
 import os
@@ -37,11 +39,14 @@ async def inicializardb_total(pool: asyncpg.Pool):
     await pg.inicializar_db(pool, 'schema_col.sql', 'COLUMNAR', log_col)
     log_main.info('[BD] --> Tablas COLUMNAR inicializadas con éxito')
 
-
-async def importar_relacional(pool) -> None:
+#----| Importar los datos
+async def importar_total(pool: asyncpg.Pool) -> None:
+    #----| Importar RELACIONAL
+    #Ruta hacia la carpeta de data
     ruta_src = os.path.dirname(os.path.abspath(__file__))
     ruta_raiz = os.path.dirname(ruta_src)
-    ruta_data = os.path.join(ruta_raiz, 'data', 'relacional')
+    ruta_data = os.path.join(ruta_raiz, 'data')
+    #Orden de importacion de los csv
     orden_csv = [
         'campus.csv', 'instalacion.csv', 'usuario.csv', 'monitor.csv', 
         'deportista.csv', 'disciplina.csv', 'actividad.csv', 
@@ -64,13 +69,12 @@ async def importar_relacional(pool) -> None:
 ## -- ## -- ## -- ## --| MAIN |-- ## -- ## -- ## -- ##
 async def main():
     t_inicio_total = time.perf_counter()
-    tiempos = {}
-    pool = None
+    #----| Crear el pool que utilizaremos
+    pool = await pg.crear_pool()
 
-    try:
-        pool = await pg.crear_pool()
-        if not pool:
-            raise RuntimeError('No se pudo conectar a PostgreSQL')
+    if not pool:
+        log_main.error('[POOL] --> No se pudo conectar a PostgreSQL.')
+        return
 
     try:
         #----| INICIALIZACION DE BD (Comentar luego)
@@ -107,8 +111,7 @@ async def main():
 
         #----| CONSULTAS MONGODB
         t_mongodb = time.perf_counter()
-        resultados_mongodb = await cm.consultas_mongodb()
-        cm.exportar_resultados_mongodb(resultados_mongodb)
+        await cm.consultas_mongodb()
         tiempos["consultas_mongodb"] = time.perf_counter() - t_mongodb
 
 
@@ -131,7 +134,7 @@ async def main():
         import traceback
         traceback.print_exc()
         log_main.error(f'[MAIN] --> Error: {e}')
-        raise
+        return
 
     finally:
         await pool.close()
