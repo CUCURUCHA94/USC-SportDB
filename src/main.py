@@ -34,10 +34,10 @@ async def inicializardb_total(pool: asyncpg.Pool):
     # log_main.info('[BD] --> Tablas LOGS inicializadas con éxito')
     await pg.inicializar_db(pool, 'schema_rel.sql', 'RELACIONAL', log_rel)
     log_main.info('[BD] --> Tablas RELACIONAL inicializadas con éxito')
-    await pg.inicializar_db(pool, 'schema_cit.sql', 'DISTRIBUIDO', log_cit)
-    log_main.info('[BD] --> Tablas DISTRIBUIDO inicializadas con éxito')
-    await pg.inicializar_db(pool, 'schema_col.sql', 'COLUMNAR', log_col)
-    log_main.info('[BD] --> Tablas COLUMNAR inicializadas con éxito')
+    # await pg.inicializar_db(pool, 'schema_cit.sql', 'DISTRIBUIDO', log_cit)
+    # log_main.info('[BD] --> Tablas DISTRIBUIDO inicializadas con éxito')
+    # await pg.inicializar_db(pool, 'schema_col.sql', 'COLUMNAR', log_col)
+    # log_main.info('[BD] --> Tablas COLUMNAR inicializadas con éxito')
 
 #----| Importar los datos
 async def importar_total(pool: asyncpg.Pool) -> None:
@@ -56,15 +56,13 @@ async def importar_total(pool: asyncpg.Pool) -> None:
     for esquema, (ruta_carpeta, log_mod, orden) in ruta_csv.items():
         await pg.cargarcsv(pool, ruta_carpeta, esquema, log_mod, orden)
         log_main.info(f'[IMPORT] --> "{esquema.upper()}" cargado con éxito')
-
-    #----| Importar DISTRIBUIDO y COLUMNAR
-    await pg.importar_citus(pool, 'config_cit.sql', 'DISTRIBUIDO', log_cit)
-    log_main.info(f'[IMPORT] --> "DISTRIBUIDO" cargado con éxito')
-    await pg.importar_citus(pool, 'config_col.sql', 'COLUMNAR', log_col)
-    log_main.info(f'[IMPORT] --> "COLUMNAR" cargado con éxito')
-
+    # #----| Importar DISTRIBUIDO y COLUMNAR
+    # await pg.importar_citus(pool, 'config_cit.sql', 'DISTRIBUIDO', log_cit)
+    # log_main.info(f'[IMPORT] --> "DISTRIBUIDO" cargado con éxito')
+    # await pg.importar_citus(pool, 'config_col.sql', 'COLUMNAR', log_col)
+    # log_main.info(f'[IMPORT] --> "COLUMNAR" cargado con éxito')
     #----| Importar NEO
-    await importar_neo4j()
+    # await importar_neo4j()
 
 
 
@@ -80,25 +78,25 @@ async def main():
 
     try:
         #----| INICIALIZACION DE BD (Comentar luego)
-        #t1 = time.perf_counter()
-        #await inicializardb_total(pool)
-        #tiempos['iniciardb'] = time.perf_counter()-t1
-        #log_main.info('[BD] --> Bases de datos inicializadas con éxito')
+        t1 = time.perf_counter()
+        await inicializardb_total(pool)
+        tiempos['iniciardb'] = time.perf_counter()-t1
+        log_main.info('[BD] --> Bases de datos inicializadas con éxito')
 
-        # #----| MODELO EXTENDIDO
-        # tex = time.perf_counter()
-        # await pg.inicializar_db(pool, 'schema_ext.sql', 'EXTENDIDO', log_ext)
-        # log_main.info('[BD] --> Tablas EXTENDIDO inicializadas con éxito')
-        # await pg.inicializar_db(pool, 'schema_ext_json.sql', 'JSON', log_ext)
-        # log_main.info('[BD] --> Tablas JSON inicializadas con éxito')
-        # tiempos['iniciar_ex'] = time.perf_counter()-t1
-        # log_main.info('[BD] --> Bases de datos extendida inicializadas con éxito')
+        #----| MODELO EXTENDIDO
+        tex = time.perf_counter()
+        await pg.inicializar_db(pool, 'schema_ext.sql', 'EXTENDIDO', log_ext)
+        log_main.info('[BD] --> Tablas EXTENDIDO inicializadas con éxito')
+        await pg.inicializar_db(pool, 'schema_ext_json.sql', 'JSON', log_ext)
+        log_main.info('[BD] --> Tablas JSON inicializadas con éxito')
+        tiempos['iniciar_ex'] = time.perf_counter()-tex
+        log_main.info('[BD] --> Bases de datos extendida inicializadas con éxito')
 
 
         #----| IMPORTADO DE DATOS (Comentar luego)
-        #t_import = time.perf_counter()
-        #await importar_total(pool)
-        #tiempos['importar'] = time.perf_counter() - t_import
+        t_import = time.perf_counter()
+        await importar_total(pool)
+        tiempos['importar'] = time.perf_counter() - t_import
 
         #----| CONSULTAS SQL
         t_consultas = time.perf_counter()
@@ -110,15 +108,15 @@ async def main():
         #await cs.consultas_neo4j()
         #tiempos["consultas_neo4j"] = time.perf_counter() - t_neo4j
 
-        #----| CONSULTAS MONGODB
-        t_mongodb = time.perf_counter()
-        await cm.consultas_mongodb()
-        tiempos["consultas_mongodb"] = time.perf_counter() - t_mongodb
+        # #----| CONSULTAS MONGODB
+        # t_mongodb = time.perf_counter()
+        # await cm.consultas_mongodb()
+        # tiempos["consultas_mongodb"] = time.perf_counter() - t_mongodb
 
-        #----| CONSULTAS HBASE
-        t_hbase = time.perf_counter()
-        await cs.consultas_hbase()
-        tiempos["consultas_hbase"] = time.perf_counter() - t_hbase
+        # #----| CONSULTAS HBASE
+        # t_hbase = time.perf_counter()
+        # await cs.consultas_hbase()
+        # tiempos["consultas_hbase"] = time.perf_counter() - t_hbase
 
 
         #----| GRAFICAS DEL CSV

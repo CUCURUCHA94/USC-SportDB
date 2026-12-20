@@ -1,6 +1,6 @@
 psycopg2-binary
 asyncpg
 pandas
-matplotlib.pyplot
+matplotlib
 neo4j
 motor
